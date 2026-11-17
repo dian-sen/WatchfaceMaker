@@ -117,8 +117,40 @@ void main() {
     }
   });
 
+  test(
+    'image crop roundtrips, clamps source geometry and rejects invalid values',
+    () {
+      const crop = MakerImageCrop(zoom: 2, x: .2, y: .8);
+      final json = crop.toJson();
+      expect(
+        MakerImageCrop.fromJson(Map<String, dynamic>.from(json)).toJson(),
+        json,
+      );
+      final rect = crop.sourceRect(
+        sourceWidth: 400,
+        sourceHeight: 200,
+        targetWidth: 200,
+        targetHeight: 200,
+      );
+      expect(rect.width, 100);
+      expect(rect.height, 100);
+      expect(rect.x, 60);
+      expect(rect.y, 80);
+      expect(() => MakerImageCrop.fromJson({'zoom': 5}), throwsFormatException);
+      expect(
+        () => crop.sourceRect(
+          sourceWidth: 0,
+          sourceHeight: 1,
+          targetWidth: 1,
+          targetHeight: 1,
+        ),
+        throwsFormatException,
+      );
+    },
+  );
+
   test('strict parser rejects future versions, unsafe IDs, bad numbers and duplicate IDs', () {
-    for (final version in [0, 2, '1', 1.0, null]) {
+    for (final version in [0, 3, '1', 1.0, null]) {
       final json = jsonOf(project())..['schemaVersion'] = version;
       expect(() => WatchfaceProject.fromJson(json), throwsFormatException);
     }

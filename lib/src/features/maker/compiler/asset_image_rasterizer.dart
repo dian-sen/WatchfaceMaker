@@ -16,6 +16,32 @@ abstract final class AssetImageRasterizer {
   static const maxSourcePixels = 8000000;
   static const maxOutputPixels = 1000000;
 
+  /// Validate one static PNG/JPEG without decoding all pixels. This is used
+  /// before showing an interactive crop dialog, so canceling never writes an
+  /// unreferenced asset to the project directory.
+  static ({String mime, int width, int height}) inspect(Uint8List bytes) {
+    if (bytes.isEmpty || bytes.length > maxInputBytes) {
+      throw const FormatException('图片为空或超过 8MB');
+    }
+    try {
+      final data = ByteData.sublistView(bytes);
+      final png =
+          bytes.length >= 8 &&
+          data.getUint32(0) == 0x89504e47 &&
+          data.getUint32(4) == 0x0d0a1a0a;
+      final dimensions = png ? _png(bytes) : _jpeg(bytes);
+      return (
+        mime: png ? 'image/png' : 'image/jpeg',
+        width: dimensions.$1,
+        height: dimensions.$2,
+      );
+    } on FormatException {
+      rethrow;
+    } catch (_) {
+      throw const FormatException('图片无效或超过资源限制');
+    }
+  }
+
   /// Decode one static PNG/JPEG and center-cover it into straight RGBA pixels.
   /// The result can be stored under the asset ID in the compiler's photo map.
   /// Invalid data and exceeded hard limits throw [FormatException].

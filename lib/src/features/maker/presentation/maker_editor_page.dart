@@ -10,7 +10,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/maker_project_repository.dart';
 import '../domain/maker_domain.dart';
+import '../compiler/asset_image_rasterizer.dart';
 import 'maker_canvas.dart';
+import 'maker_crop_page.dart';
 
 class MakerEditorPage extends StatefulWidget {
   const MakerEditorPage({
@@ -259,53 +261,128 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     });
   }
 
-  Future<void> _photo() async {
+  MakerComponent? get _background => _project.components
+      .where((c) => c.type == MakerComponentType.background)
+      .firstOrNull;
+
+  Future<void> _photo({MakerComponent? target, bool addImage = false}) async {
+    if (_busy || target?.locked == true) return;
+    if (addImage && _project.components.length >= 128) {
+      _message('最多支持 128 个组件');
+      return;
+    }
     setState(() => _busy = true);
+    ui.Image? previewImage;
     try {
       final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: const ['png', 'jpg', 'jpeg'],
       );
       if (picked == null) return;
-      if (await picked.xFile.length() > 8 * 1024 * 1024) {
-        throw const FormatException('照片不能超过 8 MB');
+      final length = await picked.length();
+      if (length == null || length > 8 * 1024 * 1024) {
+        throw const FormatException('照片为空或超过 8 MB');
       }
-      final selectedBytes = await picked.xFile.readAsBytes();
-      final selectedHash = crypto.sha256.convert(selectedBytes).toString();
+      final bytes = await picked.readAsBytes();
+      final inspected = AssetImageRasterizer.inspect(bytes);
+      final hash = crypto.sha256.convert(bytes).toString();
+      final component =
+          target ??
+          (addImage
+              ? MakerComponent.create(
+                  type: MakerComponentType.image,
+                  profile: _project.profile,
+                  layer:
+                      _project.components.fold<int>(
+                        0,
+                        (v, c) => math.max(v, c.layer),
+                      ) +
+                      1,
+                )
+              : _background ??
+                    MakerComponent.create(
+                      type: MakerComponentType.background,
+                      profile: _project.profile,
+                      layer: -1,
+                    ));
+      // Decode a bounded preview only; full source remains unchanged on disk.
+      final scale = math.min(
+        1.0,
+        1024 / math.max(inspected.width, inspected.height),
+      );
+      final codec = await ui.instantiateImageCodec(
+        bytes,
+        targetWidth: math.max(1, (inspected.width * scale).round()),
+        targetHeight: math.max(1, (inspected.height * scale).round()),
+        allowUpscaling: false,
+      );
+      try {
+        previewImage = (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+      if (!mounted) return;
+      final crop = await Navigator.of(context).push<MakerImageCrop>(
+        MaterialPageRoute(
+          builder: (_) => MakerCropPage(
+            image: previewImage!,
+            width: component.rect.width,
+            height: component.rect.height,
+          ),
+        ),
+      );
+      if (crop == null || !mounted) return;
       final withAsset = await widget.repository.addImage(
         _project,
-        selectedBytes,
-        fileName: picked.xFile.name,
+        bytes,
+        fileName: picked.name,
       );
-      MakerComponent? background;
-      for (final component in withAsset.components) {
-        if (component.type == MakerComponentType.background) {
-          background = component;
-          break;
-        }
-      }
-      background ??= MakerComponent.create(
-        type: MakerComponentType.background,
-        profile: withAsset.profile,
-        layer: -1,
-      );
-      final attached = background.copyWith(
-        assetId: withAsset.assets
-            .firstWhere((a) => a.sha256 == selectedHash)
-            .id,
-      );
-      final exists = withAsset.components.any((e) => e.id == attached.id);
-      if (!mounted) return;
+      final asset = withAsset.assets.firstWhere((a) => a.sha256 == hash);
+      final attached = component.copyWith(assetId: asset.id, crop: crop);
       _apply(
-        exists
+        withAsset.components.any((c) => c.id == attached.id)
             ? withAsset.updateComponent(attached)
             : withAsset.addComponent(attached),
       );
+      setState(() {
+        _selectedId = attached.id;
+        _tab = addImage || target?.type == MakerComponentType.image ? 2 : 0;
+      });
       await _loadImages();
-      _message('照片已添加；可用底部「添加」叠加信息');
+      _message('图片已添加，原图和取景均已保存');
     } catch (error) {
-      _message('选择照片失败：$error');
+      _message('选择图片失败：$error');
     } finally {
+      previewImage?.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _cropImage(MakerComponent component) async {
+    if (_busy || component.locked || component.assetId == null) return;
+    setState(() => _busy = true);
+    ui.Image? owned;
+    try {
+      await _loadImages(strict: true);
+      final image = _images[component.assetId];
+      if (image == null) throw const FormatException('图片未加载');
+      owned = image.clone();
+      if (!mounted) return;
+      final crop = await Navigator.of(context).push<MakerImageCrop>(
+        MaterialPageRoute(
+          builder: (_) => MakerCropPage(
+            image: owned!,
+            width: component.rect.width,
+            height: component.rect.height,
+            initial: component.crop,
+          ),
+        ),
+      );
+      if (crop != null && mounted) _update(component.copyWith(crop: crop));
+    } catch (error) {
+      _message('调整取景失败：$error');
+    } finally {
+      owned?.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -325,6 +402,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     );
     final changed = background.copyWith(
       clearAsset: true,
+      crop: const MakerImageCrop(),
       style: background.style.copyWith(color: color),
     );
     _apply(
@@ -335,6 +413,10 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   void _add(MakerComponentType type) {
+    if (type == MakerComponentType.image) {
+      unawaited(_photo(addImage: true));
+      return;
+    }
     if (_project.components.length >= 128) {
       _message('最多支持 128 个组件');
       return;
@@ -723,14 +805,16 @@ class _MakerEditorPageState extends State<MakerEditorPage>
           runSpacing: 8,
           children: [
             FilledButton.tonalIcon(
-              onPressed: _photo,
+              onPressed: () => _photo(),
               icon: const Icon(Icons.add_photo_alternate_outlined),
               label: const Text('选择照片'),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: Text('照片自动居中铺满'),
-            ),
+            if (_background?.assetId != null)
+              OutlinedButton.icon(
+                onPressed: () => _cropImage(_background!),
+                icon: const Icon(Icons.crop),
+                label: const Text('调整取景'),
+              ),
           ],
         ),
         const SizedBox(height: 12),
@@ -753,6 +837,8 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                     MakerComponentType.date,
                     MakerComponentType.battery,
                     MakerComponentType.steps,
+                    MakerComponentType.text,
+                    MakerComponentType.image,
                   ]
                   .map(
                     (type) => ActionChip(
@@ -785,6 +871,23 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (selected.type == MakerComponentType.image)
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => _photo(target: selected),
+                icon: const Icon(Icons.photo),
+                label: Text(selected.assetId == null ? '选择图片' : '更换图片'),
+              ),
+              if (selected.assetId != null)
+                OutlinedButton.icon(
+                  onPressed: () => _cropImage(selected),
+                  icon: const Icon(Icons.crop),
+                  label: const Text('调整取景'),
+                ),
+            ],
+          ),
         if (selected.type == MakerComponentType.text)
           OutlinedButton.icon(
             onPressed: _editText,

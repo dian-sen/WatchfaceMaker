@@ -218,6 +218,7 @@ class MakerComponent {
     this.text = '',
     this.assetId,
     this.format = '',
+    this.crop = const MakerImageCrop(),
   });
 
   factory MakerComponent.create({
@@ -265,6 +266,7 @@ class MakerComponent {
   final String text;
   final String? assetId;
   final String format;
+  final MakerImageCrop crop;
 
   MakerComponent copyWith({
     String? id,
@@ -277,6 +279,7 @@ class MakerComponent {
     String? text,
     String? assetId,
     String? format,
+    MakerImageCrop? crop,
     bool clearAsset = false,
   }) => MakerComponent(
     id: id ?? this.id,
@@ -289,6 +292,7 @@ class MakerComponent {
     text: text ?? this.text,
     assetId: clearAsset ? null : assetId ?? this.assetId,
     format: format ?? this.format,
+    crop: crop ?? this.crop,
   );
 
   String displayText({DateTime? now, int battery = 86, int steps = 6280}) {
@@ -329,6 +333,7 @@ class MakerComponent {
     'text': text,
     'assetId': assetId,
     'format': format,
+    'crop': crop.toJson(),
   };
   factory MakerComponent.fromJson(Map<String, dynamic> json) {
     final typeName = _string(json['type'], 'component.type', max: 24);
@@ -370,6 +375,9 @@ class MakerComponent {
           ? null
           : _id(json['assetId'], 'component.assetId'),
       format: format,
+      crop: MakerImageCrop.fromJson(
+        _object(json['crop'] ?? <String, dynamic>{}, 'component.crop'),
+      ),
     );
   }
 }

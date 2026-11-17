@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:math';
 
 part 'maker_models.dart';
+part 'maker_image_crop.dart';
 part 'watchface_project.dart';
 part 'project_history.dart';
 part 'maker_diagnostics.dart';

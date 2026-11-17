@@ -13,7 +13,7 @@ class WatchfaceProject {
   }) : components = List.unmodifiable(components),
        assets = List.unmodifiable(assets);
 
-  static const currentSchemaVersion = 1;
+  static const currentSchemaVersion = 2;
   int get schemaVersion => currentSchemaVersion;
   final String id;
   final String name;
@@ -171,7 +171,7 @@ class WatchfaceProject {
       throw const FormatException('不是 Watchface Maker 工程');
     }
     if (json['schemaVersion'] is! int ||
-        json['schemaVersion'] != currentSchemaVersion) {
+        !const [1, currentSchemaVersion].contains(json['schemaVersion'])) {
       throw const FormatException('不支持的工程版本，请更新应用');
     }
     final components = _array(json['components'], 'components', 128)

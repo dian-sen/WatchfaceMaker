@@ -175,13 +175,12 @@ class MakerCanvasPainter extends CustomPainter {
             ).withValues(alpha: layer.style.opacity),
         );
         if (image != null) {
-          paintImage(
+          paintMakerImage(
             canvas: canvas,
             rect: bounds,
             image: image,
-            fit: BoxFit.cover,
+            crop: layer.crop,
             opacity: layer.style.opacity,
-            filterQuality: FilterQuality.high,
           );
         }
       }
@@ -235,6 +234,29 @@ class MakerCanvasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant MakerCanvasPainter oldDelegate) => true;
+}
+
+void paintMakerImage({
+  required Canvas canvas,
+  required Rect rect,
+  required ui.Image image,
+  MakerImageCrop crop = const MakerImageCrop(),
+  double opacity = 1,
+}) {
+  final source = crop.sourceRect(
+    sourceWidth: image.width.toDouble(),
+    sourceHeight: image.height.toDouble(),
+    targetWidth: rect.width,
+    targetHeight: rect.height,
+  );
+  canvas.drawImageRect(
+    image,
+    Rect.fromLTWH(source.x, source.y, source.width, source.height),
+    rect,
+    Paint()
+      ..filterQuality = FilterQuality.high
+      ..color = Color.fromRGBO(255, 255, 255, opacity),
+  );
 }
 
 Future<Uint8List> renderMakerPng(

@@ -132,11 +132,11 @@ abstract final class MakerProjectRasterizer {
           );
           canvas.drawRect(bounds, Paint()..color = Color(bg.style.color));
           if (bg.assetId != null) {
-            paintImage(
+            paintMakerImage(
               canvas: canvas,
               rect: bounds,
               image: images[bg.assetId]!,
-              fit: BoxFit.cover,
+              crop: bg.crop,
             );
           }
           colon.paint(

@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:cross_file/cross_file.dart';
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:oronbox/src/app/app_localizations_delegates.dart';
@@ -21,6 +23,27 @@ class _Repository extends MakerProjectRepository {
   Completer<Uint8List?>? imageGate;
   bool failSave = false;
   int reads = 0;
+  Uint8List? storedImage;
+
+  @override
+  Future<WatchfaceProject> addImage(
+    WatchfaceProject project,
+    Uint8List bytes, {
+    String fileName = 'image',
+  }) async {
+    storedImage = Uint8List.fromList(bytes);
+    final hash = crypto.sha256.convert(bytes).toString();
+    final asset = MakerAsset(
+      id: 'picked-photo',
+      path: 'assets/$hash.png',
+      mimeType: 'image/png',
+      bytes: bytes.length,
+      sha256: hash,
+      width: 1,
+      height: 1,
+    );
+    return project.copyWith(assets: [...project.assets, asset]);
+  }
 
   @override
   Future<List<WatchfaceProject>> listProjects() async => projects;
@@ -43,7 +66,45 @@ class _Repository extends MakerProjectRepository {
   }
 }
 
+base class _Picked extends PlatformFile {
+  _Picked(this.data, {this.fileName = 'photo.png'})
+    : uri = Uri.file('/test/$fileName');
+  final Uint8List data;
+  final String fileName;
+  @override
+  final Uri uri;
+  @override
+  String get name => fileName;
+  @override
+  XFile get xFile => throw UnimplementedError();
+  @override
+  int? lengthSync() => data.length;
+  @override
+  Future<int?> length() async => data.length;
+  @override
+  Future<Uint8List> readAsBytes() async => data;
+  @override
+  Stream<Uint8List> readAsByteStream() => Stream.value(data);
+}
+
 class _Picker extends FilePickerPlatform {
+  Uint8List? picked;
+  String pickedName = 'photo.png';
+  @override
+  Future<PlatformFile?> pickFile({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    int compressionQuality = 0,
+    AndroidOptions androidOptions = const AndroidOptions(),
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async => picked == null ? null : _Picked(picked!, fileName: pickedName);
+
   Uint8List? bytes;
   String? fileName;
   String? mimeType;
@@ -111,6 +172,36 @@ Future<void> _close(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('图片组件可选图、调整取景并保存缩放位置', (tester) async {
+    final previous = FilePickerPlatform.instance;
+    final picker = _Picker();
+    picker.picked = Uint8List.fromList(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',
+      ),
+    );
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    final repo = _Repository()..imageGate = Completer<Uint8List?>();
+    repo.imageGate!.complete(picker.picked);
+    await _editor(tester, repo, project: _project());
+    await tester.tap(find.text('添加'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ActionChip, '图片'));
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('crop-preview')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('crop-zoom')));
+    await tester.tap(find.byKey(const ValueKey('crop-done')));
+    await tester.pumpAndSettle();
+    final image = _canvas(tester).document.components
+        .firstWhere((c) => c.type == MakerComponentType.image);
+    expect(image.assetId, isNotNull);
+    expect(image.crop.zoom, greaterThanOrEqualTo(1));
+    expect(image.crop.toJson(), hasLength(3));
+    await _close(tester);
+  });
+
   testWidgets('新建选择设备模板，保留小白四入口并自动保存新工程', (tester) async {
     final repository = _Repository();
     await tester.pumpWidget(
