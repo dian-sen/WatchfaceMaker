@@ -94,10 +94,9 @@ dependencies:
   desktop_multi_window: ^0.3.1
   flutter_map: ^8.3.2
   latlong2: ^0.10.1
+  # Source-preserved original 0.1.0; upstream tag was removed.
   oronbox_location:
-    git:
-      url: https://github.com/OrPudding/oronbox_location
-      ref: 8beac6312794afd959250fec844a605af3df1738
+    path: packages/oronbox_location
   flutter_secure_storage: ^11.2.0
   html2md: ^1.3.2
   markdown: ^7.3.1
