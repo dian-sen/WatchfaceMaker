@@ -13,6 +13,7 @@ import 'package:oronbox/src/app/generated/app_localizations.dart';
 import 'package:oronbox/src/features/maker/data/maker_project_repository.dart';
 import 'package:oronbox/src/features/maker/domain/maker_domain.dart';
 import 'package:oronbox/src/features/maker/presentation/maker_canvas.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_crop_page.dart';
 import 'package:oronbox/src/features/maker/presentation/maker_editor_page.dart';
 import 'package:oronbox/src/features/maker/presentation/maker_home_page.dart';
 
@@ -189,11 +190,25 @@ void main() {
     await tester.pump();
     await tester.tap(find.widgetWithText(ActionChip, '图片'));
     await tester.pump();
-    await tester.pumpAndSettle();
+    for (
+      var i = 0;
+      i < 20 && find.byKey(const ValueKey('crop-preview')).evaluate().isEmpty;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     expect(find.byKey(const ValueKey('crop-preview')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('crop-zoom')));
+    final zoom = find.byKey(const ValueKey('crop-zoom'));
+    await tester.drag(zoom, const Offset(40, 0));
+    await tester.pump(const Duration(milliseconds: 50));
     await tester.tap(find.byKey(const ValueKey('crop-done')));
-    await tester.pumpAndSettle();
+    for (
+      var i = 0;
+      i < 20 && find.byType(MakerCropPage).evaluate().isNotEmpty;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     final image = _canvas(tester).document.components
         .firstWhere((c) => c.type == MakerComponentType.image);
     expect(image.assetId, isNotNull);
