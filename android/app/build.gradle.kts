@@ -45,8 +45,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.xiaom.watchfaceinstaller"
-        manifestPlaceholders["oronboxAppLabel"] = "Watchface Studio"
+        applicationId = "dev.xiaom.watchfacemaker"
+        manifestPlaceholders["oronboxAppLabel"] = "Watchface Maker"
         // The native cache reader uses java.nio.file (Android API 26).
         minSdk = 26
         targetSdk = flutter.targetSdkVersion

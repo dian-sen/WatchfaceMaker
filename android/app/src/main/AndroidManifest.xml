@@ -67,20 +67,15 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="oronbox" android:host="open" />
+                <data android:scheme="watchfacemaker" android:host="open" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="oronbox" android:host="oauth" android:pathPrefix="/bandbbs" />
+                <data android:scheme="watchfacemaker" android:host="oauth" android:pathPrefix="/bandbbs" />
             </intent-filter>
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="oronbox.zxor.org" android:pathPrefix="/open" />
-            </intent-filter>
+
             <!-- "Open with OronBox" from file managers. The app claims the
                  generic binary MIME and filters by extension in Dart; these
                  suffixes have no registered MIME type of their own. -->

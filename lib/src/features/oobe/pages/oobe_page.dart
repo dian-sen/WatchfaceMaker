@@ -408,7 +408,7 @@ class _WelcomeStep extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Watchface Studio',
+                    'Watchface Maker',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w700,

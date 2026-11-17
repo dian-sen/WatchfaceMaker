@@ -22,7 +22,7 @@ class WorkbenchHomePage extends ConsumerWidget {
           children: [
             const SizedBox(height: 12),
             Text(
-              l10n.studioTitle,
+              'Watchface Maker',
               style: Theme.of(context).textTheme.headlineLarge,
             ),
             const SizedBox(height: 8),
@@ -69,6 +69,13 @@ class WorkbenchHomePage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 28),
+            _action(
+              context,
+              Icons.draw_rounded,
+              '制作表盘',
+              '选照片或模板，轻松制作手环 9 / 9 Pro 表盘',
+              '/maker',
+            ),
             _action(
               context,
               Icons.palette_outlined,

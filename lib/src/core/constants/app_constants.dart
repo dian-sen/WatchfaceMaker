@@ -24,9 +24,9 @@ abstract final class AppConstants {
   static const bool personalBuild = true;
 
   static const String githubRepoUrl =
-      'https://github.com/dian-sen/XiaomiWatchfaceInstaller';
+      'https://github.com/dian-sen/WatchfaceMaker';
   static const String githubRepoApiUrl =
-      'https://api.github.com/repos/dian-sen/XiaomiWatchfaceInstaller';
+      'https://api.github.com/repos/dian-sen/WatchfaceMaker';
   static const String websiteUrl = githubRepoUrl;
   static const String androidCloudDownloadUrl = '$githubRepoUrl/releases';
 

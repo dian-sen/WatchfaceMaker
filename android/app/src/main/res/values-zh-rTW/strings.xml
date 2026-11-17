@@ -21,11 +21,11 @@
     <string name="widget_steps">步數</string>
     <string name="widget_calories">消耗</string>
     <string name="widget_standing">站立</string>
-    <string name="widget_queue_title">OronBox 隊列</string>
+    <string name="widget_queue_title">Watchface Maker 隊列</string>
     <string name="widget_queue_waiting">等待中</string>
     <string name="widget_device_status">裝置狀態</string>
     <string name="widget_health_status">運動健康</string>
-    <string name="notification_title">OronBox</string>
+    <string name="notification_title">Watchface Maker</string>
     <string name="notification_connected">已連接 %1$s</string>
     <string name="notification_battery">電量 %1$d%%</string>
 </resources>

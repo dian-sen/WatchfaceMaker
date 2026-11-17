@@ -59,6 +59,7 @@ import 'package:oronbox/src/features/settings/pages/acknowledgements_page.dart';
 import 'package:oronbox/src/features/settings/pages/about_software_page.dart';
 import 'package:oronbox/src/features/settings/pages/settings_page.dart';
 import 'package:oronbox/src/features/workbench/pages/workbench_home_page.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_home_page.dart';
 import 'package:oronbox/src/features/devices/pages/keys/device_keys_page.dart';
 import 'package:oronbox/src/features/settings/pages/clean_mode_page.dart';
 import 'package:oronbox/src/features/settings/pages/app_data_page.dart';
@@ -124,6 +125,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/home', redirect: (context, state) => '/resources'),
       GoRoute(path: '/oobe', builder: (context, state) => const OobePage()),
+      GoRoute(
+        path: '/maker',
+        builder: (context, state) => const MakerHomePage(),
+      ),
       GoRoute(
         path: '/device-keys',
         builder: (context, state) => const DeviceKeysPage(),

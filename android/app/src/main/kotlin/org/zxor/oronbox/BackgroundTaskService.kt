@@ -19,7 +19,7 @@ class BackgroundTaskService : Service() {
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_ID,
-                    "OronBox background tasks",
+                    "Watchface Maker background tasks",
                     NotificationManager.IMPORTANCE_LOW,
                 ),
             )

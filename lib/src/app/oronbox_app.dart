@@ -61,7 +61,7 @@ class OronBoxApp extends ConsumerWidget {
                   _desktopColorScheme(desktopAccentColor, Brightness.dark)
             : _seedColorScheme(themeSettings.customSeedColor, Brightness.dark);
         return MaterialApp.router(
-          title: 'Watchface Studio',
+          title: 'Watchface Maker',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.buildLightTheme(colorScheme: lightColorScheme),
           darkTheme: themeSettings.isOledDark

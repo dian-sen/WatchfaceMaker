@@ -1,0 +1,277 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:oronbox/src/features/maker/data/maker_project_repository.dart';
+import 'package:oronbox/src/features/maker/domain/maker_domain.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_canvas.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_editor_page.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_home_page.dart';
+
+class _Repository extends MakerProjectRepository {
+  final List<WatchfaceProject> saved = [];
+  List<WatchfaceProject> projects = [];
+  Completer<void>? saveGate;
+  Completer<Uint8List?>? imageGate;
+  bool failSave = false;
+  int reads = 0;
+
+  @override
+  Future<List<WatchfaceProject>> listProjects() async => projects;
+
+  @override
+  Future<WatchfaceProject?> load(String id) async =>
+      projects.where((p) => p.id == id).firstOrNull;
+
+  @override
+  Future<void> save(WatchfaceProject project) async {
+    saved.add(project);
+    await saveGate?.future;
+    if (failSave) throw StateError('test save failure');
+  }
+
+  @override
+  Future<Uint8List?> readAsset(WatchfaceProject project, String assetId) {
+    reads++;
+    return imageGate!.future;
+  }
+}
+
+class _Picker extends FilePickerPlatform {
+  Uint8List? bytes;
+  String? fileName;
+  String? mimeType;
+
+  @override
+  Future<Uri?> saveFile({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+    String? dialogTitle,
+    String? initialDirectory,
+    Function(FilePickerStatus)? onFileSaving,
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async {
+    this.bytes = bytes;
+    this.fileName = fileName;
+    this.mimeType = mimeType;
+    return Uri.parse('file:///test/$fileName');
+  }
+}
+
+WatchfaceProject _project() => WatchfaceProject.create(
+  profile: MakerDeviceProfiles.band9,
+  name: '测试作品',
+  id: 'ui-test',
+);
+
+Future<void> _editor(
+  WidgetTester tester,
+  _Repository repository, {
+  WatchfaceProject? project,
+  bool isNew = false,
+}) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MakerEditorPage(
+        project: project ?? _project(),
+        repository: repository,
+        isNew: isNew,
+      ),
+    ),
+  );
+  await tester.pump();
+}
+
+MakerCanvas _canvas(WidgetTester tester) =>
+    tester.widget<MakerCanvas>(find.byType(MakerCanvas));
+
+Future<void> _addDate(WidgetTester tester) async {
+  await tester.tap(find.text('添加'));
+  await tester.pump();
+  await tester.tap(find.widgetWithText(ActionChip, '日期'));
+  await tester.pump();
+}
+
+Future<void> _close(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump();
+}
+
+void main() {
+  testWidgets('新建选择设备模板，保留小白四入口并自动保存新工程', (tester) async {
+    final repository = _Repository();
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: MakerHomePage(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('开始制作'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('简约模板'));
+    await tester.tap(find.text(MakerDeviceProfiles.band9Pro.name));
+    await tester.tap(find.text('创建并开始编辑'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MakerEditorPage), findsOneWidget);
+    for (final label in ['背景', '添加', '样式', '图层']) {
+      expect(find.widgetWithText(NavigationDestination, label), findsOneWidget);
+    }
+    expect(
+      _canvas(tester).document.profile.id,
+      MakerDeviceProfiles.band9Pro.id,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    expect(repository.saved, hasLength(1));
+    expect(find.textContaining('未保存'), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('打开已有作品，添加组件、撤销重做并手动保存', (tester) async {
+    final repository = _Repository()..projects = [_project()];
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: MakerHomePage(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('测试作品'));
+    await tester.pumpAndSettle();
+    final original = _canvas(tester).document.components.length;
+    await _addDate(tester);
+    expect(_canvas(tester).document.components, hasLength(original + 1));
+    await tester.tap(find.byTooltip('撤销'));
+    await tester.pump();
+    expect(_canvas(tester).document.components, hasLength(original));
+    await tester.tap(find.byTooltip('重做'));
+    await tester.pump();
+    expect(_canvas(tester).document.components, hasLength(original + 1));
+    await tester.tap(find.text('保存'));
+    await tester.pump();
+    expect(repository.saved.single.components, hasLength(original + 1));
+    expect(find.textContaining('未保存'), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('连续编辑防抖，保存中新增编辑不会被旧快照覆盖', (tester) async {
+    final repository = _Repository()..saveGate = Completer<void>();
+    await _editor(tester, repository);
+    final original = _canvas(tester).document.components.length;
+    await _addDate(tester);
+    await tester.pump(const Duration(milliseconds: 500));
+    await _addDate(tester);
+    await tester.pump(const Duration(milliseconds: 799));
+    expect(repository.saved, isEmpty);
+    await tester.pump(const Duration(milliseconds: 1));
+    expect(repository.saved.single.components, hasLength(original + 2));
+    await _addDate(tester);
+    expect(_canvas(tester).document.components, hasLength(original + 3));
+    repository.saveGate!.complete();
+    await tester.pump();
+    expect(_canvas(tester).document.components, hasLength(original + 3));
+    expect(find.textContaining('未保存'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump();
+    expect(repository.saved, hasLength(2));
+    expect(repository.saved.last.components, hasLength(original + 3));
+    expect(find.textContaining('未保存'), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('退到后台立即保存，失败保留未保存状态并允许重试', (tester) async {
+    final repository = _Repository()..failSave = true;
+    await _editor(tester, repository);
+    await _addDate(tester);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    expect(repository.saved, hasLength(1));
+    expect(find.textContaining('未保存'), findsOneWidget);
+    expect(find.textContaining('保存失败'), findsOneWidget);
+    repository.failSave = false;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.tap(find.text('保存'));
+    await tester.pump();
+    expect(repository.saved, hasLength(2));
+    expect(find.textContaining('未保存'), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('导出能力真实展示，设备 BIN 禁用，PNG 等图片加载再输出', (tester) async {
+    final previousPicker = FilePickerPlatform.instance;
+    final picker = _Picker();
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previousPicker);
+    final repository = _Repository()..imageGate = Completer<Uint8List?>();
+    final base = _project();
+    final asset = MakerAsset(
+      id: 'photo',
+      path: 'assets/${'a' * 64}.png',
+      mimeType: 'image/png',
+      bytes: 1,
+      sha256: 'a' * 64,
+      width: 1,
+      height: 1,
+    );
+    final project = base.copyWith(
+      assets: [asset],
+      components: [
+        ...base.components.where(
+          (c) => c.type != MakerComponentType.background,
+        ),
+        MakerComponent.create(
+          type: MakerComponentType.background,
+          profile: base.profile,
+        ).copyWith(assetId: asset.id, layer: -1),
+      ],
+    );
+    await _editor(tester, repository, project: project);
+    await tester.tap(find.text('导出'));
+    await tester.pumpAndSettle();
+    expect(find.text('工程 ZIP（.wfproject）'), findsOneWidget);
+    expect(find.text('工程 JSON'), findsOneWidget);
+    final bin = tester.widget<ListTile>(
+      find.widgetWithText(ListTile, '设备 BIN · 暂不可用'),
+    );
+    expect(bin.enabled, isFalse);
+    expect(bin.onTap, isNull);
+    await tester.tap(find.text('预览 PNG'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(picker.bytes, isNull);
+    expect(repository.reads, 1, reason: '导出应等待已在进行的图片加载');
+    repository.imageGate!.complete(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',
+      ),
+    );
+    // Image codec and PNG encoder run on the engine rather than the fake clock.
+    for (var i = 0; i < 100 && picker.bytes == null; i++) {
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
+    await tester.pump();
+    expect(picker.mimeType, 'image/png');
+    expect(picker.fileName, '测试作品.png');
+    expect(picker.bytes, isNotNull);
+    final codec = await tester.runAsync(
+      () => ui.instantiateImageCodec(picker.bytes!),
+    );
+    final frame = await tester.runAsync(() => codec!.getNextFrame());
+    expect(frame!.image.width, project.profile.width);
+    expect(frame.image.height, project.profile.height);
+    frame.image.dispose();
+    codec!.dispose();
+    await _close(tester);
+  });
+}

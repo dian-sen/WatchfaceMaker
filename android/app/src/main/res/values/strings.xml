@@ -21,11 +21,11 @@
     <string name="widget_steps">Steps</string>
     <string name="widget_calories">Calories</string>
     <string name="widget_standing">Standing</string>
-    <string name="widget_queue_title">OronBox queue</string>
+    <string name="widget_queue_title">Watchface Maker queue</string>
     <string name="widget_queue_waiting">Waiting</string>
     <string name="widget_device_status">Device status</string>
     <string name="widget_health_status">Health</string>
-    <string name="notification_title">OronBox</string>
+    <string name="notification_title">Watchface Maker</string>
     <string name="notification_connected">Connected %1$s</string>
     <string name="notification_battery">Battery %1$d%%</string>
 </resources>

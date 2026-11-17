@@ -214,7 +214,7 @@ class _AboutHeader extends ConsumerWidget {
         Interactive3dIcon(size: 72, child: const AppIcon(size: 72)),
         const SizedBox(height: 16),
         Text(
-          'Watchface Studio',
+          'Watchface Maker',
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(fontWeight: FontWeight.w800),
         ),

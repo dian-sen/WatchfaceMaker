@@ -176,7 +176,7 @@ NavigationDestination bottomNavDestination(
   0 => NavigationDestination(
     selectedIcon: const Icon(Icons.palette),
     icon: const Icon(Icons.palette_outlined),
-    label: l10n.studioTitle,
+    label: '工作台',
   ),
   1 => NavigationDestination(
     selectedIcon: const Icon(Icons.watch),

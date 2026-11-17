@@ -21,6 +21,9 @@ flutter pub get --enforce-lockfile
 flutter gen-l10n
 
 analysis_targets=(
+  lib/src/features/maker
+  lib/src/app/integrations/app_link_handler.dart
+  lib/src/features/devices/services/device_share_link.dart
   lib/src/app/theme
   lib/src/app/router
   lib/src/app/layout
@@ -57,6 +60,9 @@ analysis_targets=(
   lib/src/device/core/watchface_install_policy.dart
 )
 test_targets=(
+  test/features/maker
+  test/features/workbench/workbench_home_test.dart
+  test/features/devices/services/device_share_link_test.dart
   test/features/workbench
   test/features/resources/services/watchface_replacement_install_test.dart
   test/features/resources/services/watchface_bin_import_test.dart
@@ -82,6 +88,7 @@ flutter analyze --no-pub "${analysis_targets[@]}"
 flutter test --no-pub --reporter expanded --concurrency=2 "${test_targets[@]}"
 python3 -m unittest discover -s test/features/resources/services -p 'adb_watchface_export_test.py'
 python3 -m unittest discover -s test/tool -p 'verify_apk_abi_test.py'
+python3 -m unittest discover -s test/tool -p 'verify_maker_identity_test.py'
 
 if "$verify_android"; then
   xms_revision=$(git -C android/xms-wearable-lib-cleanroom rev-parse HEAD)

@@ -14,7 +14,7 @@ class DeviceShareLink {
 
   static Uri buildDeepLink(MiWearState device) {
     return Uri(
-      scheme: 'oronbox',
+      scheme: 'watchfacemaker',
       host: 'open',
       queryParameters: _parameters(device),
     );

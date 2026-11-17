@@ -35,7 +35,8 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Watchface Studio'), findsOneWidget);
+        expect(find.text('Watchface Maker'), findsOneWidget);
+        expect(find.text('制作表盘'), findsOneWidget);
         expect(find.text('Watchface workbench'), findsOneWidget);
         expect(find.text('Device keys'), findsOneWidget);
         expect(find.text('Local installation'), findsOneWidget);
