@@ -40,6 +40,12 @@ void main() {
         expect(find.text('Watchface workbench'), findsOneWidget);
         expect(find.text('Device keys'), findsOneWidget);
         expect(find.text('Local installation'), findsOneWidget);
+        // The extra Maker card moves this entry beyond the lazy viewport.
+        await tester.scrollUntilVisible(
+          find.text('Xiaomi / Huami accounts'),
+          220,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text('Xiaomi / Huami accounts'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
