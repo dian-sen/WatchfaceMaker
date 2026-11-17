@@ -386,6 +386,36 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     _scheduleSave();
   }
 
+  Future<void> _editText() async {
+    final component = _selected;
+    if (component == null || component.type != MakerComponentType.text) return;
+    final controller = TextEditingController(text: component.text);
+    final value = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('编辑文字'),
+        content: TextField(
+          controller: controller,
+          maxLength: 100,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: '写一句喜欢的话'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: const Text('确定'),
+          ),
+        ],
+      ),
+    );
+    Future<void>.delayed(const Duration(milliseconds: 400), controller.dispose);
+    if (value != null && mounted) _update(component.copyWith(text: value));
+  }
+
   Future<void> _rename() async {
     final controller = TextEditingController(text: _project.name);
     final name = await showDialog<String>(
@@ -501,8 +531,8 @@ class _MakerEditorPageState extends State<MakerEditorPage>
               const ListTile(
                 enabled: false,
                 leading: Icon(Icons.block),
-                title: Text('设备 BIN · 暂不可用'),
-                subtitle: Text('尚未具备真实 BIN 编译能力，不能将工程或图片安装到手环。'),
+                title: Text('设备 BIN · 尚未验证'),
+                subtitle: Text('候选格式未在手环 9 / 9 Pro 真机验证，暂不可导出安装。'),
               ),
               ...MakerDiagnostics.inspect(_project)
                   .where((e) => e.code != 'bin_export_unavailable')
@@ -754,6 +784,12 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (selected.type == MakerComponentType.text)
+          OutlinedButton.icon(
+            onPressed: _editText,
+            icon: const Icon(Icons.edit_outlined),
+            label: const Text('编辑文字'),
+          ),
         Row(
           children: [
             Text(

@@ -199,6 +199,48 @@ void main() {
     await _close(tester);
   });
 
+  testWidgets('文字组件显示编辑入口并能修改内容', (tester) async {
+    final base = _project();
+    final text = MakerComponent.create(
+      type: MakerComponentType.text,
+      profile: base.profile,
+    );
+    final project = base.addComponent(text);
+    await _editor(tester, _Repository(), project: project);
+    await tester.tap(find.text('图层'));
+    await tester.pump();
+    await tester.tap(find.text('文字').last);
+    await tester.pump();
+    await tester.tap(find.text('样式'));
+    await tester.pump();
+    expect(find.text('编辑文字'), findsOneWidget);
+    await tester.tap(find.text('编辑文字'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '手腕新文字');
+    await tester.tap(find.text('确定'));
+    await tester.pumpAndSettle();
+    expect(
+      _canvas(tester).document.components
+          .firstWhere((c) => c.id == text.id)
+          .text,
+      '手腕新文字',
+    );
+    await _close(tester);
+  });
+
+  testWidgets('导出菜单始终阻止未经真机验证的设备BIN', (tester) async {
+    await _editor(tester, _Repository(), project: _project());
+    await tester.tap(find.text('导出'));
+    await tester.pumpAndSettle();
+    expect(find.text('设备 BIN · 尚未验证'), findsOneWidget);
+    expect(find.textContaining('暂不可导出安装'), findsOneWidget);
+    final item = tester.widget<ListTile>(
+      find.widgetWithText(ListTile, '设备 BIN · 尚未验证'),
+    );
+    expect(item.enabled, isFalse);
+    await _close(tester);
+  });
+
   testWidgets('退到后台立即保存，失败保留未保存状态并允许重试', (tester) async {
     final repository = _Repository()..failSave = true;
     await _editor(tester, repository);
@@ -315,7 +357,7 @@ void main() {
     expect(find.text('工程 ZIP（.wfproject）'), findsOneWidget);
     expect(find.text('工程 JSON'), findsOneWidget);
     final bin = tester.widget<ListTile>(
-      find.widgetWithText(ListTile, '设备 BIN · 暂不可用'),
+      find.widgetWithText(ListTile, '设备 BIN · 尚未验证'),
     );
     expect(bin.enabled, isFalse);
     expect(bin.onTap, isNull);
