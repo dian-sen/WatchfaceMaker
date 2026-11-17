@@ -224,6 +224,21 @@ void main() {
     expect(image.assetId, isNotNull);
     expect(image.crop.zoom, greaterThan(1));
     expect(repo.storedImage, picker.picked, reason: '原图不应被裁切覆盖');
+    for (
+      var i = 0;
+      i < 80 &&
+          tester.widget<IconButton>(find.byTooltip('撤销')).onPressed == null;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+    }
+    expect(
+      tester.widget<IconButton>(find.byTooltip('撤销')).onPressed,
+      isNotNull,
+    );
     await tester.tap(find.byTooltip('撤销'));
     await tester.pump();
     expect(
