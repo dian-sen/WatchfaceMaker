@@ -96,7 +96,9 @@ abstract final class MakerProjectRasterizer {
       final colonWidth = colon.width.ceil();
       final total = 4 * width + colonWidth;
       if (total > time.rect.width || height > time.rect.height) {
-        throw const FormatException('时间组件框不足以容纳数字，请增大组件框或减小字号');
+        throw FormatException(
+          '时间组件框不足以容纳数字：需要 $total×$height，现有 ${time.rect.width}×${time.rect.height}',
+        );
       }
       final left =
           time.rect.x +
