@@ -195,7 +195,10 @@ void main() {
       i < 20 && find.byKey(const ValueKey('crop-preview')).evaluate().isEmpty;
       i++
     ) {
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
     }
     expect(find.byKey(const ValueKey('crop-preview')), findsOneWidget);
     final zoom = find.byKey(const ValueKey('crop-zoom'));
