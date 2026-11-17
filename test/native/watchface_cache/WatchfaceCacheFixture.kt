@@ -31,7 +31,11 @@ internal class WatchfaceCacheFixture(val directory: File) {
         var translated = identity + prefix + command.replace(anchor, storage.path)
         if (command == WatchfaceCacheRootPolicy.scanCommand()) {
             // Restore source paths only in scan records, never in BIN/XML/image bytes.
-            translated = "set -o pipefail\n{\n$translated\n} | sed 's|${storage.path}|$anchor|g'"
+            // The production shell does not enable pipefail: a budget closes find's
+            // reader intentionally. Keep pipefail on the OUTER translation pipeline
+            // so a failing scan or sed still fails, without treating that SIGPIPE as
+            // a scan failure inside the command under test.
+            translated = "set -o pipefail\n{\nset +o pipefail\n$translated\n} | sed 's|${storage.path}|$anchor|g'"
         }
         return ProcessBuilder("bash", "-c", translated).directory(directory).start()
     }

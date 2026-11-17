@@ -152,9 +152,11 @@ class WatchfaceCacheRootPolicyTest {
 
     @Test fun entriesDiagnosticsAndProtocolOutputBudgetsReportTheirOwnLimits() {
         val f = fixture().apply { roots() }
-        // Stream many names from a fake find; do not create 10,000 files just to test its budget.
+        // Leave much more than a pipe buffer after MAX_VISITED: the producer must
+        // hit SIGPIPE when the scan deliberately stops, regardless of scheduling.
+        // Model find's termination without Bash printf's extra EPIPE diagnostics.
         val name = f.root + "/other.txt"
-        val entries = f.shell(prefix = "find() { if test \"\$1\" = ${WatchfaceCacheRootPolicy.quote(f.mapped(f.root).path)}; then i=0; while test \"\$i\" -lt 10005; do printf '%s\\0' ${WatchfaceCacheRootPolicy.quote(f.mapped(name).path)}; i=\$((i+1)); done; else command find \"\$@\"; fi; }\n")
+        val entries = f.shell(prefix = "find() { if test \"\$1\" = ${WatchfaceCacheRootPolicy.quote(f.mapped(f.root).path)}; then trap 'exit 141' PIPE; i=0; while test \"\$i\" -lt 100000; do printf '%s\\0' ${WatchfaceCacheRootPolicy.quote(f.mapped(name).path)} 2>/dev/null; i=\$((i+1)); done; else command find \"\$@\"; fi; }\n")
         // Missing-entry diagnostics stop earlier, so model existing ordinary non-BIN files.
         f.file(name, byteArrayOf(1))
         val limited = scan(f, entries)

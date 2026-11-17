@@ -104,7 +104,10 @@ internal class WatchfaceCacheRootShell(
                 if (stderr.size() != 0) throw WatchfaceCacheException("ROOT_STDERR")
                 stdout.toByteArray()
             } catch (error: IOException) {
-                throw (errorFailure.get() ?: error)
+                // Closing stdout after a limit failure can make the concurrent stderr read
+                // fail during process teardown. Preserve the explicit policy failure;
+                // only prefer stderr's failure when stdout has a plain transport error.
+                throw (if (error is WatchfaceCacheException) error else errorFailure.get() ?: error)
             } finally {
                 dispose(process)
             }

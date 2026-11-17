@@ -31,6 +31,33 @@ class WatchfaceCacheRootShellTest {
         assertTrue((System.nanoTime() - started) / 1_000_000 < 2000)
     }
 
+    @Test(timeout = 5000) fun stdoutLimitSurvivesConcurrentStderrPipeFailure() {
+        val closeStdout = CountDownLatch(1)
+        val disposing = CountDownLatch(1)
+        val stdout = object : ByteArrayInputStream(byteArrayOf(1, 2)) {
+            override fun close() {
+                closeStdout.countDown()
+                // Force stderr's EPIPE/closed-stream failure to be recorded before
+                // stdout's OUTPUT_LIMIT reaches the shared IOException handler.
+                assertTrue(disposing.await(2, java.util.concurrent.TimeUnit.SECONDS))
+            }
+        }
+        val stderr = object : InputStream() {
+            override fun read(): Int {
+                assertTrue(closeStdout.await(2, java.util.concurrent.TimeUnit.SECONDS))
+                throw IOException("pipe closed during teardown")
+            }
+        }
+        val process = fakeProcess(stdout = stdout, stderr = stderr, beforeDestroy = { disposing.countDown() })
+        assertEquals("OUTPUT_LIMIT", code { WatchfaceCacheRootShell { process }.read("ignored", 1) })
+    }
+
+    @Test fun scanTransportBudgetAcceptsExactBytesAndRejectsOneExtraByte() {
+        val limit = WatchfaceCacheRootPolicy.MAX_SCAN_BYTES
+        assertEquals(limit.toInt(), shell().read("head -c $limit /dev/zero", limit).size)
+        assertEquals("OUTPUT_LIMIT", code { shell().read("head -c ${limit + 1} /dev/zero", limit) })
+    }
+
     @Test(timeout = 5000) fun timeoutAndInterruptionReturnPromptlyAndPreserveFlag() {
         val started = System.nanoTime()
         assertEquals("ROOT_TIMEOUT", code { shell(100).read("exec sleep 3", 1) })
@@ -111,12 +138,13 @@ class WatchfaceCacheRootShellTest {
 
     private fun fakeProcess(
         stdout: InputStream = ByteArrayInputStream(ByteArray(0)),
+        stderr: InputStream = ByteArrayInputStream(ByteArray(0)),
         destroyed: AtomicBoolean = AtomicBoolean(),
         beforeDestroy: () -> Unit = {},
         beforeForceDestroy: () -> Unit = {},
     ) = object : Process() {
         override fun getInputStream(): InputStream = stdout
-        override fun getErrorStream(): InputStream = ByteArrayInputStream(ByteArray(0))
+        override fun getErrorStream(): InputStream = stderr
         override fun getOutputStream(): OutputStream = ByteArrayOutputStream()
         override fun waitFor(): Int = 0
         override fun exitValue(): Int = 0
