@@ -227,7 +227,12 @@ void main() {
     for (
       var i = 0;
       i < 80 &&
-          tester.widget<IconButton>(find.byTooltip('撤销')).onPressed == null;
+          tester
+                  .widget<IconButton>(
+                    find.widgetWithIcon(IconButton, Icons.undo),
+                  )
+                  .onPressed ==
+              null;
       i++
     ) {
       await tester.pump(const Duration(milliseconds: 25));
@@ -236,7 +241,9 @@ void main() {
       );
     }
     expect(
-      tester.widget<IconButton>(find.byTooltip('撤销')).onPressed,
+      tester
+          .widget<IconButton>(find.widgetWithIcon(IconButton, Icons.undo))
+          .onPressed,
       isNotNull,
     );
     await tester.tap(find.byTooltip('撤销'));
