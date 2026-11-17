@@ -1097,7 +1097,7 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "v0.1.0"
+      ref: "8beac6312794afd959250fec844a605af3df1738"
       resolved-ref: "8beac6312794afd959250fec844a605af3df1738"
       url: "https://github.com/OrPudding/oronbox_location"
     source: git
