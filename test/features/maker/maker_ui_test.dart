@@ -4,8 +4,10 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:oronbox/src/app/app_localizations_delegates.dart';
+import 'package:oronbox/src/app/generated/app_localizations.dart';
 import 'package:oronbox/src/features/maker/data/maker_project_repository.dart';
 import 'package:oronbox/src/features/maker/domain/maker_domain.dart';
 import 'package:oronbox/src/features/maker/presentation/maker_canvas.dart';
@@ -80,6 +82,9 @@ Future<void> _editor(
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: const Locale('zh'),
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: MakerEditorPage(
         project: project ?? _project(),
         repository: repository,
@@ -111,6 +116,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
+        locale: const Locale('zh'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MakerHomePage(repository: repository),
       ),
     );
@@ -141,6 +149,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
+        locale: const Locale('zh'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MakerHomePage(repository: repository),
       ),
     );
