@@ -322,14 +322,10 @@ class _MakerEditorPageState extends State<MakerEditorPage>
         codec.dispose();
       }
       if (!mounted) return;
-      final crop = await Navigator.of(context).push<MakerImageCrop>(
-        MaterialPageRoute(
-          builder: (_) => MakerCropPage(
-            image: previewImage!,
-            width: component.rect.width,
-            height: component.rect.height,
-          ),
-        ),
+      final crop = await _showCrop(
+        previewImage,
+        component,
+        const MakerImageCrop(),
       );
       if (crop == null || !mounted) return;
       final withAsset = await widget.repository.addImage(
@@ -368,16 +364,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
       if (image == null) throw const FormatException('图片未加载');
       owned = image.clone();
       if (!mounted) return;
-      final crop = await Navigator.of(context).push<MakerImageCrop>(
-        MaterialPageRoute(
-          builder: (_) => MakerCropPage(
-            image: owned!,
-            width: component.rect.width,
-            height: component.rect.height,
-            initial: component.crop,
-          ),
-        ),
-      );
+      final crop = await _showCrop(owned, component, component.crop);
       if (crop != null && mounted) _update(component.copyWith(crop: crop));
     } catch (error) {
       _message('调整取景失败：$error');
@@ -385,6 +372,25 @@ class _MakerEditorPageState extends State<MakerEditorPage>
       owned?.dispose();
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<MakerImageCrop?> _showCrop(
+    ui.Image image,
+    MakerComponent component,
+    MakerImageCrop initial,
+  ) async {
+    final route = MaterialPageRoute<MakerImageCrop>(
+      builder: (_) => MakerCropPage(
+        image: image,
+        width: component.rect.width,
+        height: component.rect.height,
+        initial: initial,
+      ),
+    );
+    final result = await Navigator.of(context).push(route);
+    // pop resolves before the reverse animation and final repaint complete.
+    await route.completed;
+    return result;
   }
 
   void _backgroundColor(int color) {

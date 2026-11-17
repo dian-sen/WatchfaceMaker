@@ -201,6 +201,7 @@ void main() {
       );
     }
     expect(find.byKey(const ValueKey('crop-preview')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
     final zoom = find.byKey(const ValueKey('crop-zoom'));
     await tester.drag(zoom, const Offset(40, 0));
     await tester.pump(const Duration(milliseconds: 50));
@@ -212,11 +213,33 @@ void main() {
     ) {
       await tester.pump(const Duration(milliseconds: 50));
     }
+    for (var i = 0; i < 50 && (_canvas(tester).images.isEmpty); i++) {
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+    }
     final image = _canvas(tester).document.components
         .firstWhere((c) => c.type == MakerComponentType.image);
     expect(image.assetId, isNotNull);
-    expect(image.crop.zoom, greaterThanOrEqualTo(1));
-    expect(image.crop.toJson(), hasLength(3));
+    expect(image.crop.zoom, greaterThan(1));
+    expect(repo.storedImage, picker.picked, reason: '原图不应被裁切覆盖');
+    await tester.tap(find.byTooltip('撤销'));
+    await tester.pump();
+    expect(
+      _canvas(tester).document.components
+          .any((c) => c.type == MakerComponentType.image),
+      isFalse,
+    );
+    await tester.tap(find.byTooltip('重做'));
+    await tester.pump();
+    expect(
+      _canvas(tester).document.components
+          .firstWhere((c) => c.type == MakerComponentType.image)
+          .crop
+          .toJson(),
+      image.crop.toJson(),
+    );
     await _close(tester);
   });
 
