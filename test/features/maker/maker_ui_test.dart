@@ -209,7 +209,10 @@ void main() {
     await _editor(tester, _Repository(), project: project);
     await tester.tap(find.text('图层'));
     await tester.pump();
-    await tester.tap(find.text('文字').last);
+    final textLayer = find.widgetWithText(ListTile, '文字');
+    await tester.ensureVisible(textLayer);
+    await tester.pumpAndSettle();
+    await tester.tap(textLayer);
     await tester.pump();
     await tester.tap(find.text('样式'));
     await tester.pump();
