@@ -680,6 +680,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                 child: AbsorbPointer(
                   absorbing: _busy,
                   child: SingleChildScrollView(
+                    key: ValueKey('maker-panel-$_tab'),
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                     child: _panel(),
                   ),
