@@ -206,6 +206,70 @@ void main() {
     await _close(tester);
   });
 
+  testWidgets('照片背景改色后撤销重做会重新加载引用图片', (tester) async {
+    final repository = _Repository()..imageGate = Completer<Uint8List?>();
+    repository.imageGate!.complete(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',
+      ),
+    );
+    final base = _project();
+    final project = base.copyWith(
+      assets: [
+        MakerAsset(
+          id: 'history-photo',
+          path: 'assets/${'b' * 64}.png',
+          mimeType: 'image/png',
+          bytes: 1,
+          sha256: 'b' * 64,
+          width: 1,
+          height: 1,
+        ),
+      ],
+      components: [
+        ...base.components.where(
+          (c) => c.type != MakerComponentType.background,
+        ),
+        MakerComponent.create(
+          type: MakerComponentType.background,
+          profile: base.profile,
+        ).copyWith(assetId: 'history-photo', layer: -1),
+      ],
+    );
+    await _editor(tester, repository, project: project);
+    for (var i = 0; i < 30 && _canvas(tester).images.isEmpty; i++) {
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
+    expect(_canvas(tester).images.keys, contains('history-photo'));
+    final color = find.bySemanticsLabel('颜色 ffffffff');
+    expect(color, findsOneWidget);
+    await tester.tap(color);
+    await tester.pump();
+    expect(
+      _canvas(tester).document.components
+          .any((c) => c.assetId == 'history-photo'),
+      false,
+    );
+    await tester.tap(find.byTooltip('撤销'));
+    for (var i = 0; i < 30 && _canvas(tester).images.isEmpty; i++) {
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
+    expect(
+      _canvas(tester).document.components
+          .any((c) => c.assetId == 'history-photo'),
+      true,
+    );
+    expect(_canvas(tester).images.keys, contains('history-photo'));
+    expect(repository.reads, greaterThanOrEqualTo(2));
+    await _close(tester);
+  });
+
   testWidgets('导出能力真实展示，设备 BIN 禁用，PNG 等图片加载再输出', (tester) async {
     final previousPicker = FilePickerPlatform.instance;
     final picker = _Picker();

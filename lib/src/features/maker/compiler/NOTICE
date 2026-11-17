@@ -1,0 +1,13 @@
+Experimental native compiler reference
+
+Adapted from https://github.com/utsabfdahal/band10-toolkit
+Commit: 015545f7cacfe8904812da438b950933e3937b9a
+Files studied: builder/nativeCore.ts, parser/binary.ts, parser/imageEncode.ts,
+core/dataSources.ts. Copyright (c) 2026 Band 10 Toolkit contributors.
+MIT license reproduced in LICENSE and LICENSE.band10-toolkit.
+
+Dart implementation limits the grammar to a background, a ten-digit uncompressed
+BGRA image list and hour/minute number widgets. Colon is part of caller-provided
+background. This code is not a Band 9/9 Pro device compiler claim. Candidate
+outputs are experimental.face and have no installer integration. No proprietary
+compiler or unlicensed third-party parser source is included.

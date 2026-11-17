@@ -173,6 +173,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
 
   void _apply(WatchfaceProject next) {
     setState(() => _history.apply(next));
+    unawaited(_loadImages());
     _scheduleSave();
   }
 
@@ -580,6 +581,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                       onPressed: !_busy && _history.canUndo
                           ? () {
                               setState(() => _history.undo());
+                              unawaited(_loadImages());
                               _scheduleSave();
                             }
                           : null,
@@ -590,6 +592,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                       onPressed: !_busy && _history.canRedo
                           ? () {
                               setState(() => _history.redo());
+                              unawaited(_loadImages());
                               _scheduleSave();
                             }
                           : null,
