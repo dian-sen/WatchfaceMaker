@@ -9,7 +9,7 @@
 | 仓库 | dian-sen/XiaomiWatchfaceInstaller | dian-sen/WatchfaceMaker |
 | Android 包名 | dev.xiaom.watchfaceinstaller | dev.xiaom.watchfacemaker |
 | 应用名称 | Watchface Studio | Watchface Maker |
-| 版本 | 原项目独立维护 | 0.9.0+15 |
+| 最近测试 APK | 原项目独立维护 | 0.9.1+16；当前源码尚未重新打包 |
 | 数据 | 原项目私有目录 | 新包私有目录，作品位于 support/projects |
 | 构建 | 原项目签名发布链 | 独立验证工作流与明确标注的 debug 测试 APK |
 
@@ -21,7 +21,7 @@
 
 **当前迭代的工程包和 PNG 不能安装到手环。** 新生成 BIN 的编译/真机能力通过独立门槛后才启用；旧有 BIN 工作台与设备安装工具保留，但不代表能安装编辑器工程。不能将源码中存在机型标识视为真机兼容保证。
 
-细化范围和验收进展见 [迭代计划](docs/maker-iteration-plan.md)，完整调研计划见 [产品计划](docs/watchface-maker-product-plan.md)。
+现已加入图片选图/换图、拖动缩放取景、可修复编辑诊断，以及时间/日期/电量/步数/文字/图片的实验研究包导出。`.experimental.face`明确标注研究用途，目标固件未验证，请勿安装。61项Maker聚焦测试和固定参考解析/图像解码交叉验证通过，详见[基础功能完成记录](docs/basic-editor-progress.md)、[编译子集](docs/basic-export-subset.md)和[独立验证证据](docs/dynamic-evidence.md)。原始[迭代计划](docs/maker-iteration-plan.md)与[产品计划](docs/watchface-maker-product-plan.md)继续保留。
 
 ## 构建验证
 
@@ -35,7 +35,7 @@ bash tool/ci_verify.sh
 bash tool/ci_verify.sh --android
 ```
 
-GitHub Actions运行模型/安全/UI测试、重点静态分析、继承的回归、JVM测试/Lint与ARM64 debug APK构建，核验最终APK的包名、版本、标签、minSdk、ABI与签名，再上传artifact。新仓库不借用原项目签名Secrets；debug证书不作为长期稳定更新证书，不承诺不同CI运行间可覆盖升级。正式签名需另行持久配置，release构建仍要求显式提供签名，禁止默默使用debug key。
+按用户要求，APK工作流已改为仅手动触发；日常采用本地逻辑/像素测试及必要的`maker-tests.yml`轻量静态/UI验证，不执行Android构建。基本功能与设备门槛完成后集中打包，打包前递增版本。手动完整工作流会运行继承回归/JVM/Lint并核验最终APK的包名、版本、标签、minSdk、ABI与签名，再上传artifact。新仓库不借用原项目签名Secrets；debug证书不作为长期稳定更新证书，不承诺不同CI运行间可覆盖升级。正式签名需另行持久配置，release构建仍要求显式提供签名，禁止默默使用debug key。
 
 ## 来源与许可
 
