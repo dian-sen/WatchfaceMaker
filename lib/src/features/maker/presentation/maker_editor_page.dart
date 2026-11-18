@@ -11,6 +11,9 @@ import 'package:material_ui/material_ui.dart';
 import '../data/maker_project_repository.dart';
 import '../domain/maker_domain.dart';
 import '../compiler/asset_image_rasterizer.dart';
+import '../compiler/maker_export_capability.dart';
+import '../compiler/maker_scene_rasterizer.dart';
+import '../compiler/native_scene_compiler.dart';
 import 'maker_canvas.dart';
 import 'maker_crop_page.dart';
 import 'maker_editor_diagnostics.dart';
@@ -580,12 +583,67 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     }
   }
 
+  Future<void> _exportExperimental() async {
+    final snapshot = _project;
+    final owned = <String, ui.Image>{};
+    setState(() => _busy = true);
+    try {
+      await _loadImages(document: snapshot, strict: true);
+      if (!mounted) return;
+      final capability = MakerExperimentalExportStatus.inspect(
+        snapshot,
+        loadedImageIds: _images.keys.toSet(),
+      );
+      if (!capability.ready) {
+        throw FormatException(capability.reasons.join('；'));
+      }
+      final id = (100000000 + math.Random.secure().nextInt(900000000))
+          .toString();
+      for (final entry in _images.entries) {
+        owned[entry.key] = entry.value.clone();
+      }
+      final scene = await MakerSceneRasterizer.rasterize(
+        snapshot,
+        nativeId: id,
+        images: owned,
+      );
+      if (!mounted) return;
+      final result = const NativeSceneCompiler().compile(scene);
+      final safeName = snapshot.name.replaceAll(
+        RegExp(r'[\\/:*?"<>|\x00-\x1f]'),
+        '_',
+      );
+      final saved = await FilePicker.saveFile(
+        fileName: '$safeName.experimental.face',
+        mimeType: 'application/octet-stream',
+        bytes: result.bytes,
+      );
+      _message(saved == null ? '已取消导出' : '实验研究包已导出，不能直接安装到手环。');
+    } catch (error) {
+      _message(
+        error is FormatException ? '实验导出被阻止：${error.message}' : '实验导出失败，请重试。',
+      );
+    } finally {
+      for (final image in owned.values) {
+        image.dispose();
+      }
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _showExport() async {
+    final capability = MakerExperimentalExportStatus.inspect(
+      _project,
+      loadedImageIds: _images.keys.toSet(),
+    );
     final result = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
       useSafeArea: true,
       isScrollControlled: true,
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * .88,
+      ),
       builder: (context) => SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -617,11 +675,28 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                 onTap: () => Navigator.pop(context, 'json'),
               ),
               const Divider(),
+              ListTile(
+                leading: Icon(
+                  capability.ready
+                      ? Icons.science_outlined
+                      : Icons.info_outline,
+                ),
+                title: Text(capability.ready ? '实验研究包（不可安装）' : '实验编译暂不可用'),
+                subtitle: Text(
+                  capability.ready
+                      ? '仅供研究；生成时继续检查字形。目标机型未验证，请勿安装。'
+                      : capability.reasons.join('；'),
+                ),
+                enabled: capability.ready && !_busy,
+                onTap: capability.ready
+                    ? () => Navigator.pop(context, 'experimental')
+                    : null,
+              ),
               const ListTile(
                 enabled: false,
                 leading: Icon(Icons.block),
                 title: Text('设备 BIN · 尚未验证'),
-                subtitle: Text('候选格式未在手环 9 / 9 Pro 真机验证，暂不可导出安装。'),
+                subtitle: Text('手环 9 / 9 Pro 尚未通过真机验证，暂不可导出安装。'),
               ),
               ...MakerDiagnostics.inspect(_project)
                   .where((e) => e.code != 'bin_export_unavailable')
@@ -636,7 +711,13 @@ class _MakerEditorPageState extends State<MakerEditorPage>
         ),
       ),
     );
-    if (result != null && mounted) await _export(result);
+    if (result != null && mounted) {
+      if (result == 'experimental') {
+        await _exportExperimental();
+      } else {
+        await _export(result);
+      }
+    }
   }
 
   Future<void> _showDiagnostics() async {

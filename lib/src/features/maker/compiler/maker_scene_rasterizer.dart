@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -102,15 +103,14 @@ abstract final class MakerSceneRasterizer {
             };
             painter.paint(canvas, Offset(x, (h - painter.height) / 2));
           } else {
-            canvas.drawRect(
-              rect,
-              Paint()
-                ..color = Color(
-                  c.type == MakerComponentType.background
-                      ? c.style.color
-                      : c.style.backgroundColor,
-                ).withValues(alpha: c.style.opacity),
-            );
+            if (c.type == MakerComponentType.background) {
+              canvas.drawRect(
+                rect,
+                Paint()
+                  ..color = Color(c.style.color)
+                      .withValues(alpha: c.style.opacity),
+              );
+            }
             if (c.assetId != null) {
               paintMakerImage(
                 canvas: canvas,
@@ -198,7 +198,16 @@ abstract final class MakerSceneRasterizer {
     final owned = <NativeRgbaImage, ui.Image>{};
     Future<ui.Image> load(NativeRgbaImage image) async {
       if (owned.containsKey(image)) return owned[image]!;
-      final buffer = await ui.ImmutableBuffer.fromUint8List(image.rgba);
+      // Device resources are straight RGBA; Flutter's rgba8888 decoder expects
+      // premultiplied alpha. Convert a temporary copy, never the exported bytes.
+      final pixels = Uint8List.fromList(image.rgba);
+      for (var p = 0; p < pixels.length; p += 4) {
+        final a = pixels[p + 3];
+        for (var channel = 0; channel < 3; channel++) {
+          pixels[p + channel] = (pixels[p + channel] * a + 127) ~/ 255;
+        }
+      }
+      final buffer = await ui.ImmutableBuffer.fromUint8List(pixels);
       final descriptor = ui.ImageDescriptor.raw(
         buffer,
         width: image.width,

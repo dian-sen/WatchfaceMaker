@@ -81,8 +81,10 @@ void main() {
       throwsFormatException,
     );
     final report = NativeSceneInspector.inspect(bytes);
-    // scene() has six element definitions, one single, one list, five widgets.
-    const firstWidgetProperty = 0x100 + 13 * 16 + 6 * 16;
+    // Read the first widget property from its independent definition table.
+    final bd = ByteData.sublistView(bytes);
+    final table = bd.getUint32(0xec, Endian.little);
+    final firstWidgetProperty = bd.getUint32(table + 8, Endian.little);
     final badSource = Uint8List.fromList(bytes)..[firstWidgetProperty] = 0xff;
     expect(
       () => NativeSceneInspector.inspect(badSource),
@@ -91,6 +93,34 @@ void main() {
     final badList = Uint8List.fromList(bytes)
       ..[report.backgroundOffset + 1] = 9;
     expect(() => NativeSceneInspector.inspect(badList), throwsFormatException);
+  });
+  test('every encoded digit is distinct and preserves raw channel order', () {
+    final input = scene(),
+        bytes = const NativeSceneCompiler().compile(scene()).bytes;
+    final bd = ByteData.sublistView(bytes),
+        table = ByteData.sublistView(bytes).getUint32(0xcc, Endian.little);
+    for (var n = 0; n < input.numbers.length; n++) {
+      final at = bd.getUint32(table + n * 16 + 8, Endian.little),
+          number = input.numbers[n];
+      for (var digit = 0; digit < 10; digit++) {
+        final frame = number.digits[digit].rgba,
+            offset = at + 12 + digit * frame.length;
+        for (var p = 0; p < frame.length; p += 4) {
+          expect(bytes.sublist(offset + p, offset + p + 4), [
+            frame[p + 2],
+            frame[p + 1],
+            frame[p],
+            frame[p + 3],
+          ]);
+        }
+      }
+    }
+    final invalidType = Uint8List.fromList(bytes);
+    ByteData.sublistView(invalidType).setUint32(0xb8, 1, Endian.little);
+    expect(
+      () => NativeSceneInspector.inspect(invalidType),
+      throwsFormatException,
+    );
   });
   test('write a reference scene outside installer for independent parsing', () {
     final path = Platform.environment['MAKER_SCENE_OUT'];

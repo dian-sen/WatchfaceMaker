@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -8,6 +9,8 @@ import 'package:cross_file/cross_file.dart';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:oronbox/src/features/maker/compiler/native_scene_inspector.dart';
 import 'package:oronbox/src/app/app_localizations_delegates.dart';
 import 'package:oronbox/src/app/generated/app_localizations.dart';
 import 'package:oronbox/src/features/maker/data/maker_project_repository.dart';
@@ -173,6 +176,89 @@ Future<void> _close(WidgetTester tester) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter-3.47.9';
+    final paths = [
+      '$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
+      '$sdk/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf',
+    ];
+    final loader = FontLoader('sans')
+      ..addFont(
+        File(paths.firstWhere((p) => File(p).existsSync()))
+            .readAsBytes()
+            .then(ByteData.sublistView),
+      );
+    await loader.load();
+  });
+  testWidgets('实验研究包导出保留动态时分且不可安装', (tester) async {
+    final previous = FilePickerPlatform.instance, picker = _Picker();
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    await _editor(tester, _Repository());
+    await tester.tap(find.text('导出'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<ListTile>(find.widgetWithText(ListTile, '设备 BIN · 尚未验证'))
+          .enabled,
+      isFalse,
+    );
+    final export = find.widgetWithText(ListTile, '实验研究包（不可安装）');
+    await tester.ensureVisible(export);
+    await tester.pumpAndSettle();
+    await tester.tap(export);
+    for (var i = 0; i < 240 && picker.bytes == null; i++) {
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+    }
+    expect(picker.bytes, isNotNull);
+    expect(picker.fileName, endsWith('.experimental.face'));
+    final report = NativeSceneInspector.inspect(picker.bytes!);
+    expect(report.deviceValidated, isFalse);
+    expect(report.numbers.map((n) => n.source), [
+      'hour',
+      'minute',
+      'month',
+      'day',
+    ]);
+    await _close(tester);
+  });
+  testWidgets('字号无法装下时不保存不完整实验包', (tester) async {
+    final previous = FilePickerPlatform.instance, picker = _Picker();
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    final p = _project(),
+        t = p.components.firstWhere((c) => c.type == MakerComponentType.time);
+    await _editor(
+      tester,
+      _Repository(),
+      project: p.updateComponent(
+        t.copyWith(rect: const MakerRect(x: 10, y: 10, width: 8, height: 8)),
+      ),
+    );
+    await tester.tap(find.text('导出'));
+    await tester.pumpAndSettle();
+    final export = find.widgetWithText(ListTile, '实验研究包（不可安装）');
+    await tester.ensureVisible(export);
+    await tester.pumpAndSettle();
+    await tester.tap(export);
+    for (
+      var i = 0;
+      i < 180 && find.textContaining('实验导出被阻止').evaluate().isEmpty;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+    }
+    expect(picker.bytes, isNull);
+    expect(find.textContaining('实验导出被阻止'), findsOneWidget);
+    await _close(tester);
+  });
   testWidgets('检查问题可定位越界组件并修正且支持撤销', (tester) async {
     final base = WatchfaceProject.create(
       profile: MakerDeviceProfiles.band9,

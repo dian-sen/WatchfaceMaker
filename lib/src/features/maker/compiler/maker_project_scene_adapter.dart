@@ -22,10 +22,11 @@ abstract final class MakerProjectSceneAdapter {
         .where((c) => c.assetId != null)
         .map((c) => c.assetId!)
         .toSet();
+    // Unreferenced assets are retained for undo/history and are not rendered.
+    // Only missing declarations or duplicate identities are invalid here.
     if (declaredAssets.length != project.assets.length ||
-        !declaredAssets.containsAll(referencedAssets) ||
-        !referencedAssets.containsAll(declaredAssets)) {
-      throw const FormatException('工程包含孤立或未声明的图片资源');
+        !declaredAssets.containsAll(referencedAssets)) {
+      throw const FormatException('工程包含重复或未声明的图片资源');
     }
     if (layers.isEmpty ||
         layers.first.type != MakerComponentType.background ||

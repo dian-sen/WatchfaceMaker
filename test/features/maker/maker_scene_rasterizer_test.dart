@@ -188,6 +188,58 @@ void main() {
     expect(image.width, 4);
     expect(const NativeSceneCompiler().compile(s).inspection.numbers, isEmpty);
   });
+  test('translucent photo preview blends like editor and straight resources retain alpha', () async {
+    final recorder = ui.PictureRecorder();
+    ui.Canvas(recorder).drawColor(const ui.Color(0x80ff0000), ui.BlendMode.src);
+    final image = await recorderImage(recorder.endRecording());
+    addTearDown(image.dispose);
+    var p = WatchfaceProject.create(
+      profile: MakerDeviceProfiles.band9,
+      template: MakerTemplate.blank,
+    );
+    p = p.updateComponent(
+      p.components.first.copyWith(
+        style: p.components.first.style.copyWith(color: 0xffffffff),
+      ),
+    );
+    p = p.copyWith(
+      assets: [
+        MakerAsset(
+          id: 'half-red',
+          path: 'assets/r.png',
+          mimeType: 'image/png',
+          bytes: 32,
+          sha256: 'a' * 64,
+          width: 4,
+          height: 2,
+        ),
+      ],
+    );
+    p = p.addComponent(
+      MakerComponent.create(
+        type: MakerComponentType.image,
+        profile: p.profile,
+        layer: 1,
+      ).copyWith(
+        assetId: 'half-red',
+        rect: const MakerRect(x: 10, y: 10, width: 40, height: 20),
+      ),
+    );
+    final s = await MakerSceneRasterizer.rasterize(
+      p,
+      nativeId: '123456789',
+      images: {'half-red': image},
+    );
+    final raw = s.elements.whereType<NativeSceneImage>().single.image;
+    final offset = (10 * raw.width + 20) * 4;
+    expect(raw.rgba[offset], closeTo(255, 2));
+    expect(raw.rgba[offset + 3], closeTo(128, 2));
+    final preview = (20 * s.width + 30) * 4;
+    expect(s.preview.rgba[preview], closeTo(255, 2));
+    expect(s.preview.rgba[preview + 1], closeTo(127, 2));
+    expect(s.preview.rgba[preview + 2], closeTo(127, 2));
+    expect(s.preview.rgba[preview + 3], 255);
+  });
   test('unsupported formats missing images and clipped numeric fields are rejected', () async {
     final p = sample(MakerDeviceProfiles.band9),
         time = p.components.firstWhere(
