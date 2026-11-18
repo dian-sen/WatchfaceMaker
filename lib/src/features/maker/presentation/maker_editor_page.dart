@@ -13,6 +13,7 @@ import '../domain/maker_domain.dart';
 import '../compiler/asset_image_rasterizer.dart';
 import 'maker_canvas.dart';
 import 'maker_crop_page.dart';
+import 'maker_editor_diagnostics.dart';
 
 class MakerEditorPage extends StatefulWidget {
   const MakerEditorPage({
@@ -638,6 +639,83 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     if (result != null && mounted) await _export(result);
   }
 
+  Future<void> _showDiagnostics() async {
+    final issues = MakerEditorDiagnostics.inspect(_project);
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * .72,
+          child: Column(
+            children: [
+              ListTile(
+                leading: Icon(
+                  issues.any((i) => i.severity == MakerDiagnosticSeverity.error)
+                      ? Icons.error_outline
+                      : issues.length > 1
+                      ? Icons.warning_amber
+                      : Icons.check_circle_outline,
+                ),
+                title: Text(
+                  issues.length == 1 &&
+                          issues.first.code == 'bin_export_unavailable'
+                      ? '编辑检查通过'
+                      : '发现 ${issues.length - 1} 个编辑提示',
+                ),
+                subtitle: const Text('这些提示用于编辑和预览，不代表手环固件兼容性。'),
+              ),
+              const Divider(height: 1),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: issues.length,
+                  itemBuilder: (_, index) {
+                    final issue = issues[index];
+                    if (issue.code == 'bin_export_unavailable') {
+                      return const SizedBox.shrink();
+                    }
+                    final repaired = MakerEditorDiagnostics.repair(
+                      _project,
+                      issue,
+                    );
+                    return ListTile(
+                      leading: Icon(
+                        issue.severity == MakerDiagnosticSeverity.error
+                            ? Icons.error_outline
+                            : Icons.warning_amber_outlined,
+                      ),
+                      title: Text(issue.message),
+                      trailing: repaired == null
+                          ? null
+                          : TextButton(
+                              onPressed: () {
+                                Navigator.pop(sheetContext);
+                                _apply(_project.updateComponent(repaired));
+                                setState(() => _selectedId = repaired.id);
+                              },
+                              child: const Text('修正'),
+                            ),
+                      onTap: issue.componentId == null
+                          ? null
+                          : () {
+                              Navigator.pop(sheetContext);
+                              setState(() {
+                                _selectedId = issue.componentId;
+                                _tab = 2;
+                              });
+                            },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _preview() async {
     final snapshot = _project;
     setState(() => _busy = true);
@@ -717,6 +795,11 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                       icon: const Icon(Icons.redo),
                     ),
                     const Spacer(),
+                    IconButton(
+                      tooltip: '检查问题',
+                      onPressed: _busy ? null : _showDiagnostics,
+                      icon: const Icon(Icons.fact_check_outlined),
+                    ),
                     TextButton.icon(
                       onPressed: _busy ? null : _preview,
                       icon: const Icon(Icons.visibility_outlined),

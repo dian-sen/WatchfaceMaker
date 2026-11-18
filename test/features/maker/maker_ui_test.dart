@@ -173,6 +173,31 @@ Future<void> _close(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('检查问题可定位越界组件并修正且支持撤销', (tester) async {
+    final base = WatchfaceProject.create(
+      profile: MakerDeviceProfiles.band9,
+      template: MakerTemplate.blank,
+    );
+    final text =
+        MakerComponent.create(
+          type: MakerComponentType.text,
+          profile: base.profile,
+        ).copyWith(
+          text: 'A',
+          rect: const MakerRect(x: -10, y: 20, width: 100, height: 50),
+        );
+    await _editor(tester, _Repository(), project: base.addComponent(text));
+    await tester.tap(find.byTooltip('检查问题'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('组件超出'), findsOneWidget);
+    await tester.tap(find.text('修正').first);
+    await tester.pumpAndSettle();
+    expect(_canvas(tester).document.components.last.rect.x, 0);
+    await tester.tap(find.byTooltip('撤销'));
+    await tester.pump();
+    expect(_canvas(tester).document.components.last.rect.x, -10);
+    await _close(tester);
+  });
   testWidgets('图片组件可选图、调整取景并保存缩放位置', (tester) async {
     final previous = FilePickerPlatform.instance;
     final picker = _Picker();
