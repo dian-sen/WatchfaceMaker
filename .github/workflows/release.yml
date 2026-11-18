@@ -73,16 +73,33 @@ jobs:
             build/xms-wearable-lib/reports/
             build/test-results/
 
-      - name: Verify independent app identity and debug signature
+      - name: Sign and verify pinned Maker test APK
         shell: bash
+        env:
+          MAKER_TEST_KEYSTORE_B64: ${{ secrets.MAKER_TEST_KEYSTORE_B64 }}
+          MAKER_TEST_STORE_PASSWORD: ${{ secrets.MAKER_TEST_STORE_PASSWORD }}
         run: |
           set -euo pipefail
-          APK=build/app/outputs/flutter-apk/app-debug.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > "$RUNNER_TEMP/badging.txt"
-          python3 tool/verify_maker_identity.py "$RUNNER_TEMP/badging.txt"
+          test -n "$MAKER_TEST_KEYSTORE_B64" && test -n "$MAKER_TEST_STORE_PASSWORD"
+          umask 077
+          KEYSTORE="$RUNNER_TEMP/maker-test.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$MAKER_TEST_KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
+          unset MAKER_TEST_KEYSTORE_B64
           mkdir -p dist
-          cp "$APK" dist/WatchfaceMaker-0.9.2-17-arm64-debug.apk
+          APK=dist/WatchfaceMaker-0.9.2-17-arm64-debug.apk
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias maker-test \
+            --ks-pass env:MAKER_TEST_STORE_PASSWORD --key-pass env:MAKER_TEST_STORE_PASSWORD \
+            --out "$APK" build/app/outputs/flutter-apk/app-debug.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/maker-signature.txt"
+          cat "$RUNNER_TEMP/maker-signature.txt"
+          python3 tool/verify_maker_test_signature.py "$RUNNER_TEMP/maker-signature.txt"
+          "$BUILD_TOOLS/zipalign" -c 4 "$APK"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" > "$RUNNER_TEMP/badging.txt"
+          python3 tool/verify_maker_identity.py "$RUNNER_TEMP/badging.txt"
+          python3 tool/verify_apk_abi.py "$APK" --abi arm64-v8a --debug
+          cp tool/maker_test_certificate.sha256 dist/CERTIFICATE_SHA256.txt
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:

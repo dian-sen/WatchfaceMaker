@@ -89,6 +89,7 @@ flutter test --no-pub --reporter expanded --concurrency=2 "${test_targets[@]}"
 python3 -m unittest discover -s test/features/resources/services -p 'adb_watchface_export_test.py'
 python3 -m unittest discover -s test/tool -p 'verify_apk_abi_test.py'
 python3 -m unittest discover -s test/tool -p 'verify_maker_identity_test.py'
+python3 -m unittest discover -s test/tool -p 'verify_maker_test_signature_test.py'
 
 if "$verify_android"; then
   xms_revision=$(git -C android/xms-wearable-lib-cleanroom rev-parse HEAD)
