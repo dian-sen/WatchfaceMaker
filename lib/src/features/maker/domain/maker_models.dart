@@ -2,7 +2,7 @@ part of 'maker_domain.dart';
 
 enum MakerComponentType { background, time, date, battery, steps, text, image }
 
-enum MakerTemplate { blank, minimal, activity }
+enum MakerTemplate { blank, minimal, activity, photo }
 
 enum MakerExportCapability { unavailable }
 

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/maker_domain.dart';
 import '../presentation/maker_canvas.dart';
+import '../presentation/maker_fonts.dart';
 import 'maker_project_scene_adapter.dart';
 import 'native_face_input.dart';
 import 'native_scene_input.dart';
@@ -74,7 +75,7 @@ abstract final class MakerSceneRasterizer {
         style: TextStyle(
           color: Color(c.style.color).withValues(alpha: c.style.opacity),
           fontSize: c.style.fontSize,
-          fontFamily: c.style.fontFamily,
+          fontFamily: MakerFonts.resolve(c.style.fontFamily),
           fontWeight: c.style.bold ? FontWeight.w700 : FontWeight.w400,
           height: 1,
         ),

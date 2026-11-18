@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:crypto/crypto.dart' as crypto;
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_fonts.dart';
 import 'package:oronbox/src/features/maker/compiler/maker_scene_rasterizer.dart';
 import 'package:oronbox/src/features/maker/compiler/maker_project_scene_adapter.dart';
 import 'package:oronbox/src/features/maker/compiler/native_scene_compiler.dart';
@@ -46,20 +46,7 @@ WatchfaceProject sample(MakerDeviceProfile profile, {String date = 'MM/dd'}) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() async {
-    final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter-3.47.9';
-    final paths = [
-      '$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
-      '$sdk/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf',
-    ];
-    final loader = FontLoader('sans')
-      ..addFont(
-        File(paths.firstWhere((f) => File(f).existsSync()))
-            .readAsBytes()
-            .then(ByteData.sublistView),
-      );
-    await loader.load();
-  });
+  setUpAll(MakerFonts.loadForTests);
   test('real projects compile dynamic time dates percent steps and static text on both profiles', () async {
     for (final profile in MakerDeviceProfiles.all) {
       for (final format in ['MM/dd', 'dd/MM', 'yyyy-MM-dd']) {

@@ -1,24 +1,12 @@
-import 'dart:io';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_fonts.dart';
 import 'package:oronbox/src/features/maker/domain/maker_domain.dart';
 import 'package:oronbox/src/features/maker/compiler/maker_project_rasterizer.dart';
 import 'package:oronbox/src/features/maker/compiler/maker_native_compiler.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() async {
-    final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter-3.47.9';
-    final candidates = [
-      '$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
-      '$sdk/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf',
-    ];
-    final file = candidates.map(File.new).firstWhere((f) => f.existsSync());
-    final loader = FontLoader('sans')
-      ..addFont(Future.value(ByteData.sublistView(await file.readAsBytes())));
-    await loader.load();
-  });
+  setUpAll(MakerFonts.loadForTests);
   test(
     'both basic project canvases rasterize to dynamic native candidates',
     () async {

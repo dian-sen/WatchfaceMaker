@@ -49,13 +49,18 @@ class _MakerHomePageState extends State<MakerHomePage> {
     }
   }
 
-  Future<void> _open(WatchfaceProject project, {bool isNew = false}) async {
+  Future<void> _open(
+    WatchfaceProject project, {
+    bool isNew = false,
+    bool startWithPhoto = false,
+  }) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => MakerEditorPage(
           project: project,
           repository: _repository,
           isNew: isNew,
+          startWithPhoto: startWithPhoto,
         ),
       ),
     );
@@ -74,9 +79,9 @@ class _MakerHomePageState extends State<MakerHomePage> {
     final project = WatchfaceProject.create(
       profile: result.profile,
       name: result.photo ? '我的照片表盘' : '我的简约表盘',
-      template: MakerTemplate.minimal,
+      template: result.photo ? MakerTemplate.photo : MakerTemplate.minimal,
     );
-    await _open(project, isNew: true);
+    await _open(project, isNew: true, startWithPhoto: result.photo);
   }
 
   Future<void> _import() async {
@@ -350,7 +355,9 @@ class _NewProjectSheetState extends State<_NewProjectSheet> {
           ),
           const SizedBox(height: 12),
           Text(
-            _photo ? '进入编辑后，点击「背景 → 选择照片」。照片会自动铺满画布。' : '从干净的底色和数字时间开始，自由添加信息。',
+            _photo
+                ? '创建后直接选择照片并调整取景，时间放在上方；取消选图也可稍后添加。'
+                : '从干净的底色和数字时间开始，自由添加信息。',
           ),
           const SizedBox(height: 24),
           FilledButton(

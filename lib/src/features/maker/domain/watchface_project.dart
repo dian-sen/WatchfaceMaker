@@ -57,10 +57,12 @@ class WatchfaceProject {
 
     add(MakerComponentType.background, 0, profile.height.toDouble());
     if (template != MakerTemplate.blank) {
-      add(MakerComponentType.time, profile.height * 0.30, 82);
+      final timeY =
+          profile.height * (template == MakerTemplate.photo ? 0.12 : 0.30);
+      add(MakerComponentType.time, timeY, 82);
       add(
         MakerComponentType.date,
-        profile.height * 0.30 + 84,
+        timeY + 84,
         36,
         style: const MakerStyle(color: 0xFFA1B8CA, fontSize: 22),
       );

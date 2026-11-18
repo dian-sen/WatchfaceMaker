@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/maker_domain.dart';
+import 'maker_fonts.dart';
 
 /// Layout checks use the same font and single-line rendering as MakerCanvas.
 /// They describe an editable project, not device firmware compatibility.
@@ -29,7 +30,7 @@ abstract final class MakerEditorDiagnostics {
           text: value,
           style: TextStyle(
             fontSize: c.style.fontSize,
-            fontFamily: c.style.fontFamily,
+            fontFamily: MakerFonts.resolve(c.style.fontFamily),
             height: 1,
             fontWeight: c.style.bold ? FontWeight.w700 : FontWeight.w400,
           ),

@@ -24,10 +24,12 @@ class MakerEditorPage extends StatefulWidget {
     required this.project,
     required this.repository,
     this.isNew = false,
+    this.startWithPhoto = false,
   });
   final WatchfaceProject project;
   final MakerProjectRepository repository;
   final bool isNew;
+  final bool startWithPhoto;
   @override
   State<MakerEditorPage> createState() => _MakerEditorPageState();
 }
@@ -82,6 +84,11 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     WidgetsBinding.instance.addObserver(this);
     unawaited(_loadImages());
     _scheduleSave();
+    if (widget.startWithPhoto) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_photo());
+      });
+    }
   }
 
   @override
@@ -1058,6 +1065,38 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                 ),
             ],
           ),
+        if (selected.type == MakerComponentType.time ||
+            selected.type == MakerComponentType.date) ...[
+          const Text('显示格式'),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final format
+                  in selected.type == MakerComponentType.time
+                      ? const ['HH:mm', 'hh:mm']
+                      : const ['MM/dd', 'dd/MM', 'yyyy-MM-dd'])
+                ChoiceChip(
+                  label: Text(switch (format) {
+                    'HH:mm' => '24小时',
+                    'hh:mm' => '12小时',
+                    'MM/dd' => '月/日',
+                    'dd/MM' => '日/月',
+                    _ => '年-月-日',
+                  }),
+                  selected:
+                      selected.format == format ||
+                      selected.format.isEmpty &&
+                          format ==
+                              (selected.type == MakerComponentType.time
+                                  ? 'HH:mm'
+                                  : 'MM/dd'),
+                  onSelected: (_) => _update(selected.copyWith(format: format)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+        ],
         if (selected.type == MakerComponentType.text)
           OutlinedButton.icon(
             onPressed: _editText,
@@ -1128,6 +1167,40 @@ class _MakerEditorPageState extends State<MakerEditorPage>
         ),
         const SizedBox(height: 8),
         Text('位置 X ${selected.rect.x.round()} · Y ${selected.rect.y.round()}'),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => _update(
+                selected.copyWith(
+                  rect: selected.rect.copyWith(
+                    x: math.max(
+                      0,
+                      (_project.profile.width - selected.rect.width) / 2,
+                    ),
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.align_horizontal_center),
+              label: const Text('水平居中'),
+            ),
+            OutlinedButton.icon(
+              onPressed: () => _update(
+                selected.copyWith(
+                  rect: selected.rect.copyWith(
+                    y: math.max(
+                      0,
+                      (_project.profile.height - selected.rect.height) / 2,
+                    ),
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.align_vertical_center),
+              label: const Text('垂直居中'),
+            ),
+          ],
+        ),
         Wrap(
           spacing: 4,
           children: [

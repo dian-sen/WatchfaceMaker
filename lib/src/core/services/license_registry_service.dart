@@ -3,6 +3,10 @@ import 'package:flutter/services.dart';
 
 class LicenseRegistryService {
   static const _licenses = [
+    (
+      package: 'Maker bundled Roboto',
+      asset: 'assets/licenses/maker_roboto.txt',
+    ),
     (package: 'OronBox', asset: 'assets/licenses/oronbox.txt'),
     (package: 'AstroBox-Public', asset: 'assets/licenses/astrobox_public.txt'),
     (

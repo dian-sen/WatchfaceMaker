@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/maker_domain.dart';
 import 'native_face_input.dart';
 import '../presentation/maker_canvas.dart';
+import '../presentation/maker_fonts.dart';
 
 /// Explicit basic IR subset. Unsupported visible data is never silently baked.
 abstract final class MakerProjectRasterizer {
@@ -74,7 +75,7 @@ abstract final class MakerProjectRasterizer {
           style: TextStyle(
             color: Color(time.style.color),
             fontSize: time.style.fontSize,
-            fontFamily: time.style.fontFamily,
+            fontFamily: MakerFonts.resolve(time.style.fontFamily),
             fontWeight: time.style.bold ? FontWeight.w700 : FontWeight.w400,
             height: 1,
           ),

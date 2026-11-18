@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -9,7 +8,7 @@ import 'package:cross_file/cross_file.dart';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/services.dart' show FontLoader;
+import 'package:oronbox/src/features/maker/presentation/maker_fonts.dart';
 import 'package:oronbox/src/features/maker/compiler/native_scene_inspector.dart';
 import 'package:oronbox/src/app/app_localizations_delegates.dart';
 import 'package:oronbox/src/app/generated/app_localizations.dart';
@@ -92,6 +91,7 @@ base class _Picked extends PlatformFile {
 }
 
 class _Picker extends FilePickerPlatform {
+  int pickCount = 0;
   Uint8List? picked;
   String pickedName = 'photo.png';
   @override
@@ -107,7 +107,10 @@ class _Picker extends FilePickerPlatform {
     WindowsOptions windowsOptions = const WindowsOptions(),
     LinuxOptions linuxOptions = const LinuxOptions(),
     WebOptions webOptions = const WebOptions(),
-  }) async => picked == null ? null : _Picked(picked!, fileName: pickedName);
+  }) async {
+    pickCount++;
+    return picked == null ? null : _Picked(picked!, fileName: pickedName);
+  }
 
   Uint8List? bytes;
   String? fileName;
@@ -177,20 +180,97 @@ Future<void> _close(WidgetTester tester) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() async {
-    final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter-3.47.9';
-    final paths = [
-      '$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
-      '$sdk/engine/src/flutter/txt/third_party/fonts/Roboto-Regular.ttf',
-    ];
-    final loader = FontLoader('sans')
-      ..addFont(
-        File(paths.firstWhere((p) => File(p).existsSync()))
-            .readAsBytes()
-            .then(ByteData.sublistView),
-      );
-    await loader.load();
+  setUpAll(MakerFonts.loadForTests);
+  testWidgets('照片起点只选图一次，取消后保留模板并可继续编辑', (tester) async {
+    final previous = FilePickerPlatform.instance;
+    final picker = _Picker();
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    final repository = _Repository();
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('zh'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MakerHomePage(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('开始制作'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('创建并开始编辑'));
+    await tester.pumpAndSettle();
+    expect(picker.pickCount, 1);
+    expect(repository.storedImage, isNull);
+    final document = _canvas(tester).document;
+    expect(document.assets, isEmpty);
+    expect(
+      document.components
+          .firstWhere((c) => c.type == MakerComponentType.time)
+          .rect
+          .y,
+      closeTo(document.profile.height * .12, .01),
+    );
+    await _addDate(tester);
+    await tester.pump(const Duration(seconds: 1));
+    expect(picker.pickCount, 1);
+    expect(repository.saved, isNotEmpty);
+    expect(tester.takeException(), isNull);
+    await _close(tester);
   });
+
+  testWidgets('时间日期格式和居中操作可撤销并保存', (tester) async {
+    final repository = _Repository();
+    await _editor(tester, repository);
+    await tester.tap(find.text('图层'));
+    await tester.pump();
+    final timeLayer = find.widgetWithText(ListTile, '数字时间');
+    await tester.ensureVisible(timeLayer);
+    await tester.tap(timeLayer);
+    await tester.tap(find.text('样式'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, '12小时'));
+    await tester.pump();
+    expect(
+      _canvas(tester).document.components
+          .firstWhere((c) => c.type == MakerComponentType.time)
+          .format,
+      'hh:mm',
+    );
+    await tester.tap(find.byTooltip('撤销'));
+    await tester.pump();
+    expect(
+      _canvas(tester).document.components
+          .firstWhere((c) => c.type == MakerComponentType.time)
+          .format,
+      'HH:mm',
+    );
+    final center = find.text('垂直居中');
+    await tester.ensureVisible(center);
+    await tester.pumpAndSettle();
+    await tester.tap(center);
+    await tester.pump();
+    final time = _canvas(tester).document.components
+        .firstWhere((c) => c.type == MakerComponentType.time);
+    expect(
+      time.rect.y,
+      closeTo(
+        (_canvas(tester).document.profile.height - time.rect.height) / 2,
+        .01,
+      ),
+    );
+    await _addDate(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, '日/月'));
+    await tester.pump();
+    expect(_canvas(tester).document.components.last.format, 'dd/MM');
+    await tester.tap(find.text('保存'));
+    await tester.pump();
+    expect(repository.saved.last.components.last.format, 'dd/MM');
+    expect(tester.takeException(), isNull);
+    await _close(tester);
+  });
+
   testWidgets('360px手机制作页和导出面板无溢出且可滚动', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(360, 800);

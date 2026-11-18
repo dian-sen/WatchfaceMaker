@@ -1,21 +1,11 @@
-import 'dart:io';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_fonts.dart';
 import 'package:oronbox/src/features/maker/domain/maker_domain.dart';
 import 'package:oronbox/src/features/maker/presentation/maker_editor_diagnostics.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() async {
-    final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter-3.47.9';
-    final file = File(
-      '$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
-    );
-    final font = FontLoader('sans')
-      ..addFont(Future.value(ByteData.sublistView(await file.readAsBytes())));
-    await font.load();
-  });
+  setUpAll(MakerFonts.loadForTests);
   WatchfaceProject base() => WatchfaceProject.create(
     profile: MakerDeviceProfiles.band9,
     template: MakerTemplate.blank,

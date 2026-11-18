@@ -118,6 +118,32 @@ void main() {
   });
 
   test(
+    'photo template leaves the subject area free and persists on both profiles',
+    () async {
+      for (final profile in MakerDeviceProfiles.all) {
+        final photo = WatchfaceProject.create(
+          profile: profile,
+          template: MakerTemplate.photo,
+        );
+        final minimal = WatchfaceProject.create(profile: profile);
+        MakerComponent time(WatchfaceProject p) =>
+            p.components.firstWhere((c) => c.type == MakerComponentType.time);
+        expect(time(photo).rect.y, closeTo(profile.height * .12, .001));
+        expect(time(photo).rect.y, lessThan(time(minimal).rect.y));
+        await repository.save(photo);
+        final reopened = await MakerProjectRepository(rootDirectory: directory)
+            .load(photo.id);
+        expect(reopened!.toJson(), photo.toJson());
+        final archive = await repository.exportProject(photo);
+        final imported = await repository.importProject(archive);
+        expect(time(imported).rect.toJson(), time(photo).rect.toJson());
+        expect(imported.profile.id, profile.id);
+        expect(imported.id, isNot(photo.id));
+      }
+    },
+  );
+
+  test(
     'image crop roundtrips, clamps source geometry and rejects invalid values',
     () {
       const crop = MakerImageCrop(zoom: 2, x: .2, y: .8);

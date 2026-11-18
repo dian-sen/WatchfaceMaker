@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/maker_domain.dart';
+import 'maker_fonts.dart';
 
 class MakerPreviewData {
   const MakerPreviewData({
@@ -197,7 +198,7 @@ class MakerCanvasPainter extends CustomPainter {
             fontSize: layer.style.fontSize,
             height: 1,
             fontWeight: layer.style.bold ? FontWeight.w700 : FontWeight.w400,
-            fontFamily: layer.style.fontFamily,
+            fontFamily: MakerFonts.resolve(layer.style.fontFamily),
           ),
         ),
         textDirection: TextDirection.ltr,
