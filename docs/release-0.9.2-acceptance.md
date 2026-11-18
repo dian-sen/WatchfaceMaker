@@ -18,7 +18,9 @@ Read-only preflight found no installed `dev.xiaom.watchfacemaker` for user 0; St
 - Installed identity: `dev.xiaom.watchfacemaker`, versionCode17, versionName0.9.2, minSdk26/targetSdk36.
 - Installed `base.apk` SHA-256 matched the downloaded artifact exactly.
 - `am start -W` returned `Status: ok`; Maker process and resumed activity were present. Targeted `AndroidRuntime:E` / `flutter:E` log read returned no errors during this observation.
-- Accessibility Service was OFF. UIAutomator returned only the Minis overlay hierarchy, not reliable Maker nodes. Therefore first-run agreements were not accepted by automation and the full new/edit/save/reopen/export flow is **not yet phone-validated**. Existing CI widget tests are not a substitute for that missing phone evidence.
+- Accessibility Service was OFF. UIAutomator returned only the Minis overlay hierarchy, not reliable Maker nodes. No first-run agreements were accepted by automation.
+- A subsequent read-only screen capture showed the actual 9 Pro photo editor with a selected time component, photograph, date, battery and centering controls. This confirms the editor was reached and visibly rendered, rather than only a successful activity launch. The active design had overlapping time/date; the user's in-progress project was not changed by automation.
+- The complete phone new/edit/save/reopen/export flow is **not yet validated**. A screenshot is not evidence of persistence or export success, and CI widget tests do not replace that missing phone evidence.
 
 ## Minimum clock research progress
 
