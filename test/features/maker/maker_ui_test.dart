@@ -237,7 +237,7 @@ void main() {
     }
     expect(find.byKey(const ValueKey('crop-preview')), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 25));
     }
