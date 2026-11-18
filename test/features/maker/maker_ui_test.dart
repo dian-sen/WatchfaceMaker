@@ -191,6 +191,61 @@ void main() {
       );
     await loader.load();
   });
+  testWidgets('360px手机制作页和导出面板无溢出且可滚动', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 800);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await _editor(tester, _Repository());
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byTooltip('检查问题'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('编辑检查'), findsWidgets);
+    Navigator.of(tester.element(find.textContaining('编辑检查').first)).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('导出'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('设备 BIN · 尚未验证'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await _close(tester);
+  });
+  testWidgets('取消照片取景不会修改工程或写入资产', (tester) async {
+    final prior = FilePickerPlatform.instance,
+        picker = _Picker()
+          ..picked = base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',
+          );
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = prior);
+    final repository = _Repository();
+    await _editor(tester, repository);
+    final before = jsonEncode(_canvas(tester).document.toJson());
+    await tester.tap(find.text('添加'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ActionChip, '图片'));
+    for (
+      var i = 0;
+      i < 80 && find.byKey(const ValueKey('crop-preview')).evaluate().isEmpty;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+    }
+    expect(find.byKey(const ValueKey('crop-preview')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pageBack();
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 25));
+    }
+    expect(find.byType(MakerCropPage), findsNothing);
+    expect(repository.storedImage, isNull);
+    expect(jsonEncode(_canvas(tester).document.toJson()), before);
+    await _close(tester);
+  });
   testWidgets('实验研究包导出保留动态时分且不可安装', (tester) async {
     final previous = FilePickerPlatform.instance, picker = _Picker();
     FilePickerPlatform.instance = picker;
