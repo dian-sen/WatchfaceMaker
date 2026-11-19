@@ -35,7 +35,11 @@ python3 -m unittest discover -s test/tool -p 'audit_n67_runtime_test.py'
 
 将 `docs/evidence/cross-check-n67-candidate.ts` 复制到上述固定参考仓库根目录，在已安装 tsx 依赖的环境以相同 `MAKER_N67_CANDIDATE_DIR` 运行。脚本断言完整 ID/版本、类型+定义 ID 查找、原始像素哈希和零警告，失败则非零退出，不联网、不操作设备。
 
-本地最终回归：Maker 非 UI + 资源分类共 **84 项通过**（含私有样本），只读 Python 审计 **9 项通过**（旧4+新5），静态分析无问题。未将本机 widget runner 的已知 Stack overflow 算作通过。未重新跑 Android/Gradle/APK；研究代码的远程结果另行补录。
+本地最终回归：Maker 非 UI + 资源分类共 **84 项通过**（含私有样本），只读 Python 审计 **9 项通过**（旧4+新5），静态分析无问题。未将本机 widget runner 的已知 Stack overflow 算作通过。
+
+2026-11-20 00:46（UTC+08:00）补录：研究代码提交 `cebbf42` 的无 APK 工作流 `44569282443` / job `135719592573` 成功，Maker **99 项通过、1 项私有样本明确跳过**（本地已验证），另有 **5 项 n67 Python 摘要审计测试通过**，静态分析无问题。完整 ID/版本、严格调色板和离线预检用例均实际执行。本轮未重新跑 Android/Gradle/APK。限域子审查因服务超时没有最终结论，不作为审查通过证据。
+
+副屏结束后另行只读核对：原辅助服务集合相同（系统列表顺序变化，不重写设置）、辅助开关相同、无线 ADB 关闭、ADB TCP 端口未设置，专用 scrcpy/bridge 进程和套接字已退出。私有截图和会话元数据仅存仓库外的受限目录，不提交设备标识截图。
 
 ## 仍未满足的写入门槛
 
