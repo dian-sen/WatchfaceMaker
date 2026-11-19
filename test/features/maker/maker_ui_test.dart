@@ -10,6 +10,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:oronbox/src/features/maker/presentation/maker_fonts.dart';
 import 'package:oronbox/src/features/maker/compiler/native_scene_inspector.dart';
+import 'package:oronbox/src/features/maker/compiler/native_scene_input.dart';
+import 'package:oronbox/src/features/maker/compiler/native_scene_compiler.dart';
+import 'package:oronbox/src/features/maker/compiler/native_face_input.dart';
+import 'package:oronbox/src/features/maker/presentation/maker_research_preview_page.dart';
 import 'package:oronbox/src/app/app_localizations_delegates.dart';
 import 'package:oronbox/src/app/generated/app_localizations.dart';
 import 'package:oronbox/src/features/maker/data/maker_project_repository.dart';
@@ -27,6 +31,21 @@ class _Repository extends MakerProjectRepository {
   bool failSave = false;
   int reads = 0;
   Uint8List? storedImage;
+  Uint8List? exportedJsonBytes;
+  WatchfaceProject? exportedJsonProject;
+  Uint8List? importedBytes;
+
+  @override
+  Future<Uint8List> exportProjectJson(WatchfaceProject project) async {
+    exportedJsonProject = project;
+    return exportedJsonBytes ?? Uint8List(0);
+  }
+
+  @override
+  Future<WatchfaceProject> importProject(Uint8List bytes) async {
+    importedBytes = Uint8List.fromList(bytes);
+    return _project().copyWith(id: 'imported-ui-project');
+  }
 
   @override
   Future<WatchfaceProject> addImage(
@@ -79,7 +98,11 @@ base class _Picked extends PlatformFile {
   @override
   String get name => fileName;
   @override
-  XFile get xFile => throw UnimplementedError();
+  XFile get xFile => XFile.fromData(
+    data,
+    name: fileName,
+    mimeType: 'application/octet-stream',
+  );
   @override
   int? lengthSync() => data.length;
   @override
@@ -92,7 +115,10 @@ base class _Picked extends PlatformFile {
 
 class _Picker extends FilePickerPlatform {
   int pickCount = 0;
+  FileType? lastType;
+  List<String>? lastAllowedExtensions;
   Uint8List? picked;
+  PlatformFile? pickedFile;
   String pickedName = 'photo.png';
   @override
   Future<PlatformFile?> pickFile({
@@ -109,7 +135,10 @@ class _Picker extends FilePickerPlatform {
     WebOptions webOptions = const WebOptions(),
   }) async {
     pickCount++;
-    return picked == null ? null : _Picked(picked!, fileName: pickedName);
+    lastType = type;
+    lastAllowedExtensions = allowedExtensions;
+    return pickedFile ??
+        (picked == null ? null : _Picked(picked!, fileName: pickedName));
   }
 
   Uint8List? bytes;
@@ -267,6 +296,92 @@ void main() {
     await tester.tap(find.text('保存'));
     await tester.pump();
     expect(repository.saved.last.components.last.format, 'dd/MM');
+    expect(tester.takeException(), isNull);
+    await _close(tester);
+  });
+
+  testWidgets('工程选择器不过滤未知MIME并将wfproject完整交给导入器', (tester) async {
+    final previous = FilePickerPlatform.instance;
+    final picker = _Picker()
+      ..pickedFile = _Picked(
+        Uint8List.fromList([0x50, 0x4b, 3, 4, 9]),
+        fileName: '带照片.wfproject',
+      );
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    final repository = _Repository();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MakerHomePage(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('导入工程'));
+    await tester.pumpAndSettle();
+    expect(picker.lastType, FileType.any);
+    expect(picker.lastAllowedExtensions, isNull);
+    expect(repository.importedBytes, [0x50, 0x4b, 3, 4, 9]);
+    await _close(tester);
+  });
+
+  testWidgets('experimental face opens a labeled read-only decoded preview', (
+    tester,
+  ) async {
+    NativeRgbaImage solid(int w, int h, List<int> rgba) => NativeRgbaImage(
+      width: w,
+      height: h,
+      rgba: List.generate(w * h * 4, (i) => rgba[i % 4]),
+    );
+    final digits = List.generate(10, (i) => solid(6, 8, [i * 16, 20, 40, 255]));
+    final bg = solid(192, 490, [12, 18, 28, 255]);
+    final candidate = const NativeSceneCompiler()
+        .compile(
+          NativeSceneInput(
+            width: 192,
+            height: 490,
+            id: '123456789',
+            name: 'Preview test',
+            background: bg,
+            preview: solid(96, 245, [12, 18, 28, 255]),
+            numbers: [
+              NativeSceneNumber(x: 40, y: 50, source: 'hour', digits: digits),
+              NativeSceneNumber(x: 80, y: 50, source: 'minute', digits: digits),
+            ],
+          ),
+        )
+        .bytes;
+    final previous = FilePickerPlatform.instance;
+    final picker = _Picker()
+      ..pickedFile = _Picked(candidate, fileName: 'test.experimental.face');
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    final repository = _Repository();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MakerHomePage(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('导入工程'));
+    await tester.pump(const Duration(milliseconds: 400));
+    for (var i = 0; i < 100 && find.byType(RawImage).evaluate().isEmpty; i++) {
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
+    await tester.pumpAndSettle();
+    expect(find.byType(MakerResearchPreviewPage), findsOneWidget);
+    expect(find.textContaining('这是实验研究包，不是可安装 BIN'), findsOneWidget);
+    expect(find.textContaining('192 × 490'), findsOneWidget);
+    expect(find.byType(RawImage), findsOneWidget);
+    expect(repository.importedBytes, isNull);
     expect(tester.takeException(), isNull);
     await _close(tester);
   });
@@ -792,6 +907,57 @@ void main() {
     expect(frame.image.height, project.profile.height);
     frame.image.dispose();
     codec!.dispose();
+    await _close(tester);
+  });
+
+  testWidgets('含图工程JSON导出由仓库读取照片字节', (tester) async {
+    final previousPicker = FilePickerPlatform.instance;
+    final picker = _Picker();
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previousPicker);
+    final repository = _Repository()..imageGate = Completer<Uint8List?>();
+    final base = _project();
+    final asset = MakerAsset(
+      id: 'photo',
+      path: 'assets/${'a' * 64}.png',
+      mimeType: 'image/png',
+      bytes: 1,
+      sha256: 'a' * 64,
+      width: 1,
+      height: 1,
+    );
+    final project = base.copyWith(
+      assets: [asset],
+      components: [
+        ...base.components.where(
+          (c) => c.type != MakerComponentType.background,
+        ),
+        MakerComponent.create(
+          type: MakerComponentType.background,
+          profile: base.profile,
+        ).copyWith(assetId: asset.id, layer: -1),
+      ],
+    );
+    await _editor(tester, repository, project: project);
+    await tester.tap(find.text('导出'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('工程 JSON'));
+    await tester.pump(const Duration(milliseconds: 400));
+    repository.imageGate!.complete(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',
+      ),
+    );
+    for (var i = 0; i < 40 && picker.bytes == null; i++) {
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
+    expect(repository.exportedJsonProject?.assets.single.id, 'photo');
+    expect(picker.fileName, '测试作品.json');
+    expect(picker.mimeType, 'application/json');
+    expect(picker.bytes, isNotNull);
     await _close(tester);
   });
 }

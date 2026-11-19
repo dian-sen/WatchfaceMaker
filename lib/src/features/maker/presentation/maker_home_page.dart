@@ -7,6 +7,7 @@ import 'package:oronbox/src/app/theme/coloros_design_tokens.dart';
 import '../data/maker_project_repository.dart';
 import '../domain/maker_domain.dart';
 import 'maker_editor_page.dart';
+import 'maker_research_preview_page.dart';
 
 class MakerHomePage extends StatefulWidget {
   const MakerHomePage({super.key, this.repository});
@@ -87,16 +88,38 @@ class _MakerHomePageState extends State<MakerHomePage> {
   Future<void> _import() async {
     setState(() => _importing = true);
     try {
-      final picked = await FilePicker.pickFile(
-        type: FileType.custom,
-        allowedExtensions: const ['json', 'zip', 'wfproject'],
-      );
+      final picked = await FilePicker.pickFile(type: FileType.any);
       if (picked == null) return;
-      final file = picked.xFile;
-      if (await file.length() > 16 * 1024 * 1024) {
-        throw const FormatException('工程不能超过 16 MB');
+      const maxBytes = 16 * 1024 * 1024;
+      final declaredLength = await picked.length();
+      if (declaredLength != null && declaredLength > maxBytes) {
+        throw const FormatException('文件不能超过 16 MB');
       }
-      final Uint8List bytes = await file.readAsBytes();
+      final output = BytesBuilder(copy: false);
+      await for (final chunk in picked.readAsByteStream()) {
+        if (chunk.length > maxBytes - output.length) {
+          throw const FormatException('文件不能超过 16 MB');
+        }
+        output.add(chunk);
+      }
+      final Uint8List bytes = output.takeBytes();
+      final dot = picked.name.lastIndexOf('.');
+      final extension = dot < 0 ? '' : picked.name.substring(dot).toLowerCase();
+      if (extension == '.face') {
+        if (!_isExperimentalFace(bytes)) {
+          throw const FormatException('研究包文件头无效');
+        }
+        if (!mounted) return;
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => MakerResearchPreviewPage(bytes: bytes),
+          ),
+        );
+        return;
+      }
+      if (!const ['.json', '.zip', '.wfproject'].contains(extension)) {
+        throw const FormatException('仅支持 .json、.zip、.wfproject 或实验研究包 .face');
+      }
       final project = await _repository.importProject(bytes);
       if (mounted) await _open(project);
     } catch (error) {
@@ -105,6 +128,13 @@ class _MakerHomePageState extends State<MakerHomePage> {
       if (mounted) setState(() => _importing = false);
     }
   }
+
+  bool _isExperimentalFace(Uint8List bytes) =>
+      bytes.length >= 4 &&
+      bytes[0] == 0x5a &&
+      bytes[1] == 0xa5 &&
+      bytes[2] == 0x34 &&
+      bytes[3] == 0x12;
 
   Future<void> _delete(WatchfaceProject project) async {
     final confirmed = await showDialog<bool>(

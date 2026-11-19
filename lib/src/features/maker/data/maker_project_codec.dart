@@ -31,8 +31,66 @@ class _MakerCodec {
   const _MakerCodec(this.limits);
   final MakerImportLimits limits;
 
-  WatchfaceProject parseJson(Uint8List bytes) {
-    if (bytes.isEmpty || bytes.length > limits.maxJsonBytes) {
+  WatchfaceProject parseJson(Uint8List bytes) =>
+      _parseJson(_decodeJson(bytes, limits.maxJsonBytes), bytes.length);
+
+  ({WatchfaceProject project, Map<String, Uint8List> assets})
+  parseJsonWithEmbeddedAssets(Uint8List bytes) {
+    if (bytes.length > limits.maxInputBytes) {
+      throw const FormatException('工程 JSON 过大');
+    }
+    final value = _decodeJson(bytes, limits.maxInputBytes);
+    final manifest = Map<String, dynamic>.from(value)..remove('embeddedAssets');
+    final manifestBytes = utf8.encode(jsonEncode(manifest));
+    if (manifestBytes.length > limits.maxJsonBytes) {
+      throw const FormatException('工程 JSON 清单过大');
+    }
+    final project = _parseJson(manifest, bytes.length);
+    final encodedAssets = value['embeddedAssets'];
+    if (value.containsKey('embeddedAssets') &&
+        encodedAssets is! Map<String, dynamic>) {
+      throw const FormatException('JSON embeddedAssets 必须为对象');
+    }
+    if (encodedAssets is! Map<String, dynamic>) {
+      if (project.assets.isNotEmpty) {
+        throw const FormatException(
+          '此JSON只含照片清单，不含照片本身；请用原照片重新制作，或改用含图JSON/工程ZIP导出',
+        );
+      }
+      return (project: project, assets: <String, Uint8List>{});
+    }
+    final restored = <String, Uint8List>{};
+    for (final asset in project.assets) {
+      final encoded = encodedAssets[asset.id];
+      if (encoded is! String) {
+        throw const FormatException('JSON 缺少图片内容');
+      }
+      final maxEncodedLength = ((asset.bytes + 2) ~/ 3) * 4;
+      if (encoded.length != maxEncodedLength ||
+          encoded.length > ((limits.maxImageBytes + 2) ~/ 3) * 4) {
+        throw const FormatException('JSON 图片字节长度无效');
+      }
+      try {
+        final image = base64Decode(encoded);
+        if (image.length > limits.maxImageBytes) {
+          throw const FormatException('图片超过大小限制');
+        }
+        verifyAsset(asset, image);
+        restored[asset.id] = Uint8List.fromList(image);
+      } on FormatException {
+        rethrow;
+      } catch (_) {
+        throw const FormatException('JSON 图片内容无效');
+      }
+    }
+    if (encodedAssets.keys.any((id) => !restored.containsKey(id))) {
+      throw const FormatException('JSON 含未声明图片');
+    }
+    return (project: project, assets: restored);
+  }
+
+  Map<String, dynamic> _decodeJson(Uint8List bytes, int maxBytes) {
+    if (bytes.isEmpty || bytes.length > maxBytes) {
       throw const FormatException('工程 JSON 为空或过大');
     }
     final text = utf8.decode(bytes, allowMalformed: false);
@@ -64,13 +122,17 @@ class _MakerCodec {
     if (value is! Map<String, dynamic>) {
       throw const FormatException('工程 JSON 顶层必须为对象');
     }
+    return value;
+  }
+
+  WatchfaceProject _parseJson(Map<String, dynamic> value, int inputBytes) {
     final project = WatchfaceProject.fromJson(value);
     if (project.components.length > limits.maxComponents ||
         project.assets.length > limits.maxAssets ||
         project.assets.length + 1 > limits.maxFiles) {
       throw const FormatException('工程组件或资源数量超限');
     }
-    var total = bytes.length;
+    var total = inputBytes;
     for (final asset in project.assets) {
       _dimensions(asset.width, asset.height);
       if (asset.bytes > limits.maxImageBytes) {

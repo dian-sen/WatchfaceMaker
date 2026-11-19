@@ -316,6 +316,36 @@ class MakerProjectRepository {
   }
 
   /// Engineering archive only: never a firmware BIN or an executable project.
+  Future<Uint8List> exportProjectJson(WatchfaceProject project) =>
+      _exclusive((root) async {
+        _validId(project.id);
+        final codec = _MakerCodec(limits);
+        final value = Map<String, dynamic>.from(project.toJson());
+        final embedded = <String, String>{};
+        var total = 0;
+        for (final asset in project.assets) {
+          final image = await _read(
+            root,
+            '${project.id}/${asset.path}',
+            limits.maxImageBytes,
+          );
+          if (image == null) throw const FormatException('工程缺少图片，无法导出');
+          codec.verifyAsset(asset, image);
+          total += image.length;
+          if (total > limits.maxExpandedBytes) {
+            throw const FormatException('JSON 素材总量超限，请改用工程 ZIP');
+          }
+          embedded[asset.id] = base64Encode(image);
+        }
+        if (embedded.isNotEmpty) value['embeddedAssets'] = embedded;
+        final bytes = Uint8List.fromList(utf8.encode(jsonEncode(value)));
+        if (bytes.length > limits.maxInputBytes) {
+          throw const FormatException('含图片 JSON 超过 16 MB，请改用工程 ZIP');
+        }
+        codec.parseJsonWithEmbeddedAssets(bytes);
+        return bytes;
+      });
+
   Future<Uint8List> exportProject(WatchfaceProject project) => _exclusive((
     root,
   ) async {
@@ -361,13 +391,15 @@ class MakerProjectRepository {
     // Snapshot caller-owned mutable buffers before the first asynchronous step.
     final safeBytes = Uint8List.fromList(bytes);
     final codec = _MakerCodec(limits);
-    final files =
-        safeBytes.length >= 4 && safeBytes[0] == 0x50 && safeBytes[1] == 0x4b
+    final isZip =
+        safeBytes.length >= 4 && safeBytes[0] == 0x50 && safeBytes[1] == 0x4b;
+    final files = isZip
         ? codec.readZip(safeBytes)
         : <String, Uint8List>{'project.json': safeBytes};
     final json = files['project.json'];
     if (json == null) throw const FormatException('工程包缺少 project.json');
-    final original = codec.parseJson(json);
+    final parsed = isZip ? null : codec.parseJsonWithEmbeddedAssets(json);
+    final original = parsed?.project ?? codec.parseJson(json);
     final allowed = {
       'project.json',
       ...original.assets.map((asset) => asset.path),
@@ -375,11 +407,14 @@ class MakerProjectRepository {
     if (files.keys.any((path) => !allowed.contains(path))) {
       throw const FormatException('工程包含未声明或不支持的文件');
     }
-    for (final asset in original.assets) {
-      final imageBytes = files[asset.path];
-      if (imageBytes == null) throw const FormatException('工程包缺少声明的图片');
-      codec.verifyAsset(asset, imageBytes);
+    if (isZip) {
+      for (final asset in original.assets) {
+        final imageBytes = files[asset.path];
+        if (imageBytes == null) throw const FormatException('工程包缺少声明的图片');
+        codec.verifyAsset(asset, imageBytes);
+      }
     }
+    final assetBytes = parsed?.assets ?? const <String, Uint8List>{};
     return _exclusive((root) async {
       String id;
       do {
@@ -392,7 +427,9 @@ class MakerProjectRepository {
       final project = original.copyWith(id: id);
       try {
         for (final asset in project.assets) {
-          await _atomicWrite(root, '$id/${asset.path}', files[asset.path]!);
+          final imageBytes = assetBytes[asset.id] ?? files[asset.path];
+          if (imageBytes == null) throw const FormatException('工程包缺少图片');
+          await _atomicWrite(root, '$id/${asset.path}', imageBytes);
         }
         await _save(root, project);
         return project;

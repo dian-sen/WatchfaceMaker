@@ -343,6 +343,86 @@ void main() {
     await expectLater(repository.exportProject(value), throwsFormatException);
   });
 
+  test('embedded JSON roundtrips photo bytes; legacy manifest-only JSON fails with repair guidance', () async {
+    final original = project();
+    final photo = image.encodePng(
+      image.Image(width: 3, height: 4, numChannels: 4),
+    );
+    final withImage = await repository.addImage(
+      original,
+      photo,
+      fileName: 'selfie.png',
+    );
+    await repository.save(withImage);
+    final json = await repository.exportProjectJson(withImage);
+    final decoded = jsonDecode(utf8.decode(json)) as Map<String, dynamic>;
+    expect(decoded['embeddedAssets'], isA<Map<String, dynamic>>());
+    final restored = await repository.importProject(json);
+    expect(restored.id, isNot(withImage.id));
+    expect(restored.assets.single.sha256, withImage.assets.single.sha256);
+    expect(
+      await repository.readAsset(restored, restored.assets.single.id),
+      photo,
+    );
+    final reopened = await MakerProjectRepository(rootDirectory: directory)
+        .load(restored.id);
+    expect(
+      await repository.readAsset(reopened!, reopened.assets.single.id),
+      photo,
+    );
+    await expectLater(
+      repository.importProject(
+        Uint8List.fromList(utf8.encode(jsonEncode(withImage.toJson()))),
+      ),
+      throwsA(
+        isA<FormatException>().having(
+          (e) => e.message,
+          'message',
+          contains('JSON'),
+        ),
+      ),
+    );
+    expect((await repository.listProjects()).length, 2);
+  });
+
+  test('embedded JSON rejects tampered hashes, extra assets, wrong types and oversized manifest without partial writes', () async {
+    final withImage = await repository.addImage(
+      project(),
+      image.encodePng(image.Image(width: 2, height: 3)),
+    );
+    final original = await repository.exportProjectJson(withImage);
+    final base = jsonDecode(utf8.decode(original)) as Map<String, dynamic>;
+    Uint8List encoded(Map<String, dynamic> value) =>
+        Uint8List.fromList(utf8.encode(jsonEncode(value)));
+    final variants = <Map<String, dynamic>>[];
+    Map<String, dynamic> clone() =>
+        jsonDecode(jsonEncode(base)) as Map<String, dynamic>;
+    final hash = clone();
+    (hash['assets'] as List).first['sha256'] = 'b' * 64;
+    variants.add(hash);
+    final extra = clone();
+    (extra['embeddedAssets'] as Map)['undeclared'] = base64Encode([1]);
+    variants.add(extra);
+    final wrong = clone()..['embeddedAssets'] = [];
+    variants.add(wrong);
+    final malformed = clone();
+    (malformed['embeddedAssets'] as Map)[withImage.assets.single.id] = '@@@@';
+    variants.add(malformed);
+    for (final invalid in variants) {
+      await expectLater(
+        repository.importProject(encoded(invalid)),
+        throwsFormatException,
+      );
+    }
+    expect(await repository.listProjects(), isEmpty);
+    final small = MakerProjectRepository(
+      rootDirectory: Directory('${directory.path}/limited'),
+      limits: const MakerImportLimits(maxJsonBytes: 16),
+    );
+    await expectLater(small.importProject(original), throwsFormatException);
+    expect(await small.listProjects(), isEmpty);
+  });
+
   test(
     'plain JSON import gets a fresh ID and rejects missing embedded assets',
     () async {

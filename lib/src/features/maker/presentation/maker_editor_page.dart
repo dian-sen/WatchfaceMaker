@@ -561,11 +561,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
         extension = 'png';
         mime = 'image/png';
       } else if (format == 'json') {
-        bytes = Uint8List.fromList(
-          utf8.encode(
-            const JsonEncoder.withIndent('  ').convert(snapshot.toJson()),
-          ),
-        );
+        bytes = await widget.repository.exportProjectJson(snapshot);
         extension = 'json';
         mime = 'application/json';
       } else {
@@ -660,7 +656,9 @@ class _MakerEditorPageState extends State<MakerEditorPage>
             children: [
               Text('导出作品', style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 12),
-              const Text('推荐导出工程 ZIP，照片和组件会一起打包，之后可继续编辑。'),
+              const Text(
+                '工程 ZIP 和含图 JSON 都包含照片，之后可完整恢复继续编辑。ZIP 更小；大照片建议优先用 ZIP。',
+              ),
               ListTile(
                 leading: const Icon(Icons.folder_zip_outlined),
                 title: const Text('工程 ZIP（.wfproject）'),
@@ -678,7 +676,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
               ListTile(
                 leading: const Icon(Icons.code),
                 title: const Text('工程 JSON'),
-                subtitle: const Text('仅布局与资源清单，不包含照片；有照片请选 ZIP'),
+                subtitle: const Text('包含照片字节的可恢复工程；大文件请选 ZIP'),
                 onTap: () => Navigator.pop(context, 'json'),
               ),
               const Divider(),
