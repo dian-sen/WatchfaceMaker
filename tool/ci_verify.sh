@@ -21,6 +21,16 @@ flutter pub get --enforce-lockfile
 flutter gen-l10n
 
 analysis_targets=(
+  lib/src/device/core/research_watchface_policy.dart
+  lib/src/device/xiaomi/protocol/watchface_install_payload.dart
+  lib/src/device/xiaomi/systems/install_system.dart
+  lib/src/device/xiaomi/systems/mass_system.dart
+  lib/src/device/xiaomi/protocol/transport/mass_transfer.dart
+  lib/src/features/devices/controllers/device_manager.dart
+  lib/src/features/resources/services/resource_install_service.dart
+  lib/src/features/resources/services/install_queue_notifier.dart
+  lib/src/features/resources/services/resource_payload_analyzer.dart
+  lib/src/command_bus/local_command_bus.dart
   lib/src/features/maker
   lib/src/app/integrations/app_link_handler.dart
   lib/src/features/devices/services/device_share_link.dart
@@ -60,6 +70,14 @@ analysis_targets=(
   lib/src/device/core/watchface_install_policy.dart
 )
 test_targets=(
+  test/device/core/watchface_install_payload_test.dart
+  test/device/xiaomi/xiaomi_watchface_install_system_test.dart
+  test/device/xiaomi/xiaomi_mass_install_safety_test.dart
+  test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart
+  test/device/xiaomi/xiaomi_mass_packet_test.dart
+  test/features/resources/services/research_watchface_install_guard_test.dart
+  test/features/resources/services/watchface_queue_target_test.dart
+  test/features/resources/services/resource_payload_analyzer_test.dart
   test/features/maker
   test/features/workbench/workbench_home_test.dart
   test/features/devices/services/device_share_link_test.dart

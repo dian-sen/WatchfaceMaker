@@ -34,15 +34,12 @@ void main() {
   test('research-only named clock candidate magic is not a firmware or install certificate', () {
     final candidate = Uint8List(0x148);
     candidate.setAll(0, [0x5a, 0xa5, 0x34, 0x12]);
-    final result = analyzer.analyze(
-      fileName: 'named.candidate.bin',
-      bytes: candidate,
+    expect(
+      () => analyzer.analyze(fileName: 'named.candidate.bin', bytes: candidate),
+      throwsFormatException,
     );
-    expect(result?.type, LocalDeviceInstallType.watchface);
-    expect(result?.versionCode, 0);
-    expect(result?.identifier, isNull);
-    // This assertion documents routing only; it expressly does not imply
-    // firmware acceptance. Production UI remains separate from this research compiler.
+    // Candidate suffix is rejected even before complete runtime parsing. A
+    // separate test compiles both actual Maker profiles and renames them.
   });
 
   test('watchface version code preserves zero and uses the actual header', () {

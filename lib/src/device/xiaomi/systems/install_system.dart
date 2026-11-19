@@ -6,7 +6,9 @@ import 'package:crypto/crypto.dart' as crypto;
 import 'package:fixnum/fixnum.dart';
 import 'package:oronbox/src/core/logging/logging_service.dart';
 import 'package:oronbox/src/device/core/event_bus.dart';
-import 'package:oronbox/src/device/core/watchface_install_policy.dart';
+
+import '../protocol/watchface_install_payload.dart';
+
 import 'package:oronbox/src/device/xiaomi/systems/info_system.dart';
 import 'package:oronbox/src/device/xiaomi/systems/mass_system.dart';
 import 'package:oronbox/src/device/xiaomi/systems/xiaomi_system.dart';
@@ -27,6 +29,14 @@ import 'package:oronbox/src/device/xiaomi/protocol/packet/mass_packet.dart';
 import 'package:oronbox/src/device/xiaomi/protocol/transport/mass_transfer.dart';
 
 class XiaomiInstallSystem extends XiaomiPbSystem {
+  XiaomiInstallSystem({
+    this.watchfacePrepareTimeout = const Duration(seconds: 10),
+    this.watchfaceResultTimeout = const Duration(seconds: 60),
+    this.watchfaceTransferTimeout = const Duration(minutes: 3),
+  });
+  final Duration watchfacePrepareTimeout,
+      watchfaceResultTimeout,
+      watchfaceTransferTimeout;
   static final _log = getLogger('XiaomiInstallSystem');
   final _inProgress = <MassDataType>{};
 
@@ -103,86 +113,142 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
     Uint8List watchfaceBytes, {
     required String watchfaceId,
     void Function(double progress)? onProgress,
+    void Function()? validateTarget,
   }) async {
-    final restrictedId = restrictedWatchfaceIdFor(
-      payload: watchfaceBytes,
-      identifier: watchfaceId,
+    // Snapshot before the first await. Digests and PREPARE describe these exact
+    // bytes, not the caller buffer or the pre-normalization export.
+    final payload = WatchfaceInstallPayload.prepare(
+      watchfaceBytes,
+      requestedId: watchfaceId,
+      generateId: _generateWatchfaceId,
     );
-    if (restrictedId != null) {
-      _log.warning(
-        '[${entity.id}] blocked restricted watchface install id=$restrictedId',
-      );
-      throw WatchfaceInstallBlockedException(restrictedId);
+    final target = entity;
+    final transport = target.transport;
+    final transportId = transport.deviceId;
+    var disconnected = false;
+    void validate() {
+      if (disconnected ||
+          target.isDisposed ||
+          !identical(entity, target) ||
+          !identical(component.transport, transport) ||
+          transport.deviceId != transportId ||
+          transportId != target.id) {
+        throw const ProtocolException(
+          'Watchface target changed or disconnected',
+        );
+      }
+      validateTarget?.call();
     }
-    return _runInstall(
-      dataType: MassDataType.watchface,
-      fileData: watchfaceBytes,
-      onProgress: onProgress,
-      run: () async {
-        final fileData = Uint8List.fromList(watchfaceBytes);
-        final effectiveWatchfaceId = _normalizeWatchfaceId(
-          watchfaceId,
-          fileData,
-        );
-        final idBytes = Uint8List.fromList(effectiveWatchfaceId.codeUnits);
-        final paddedIdBytes = Uint8List(12);
-        for (var i = 0; i < 12 && i < idBytes.length; i++) {
-          paddedIdBytes[i] = idBytes[i];
-        }
-        for (var i = 0; i < 12; i++) {
-          fileData[0x28 + i] = paddedIdBytes[i];
-        }
 
-        final prepareRet = await component.requestPool.request<pb.WearPacket>(
-          packet: pb.WearPacket(
-            type: pb.WearPacket_Type.WATCH_FACE,
-            id: pb_watchface
-                .WatchFace_WatchFaceID
-                .PREPARE_INSTALL_WATCH_FACE
-                .value,
-            watchFace: pb_watchface.WatchFace(
-              prepareInfo: pb_watchface.PrepareInfo(
-                id: effectiveWatchfaceId,
-                size: fileData.length,
-                versionCode: Int64(65536),
-              ),
-            ),
-          ),
-          typeMatcher: (p) =>
-              p.whichPayload() == pb.WearPacket_Payload.watchFace &&
-              p.id ==
-                  pb_watchface
-                      .WatchFace_WatchFaceID
-                      .PREPARE_INSTALL_WATCH_FACE
-                      .value,
-          responseMapper: (p) => p,
-        );
-
-        final status = prepareRet.watchFace.prepareStatus;
-        if (status != pb_common.PrepareStatus.READY) {
-          throw ProtocolException('Watchface prepare not READY: $status');
-        }
-
-        final result = await _sendMassAndWaitResult(
-          dataType: MassDataType.watchface,
-          fileData: fileData,
-          onProgress: onProgress,
-          resultType: pb.WearPacket_Type.WATCH_FACE.value,
-          resultId:
-              pb_watchface.WatchFace_WatchFaceID.REPORT_INSTALL_RESULT.value,
-          timeout: const Duration(seconds: 60),
-        );
-
-        final code = result!.watchFace.installResult.code;
-        _log.info('[${entity.id}] watchface install result: $code');
-        if (code != pb_watchface.InstallResult_Code.INSTALL_SUCCESS &&
-            code != pb_watchface.InstallResult_Code.INSTALL_USED) {
-          final error = ProtocolException('Watchface install failed: $code');
-          component.sar.abortPendingTransmissions(error);
-          throw error;
-        }
+    validate();
+    final connection = transport.connectionState.listen(
+      (connected) {
+        if (!connected) disconnected = true;
+      },
+      onError: (Object _) {
+        disconnected = true;
+      },
+      onDone: () {
+        disconnected = true;
       },
     );
+    try {
+      await _runInstall(
+        dataType: MassDataType.watchface,
+        fileData: payload.bytes,
+        onProgress: onProgress,
+        refreshPostInstall: false,
+        run: () async {
+          validate();
+          final prepare = await component.requestPool.request<pb.WearPacket>(
+            packet: pb.WearPacket(
+              type: pb.WearPacket_Type.WATCH_FACE,
+              id: pb_watchface
+                  .WatchFace_WatchFaceID
+                  .PREPARE_INSTALL_WATCH_FACE
+                  .value,
+              watchFace: pb_watchface.WatchFace(
+                prepareInfo: pb_watchface.PrepareInfo(
+                  id: payload.id,
+                  size: payload.bytes.length,
+                  versionCode: Int64(payload.versionCode),
+                ),
+              ),
+            ),
+            typeMatcher: (p) =>
+                p.type == pb.WearPacket_Type.WATCH_FACE &&
+                p.whichPayload() == pb.WearPacket_Payload.watchFace &&
+                p.id ==
+                    pb_watchface
+                        .WatchFace_WatchFaceID
+                        .PREPARE_INSTALL_WATCH_FACE
+                        .value,
+            responseMapper: (p) => p,
+            timeout: watchfacePrepareTimeout,
+          );
+          validate();
+          final face = prepare.watchFace;
+          int? sliceLength;
+          if (face.hasPrepareReply()) {
+            final reply = face.prepareReply;
+            if (!reply.hasId() ||
+                reply.id != payload.id ||
+                !reply.hasPrepareStatus() ||
+                reply.prepareStatus != pb_common.PrepareStatus.READY ||
+                reply.hasSelectCompressMode() &&
+                    reply.selectCompressMode != 0) {
+              throw const ProtocolException(
+                'Invalid or uncorrelated watchface prepare reply',
+              );
+            }
+            if (reply.hasExpectedSliceLength()) {
+              sliceLength = reply.expectedSliceLength;
+              if (sliceLength <= 6 || sliceLength > 65535) {
+                throw const ProtocolException('Invalid watchface slice length');
+              }
+            }
+          } else if (!face.hasPrepareStatus() ||
+              face.prepareStatus != pb_common.PrepareStatus.READY) {
+            throw const ProtocolException(
+              'Explicit watchface prepare READY required',
+            );
+          }
+          final result = await _sendMassAndWaitResult(
+            dataType: MassDataType.watchface,
+            fileData: payload.bytes,
+            onProgress: onProgress,
+            validateTransfer: validate,
+            expectedSliceLength: sliceLength,
+            resultType: pb.WearPacket_Type.WATCH_FACE.value,
+            resultId:
+                pb_watchface.WatchFace_WatchFaceID.REPORT_INSTALL_RESULT.value,
+            resultMatcher: (p) =>
+                p.whichPayload() == pb.WearPacket_Payload.watchFace &&
+                p.watchFace.hasInstallResult() &&
+                p.watchFace.installResult.hasId() &&
+                p.watchFace.installResult.id == payload.id &&
+                p.watchFace.installResult.hasCode(),
+            timeout: watchfaceResultTimeout,
+          );
+          validate();
+          final code = result!.watchFace.installResult.code;
+          if (code != pb_watchface.InstallResult_Code.INSTALL_SUCCESS &&
+              code != pb_watchface.InstallResult_Code.INSTALL_USED) {
+            throw ProtocolException('Watchface install failed: $code');
+          }
+          // A transfer ACK/result is not a fresh installed-list observation.
+          final installed = await _infoSystem.fetchInstalledWatchfaces();
+          validate();
+          if (!installed.any((item) => item.id == payload.id)) {
+            throw const ProtocolException(
+              'Installed watchface absent from fresh list',
+            );
+          }
+        },
+      );
+    } finally {
+      await connection.cancel();
+    }
   }
 
   Future<void> installFirmware(
@@ -304,6 +370,7 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
     required Uint8List fileData,
     required void Function(double progress)? onProgress,
     required Future<void> Function() run,
+    bool refreshPostInstall = true,
   }) async {
     if (_inProgress.contains(dataType)) {
       throw StateError('install already in progress for $dataType');
@@ -319,7 +386,7 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
       await run();
       _log.info('[${entity.id}] install $dataType completed');
       entity.emit(InstallCompleted(deviceId: entity.id));
-      await _refreshPostInstallState(dataType);
+      if (refreshPostInstall) await _refreshPostInstallState(dataType);
     } catch (e, st) {
       _log.severe('[${entity.id}] install $dataType failed', e, st);
       entity.emit(InstallFailed(deviceId: entity.id, error: e.toString()));
@@ -327,33 +394,6 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
     } finally {
       _inProgress.remove(dataType);
     }
-  }
-
-  static String _normalizeWatchfaceId(String watchfaceId, Uint8List fileData) {
-    final extracted = _extractWatchfaceIdFromBin(fileData);
-    // A non-empty caller value is an explicit user override. Automatic
-    // installs pass an empty value and retain a valid embedded identifier.
-    if (_isValidWatchfaceId(watchfaceId)) return watchfaceId;
-    if (extracted != null && _isValidWatchfaceId(extracted)) return extracted;
-    return _generateWatchfaceId();
-  }
-
-  static String? _extractWatchfaceIdFromBin(Uint8List bytes) {
-    const idOffset = 0x28;
-    const idLength = 12;
-    if (bytes.length < idOffset + idLength) return null;
-    final raw = bytes.sublist(idOffset, idOffset + idLength);
-    final trimmed = raw
-        .takeWhile((b) => b != 0)
-        .map((b) => String.fromCharCode(b))
-        .join();
-    return trimmed.isEmpty ? null : trimmed;
-  }
-
-  static bool _isValidWatchfaceId(String id) {
-    if (id.isEmpty || id.length > 12) return false;
-    if (RegExp(r'^[0]+$').hasMatch(id)) return false;
-    return RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(id);
   }
 
   static String _generateWatchfaceId() {
@@ -425,14 +465,50 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
     required int resultId,
     required Duration timeout,
     bool allowMissingResult = false,
+    bool Function(pb.WearPacket)? resultMatcher,
+    void Function()? validateTransfer,
+    int? expectedSliceLength,
   }) async {
-    final resultWaiter = _listenProto(resultType, resultId);
+    final resultWaiter = _listenProto(resultType, resultId, resultMatcher);
+    var transferOpen = true;
+    void validate() {
+      if (!transferOpen) {
+        throw const ProtocolException(
+          'Watchface transfer has expired or closed',
+        );
+      }
+      validateTransfer?.call();
+    }
+
+    final guardedWatchface = dataType == MassDataType.watchface;
     try {
-      await _massSystem.sendFile(
+      final sending = _massSystem.sendFile(
         fileData: fileData,
         dataType: dataType,
         onProgress: (data) => _emitProgress(data, onProgress),
+        validateTransfer: guardedWatchface ? validate : validateTransfer,
+        expectedSliceLength: expectedSliceLength,
       );
+      if (guardedWatchface) {
+        await sending.timeout(
+          watchfaceTransferTimeout,
+          onTimeout: () {
+            transferOpen = false;
+            final error = TimeoutException(
+              'Watchface MASS transfer timed out',
+              watchfaceTransferTimeout,
+            );
+            // A queued watchface must never abort a different active transfer.
+            if (_massSystem.isActiveTransfer(validate)) {
+              component.sar.abortPendingTransmissions(error);
+            }
+            throw error;
+          },
+        );
+        validate();
+      } else {
+        await sending;
+      }
 
       try {
         return await resultWaiter.wait(timeout);
@@ -444,13 +520,19 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
         return null;
       }
     } finally {
+      transferOpen = false;
       resultWaiter.dispose();
     }
   }
 
-  _ProtoWaiter _listenProto(int expectType, int expectId) {
+  _ProtoWaiter _listenProto(
+    int expectType,
+    int expectId,
+    bool Function(pb.WearPacket)? matcher,
+  ) {
     return _ProtoWaiter(
       expectType: expectType,
+      matcher: matcher,
       expectId: expectId,
       listeners: component.requestPool.onPacketListeners,
     );
@@ -468,6 +550,7 @@ class XiaomiInstallSystem extends XiaomiPbSystem {
 class _ProtoWaiter {
   _ProtoWaiter({
     required this.expectType,
+    this.matcher,
     required this.expectId,
     required this.listeners,
   }) {
@@ -475,6 +558,7 @@ class _ProtoWaiter {
   }
 
   final int expectType;
+  final bool Function(pb.WearPacket)? matcher;
   final int expectId;
   final List<void Function(pb.WearPacket packet)> listeners;
   final _completer = Completer<pb.WearPacket>();
@@ -498,7 +582,9 @@ class _ProtoWaiter {
   }
 
   void _onPacket(pb.WearPacket packet) {
-    if (packet.type.value == expectType && packet.id == expectId) {
+    if (packet.type.value == expectType &&
+        packet.id == expectId &&
+        (matcher?.call(packet) ?? true)) {
       if (!_completer.isCompleted) {
         _completer.complete(packet);
       }

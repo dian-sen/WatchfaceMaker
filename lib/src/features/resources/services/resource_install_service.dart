@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oronbox/src/core/logging/logging_service.dart';
 import 'package:oronbox/src/device/core/device_kind.dart';
 import 'package:oronbox/src/device/core/watchface_install_policy.dart';
+import 'package:oronbox/src/device/core/research_watchface_policy.dart';
 import 'package:oronbox/src/features/devices/controllers/device_manager.dart';
 import 'package:oronbox/src/features/resources/domain/community_resource.dart';
 import 'package:oronbox/src/features/resources/domain/resource_catalog.dart';
@@ -318,6 +319,8 @@ class ResourceInstallService {
     String? identifierOverride,
     bool validatePlatform = true,
   }) async {
+    // Applies even to manually constructed analyses and force-type/platform.
+    rejectKnownResearchWatchface(analysis.payload, fileName: fileName);
     if (analysis.type == LocalDeviceInstallType.watchface) {
       final restrictedId = restrictedWatchfaceIdFor(
         payload: analysis.payload,

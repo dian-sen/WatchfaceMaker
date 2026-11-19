@@ -18,3 +18,35 @@ jobs:
       - run: flutter analyze --no-pub lib/src/features/maker test/features/maker
       - run: flutter test --no-pub --reporter expanded test/features/maker
       - run: python3 -m unittest discover -s test/tool -p 'audit_n67_runtime_test.py'
+      - name: Analyze install safety changes
+        run: >-
+          flutter analyze --no-pub
+          lib/src/device/core/research_watchface_policy.dart
+          lib/src/device/xiaomi/protocol/watchface_install_payload.dart
+          lib/src/device/xiaomi/systems/install_system.dart
+          lib/src/device/xiaomi/systems/mass_system.dart
+          lib/src/device/xiaomi/protocol/transport/mass_transfer.dart
+          lib/src/features/devices/controllers/device_manager.dart
+          lib/src/features/resources/services/resource_install_service.dart
+          lib/src/features/resources/services/install_queue_notifier.dart
+          lib/src/features/resources/services/resource_payload_analyzer.dart
+          lib/src/command_bus/local_command_bus.dart
+          test/device/core/watchface_install_payload_test.dart
+          test/device/xiaomi/xiaomi_watchface_install_system_test.dart
+          test/device/xiaomi/xiaomi_mass_install_safety_test.dart
+          test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart
+          test/device/xiaomi/xiaomi_mass_packet_test.dart
+          test/features/resources/services/research_watchface_install_guard_test.dart
+          test/features/resources/services/watchface_queue_target_test.dart
+          test/features/resources/services/resource_payload_analyzer_test.dart
+      - name: Verify real installer with fake transports (no Bluetooth)
+        run: >-
+          flutter test --no-pub --reporter expanded --concurrency=2
+          test/device/core/watchface_install_payload_test.dart
+          test/device/xiaomi/xiaomi_watchface_install_system_test.dart
+          test/device/xiaomi/xiaomi_mass_install_safety_test.dart
+          test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart
+          test/device/xiaomi/xiaomi_mass_packet_test.dart
+          test/features/resources/services/research_watchface_install_guard_test.dart
+          test/features/resources/services/watchface_queue_target_test.dart
+          test/features/resources/services/resource_payload_analyzer_test.dart

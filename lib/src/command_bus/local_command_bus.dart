@@ -2372,8 +2372,25 @@ class LocalCommandBus implements OronBoxCommandBus, ActiveOperationController {
         );
       }
       _throwIfCancelled();
+      final pinnedWatchfaceTarget = params['device']?.toString().trim() ?? '';
+      if (type == LocalDeviceInstallType.watchface &&
+          pinnedWatchfaceTarget.isEmpty) {
+        throw const CommandFailure(
+          'validation',
+          'Watchface install requires an explicit target device',
+        );
+      }
       await _ensureConnected(params['device']?.toString());
       _throwIfCancelled();
+      if (type == LocalDeviceInstallType.watchface &&
+          (_state.protocolState != ProtocolState.ready ||
+              _state.currentDevice?.addr.toLowerCase() !=
+                  pinnedWatchfaceTarget.toLowerCase())) {
+        throw const CommandFailure(
+          'validation',
+          'Watchface target differs from queued target',
+        );
+      }
       void onProgress(double progress) => _events.add(
         CommandEvent(
           'progress',

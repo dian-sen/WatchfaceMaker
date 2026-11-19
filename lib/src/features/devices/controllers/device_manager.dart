@@ -4012,10 +4012,22 @@ class LocalDeviceManager extends DeviceManager {
       'installing watchface $watchfaceId (${watchfaceBytes.length} bytes)',
     );
     final installSystem = entity.system<XiaomiInstallSystem>()!;
+    final targetAddress = state.currentDevice?.addr;
+    void validateTarget() {
+      if (!identical(_currentEntity, entity) ||
+          state.protocolState != ProtocolState.ready ||
+          targetAddress == null ||
+          state.currentDevice?.addr != targetAddress) {
+        throw const ProtocolException('Selected watchface target changed');
+      }
+    }
+
+    validateTarget();
     await installSystem.installWatchface(
       watchfaceBytes,
       watchfaceId: watchfaceId,
       onProgress: onProgress,
+      validateTarget: validateTarget,
     );
   }
 

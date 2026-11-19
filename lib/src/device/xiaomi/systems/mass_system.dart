@@ -5,7 +5,8 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:oronbox/src/device/xiaomi/systems/xiaomi_system.dart';
 import 'package:oronbox/src/device/core/device_state.dart';
-import 'package:oronbox/src/device/xiaomi/protocol/generated/wear.pb.dart' as pb;
+import 'package:oronbox/src/device/xiaomi/protocol/generated/wear.pb.dart'
+    as pb;
 import 'package:oronbox/src/device/xiaomi/protocol/generated/wear_common.pbenum.dart'
     as pb_common;
 import 'package:oronbox/src/device/xiaomi/protocol/generated/wear_mass.pb.dart';
@@ -13,13 +14,13 @@ import 'package:oronbox/src/device/xiaomi/protocol/packet/l2_packet.dart';
 import 'package:oronbox/src/device/xiaomi/protocol/packet/mass_packet.dart';
 import 'package:oronbox/src/device/xiaomi/protocol/transport/mass_transfer.dart';
 
-typedef XiaomiMassSendExecutor =
-    Future<void> Function({
-      required Uint8List fileData,
-      required MassDataType dataType,
-      int? expectedSliceLength,
-      void Function(SendMassCallbackData data)? onProgress,
-    });
+typedef XiaomiMassSendExecutor = Future<void> Function({
+  required Uint8List fileData,
+  required MassDataType dataType,
+  int? expectedSliceLength,
+  void Function()? validateTransfer,
+  void Function(SendMassCallbackData data)? onProgress,
+});
 
 class XiaomiMassSendQueue {
   XiaomiMassSendQueue({required this.execute});
@@ -28,11 +29,17 @@ class XiaomiMassSendQueue {
   final _pending = Queue<_MassSendJob>();
   final _inFlight = <String, _MassSendJob>{};
   bool _draining = false;
+  int _guardedSerial = 0;
+  _MassSendJob? _activeJob;
+
+  bool isActiveTransfer(void Function() guard) =>
+      identical(_activeJob?.validateTransfer, guard);
 
   Future<void> enqueue({
     required Uint8List fileData,
     required MassDataType dataType,
     int? expectedSliceLength,
+    void Function()? validateTransfer,
     void Function(SendMassCallbackData data)? onProgress,
   }) {
     final data = Uint8List.fromList(fileData);
@@ -40,6 +47,7 @@ class XiaomiMassSendQueue {
     // The data type and negotiated slice size are part of the transfer
     // contract, so they must participate in coalescing as well.
     final key = [
+      if (validateTransfer != null) ++_guardedSerial,
       dataType.value,
       expectedSliceLength ?? -1,
       crypto.md5.convert(data),
@@ -56,6 +64,7 @@ class XiaomiMassSendQueue {
       dataType: dataType,
       expectedSliceLength: expectedSliceLength,
       onProgress: onProgress,
+      validateTransfer: validateTransfer,
     );
     _inFlight[key] = job;
     _pending.add(job);
@@ -95,18 +104,23 @@ class XiaomiMassSendQueue {
       while (_pending.isNotEmpty) {
         final job = _pending.removeFirst();
         try {
+          job.validateTransfer?.call();
+          _activeJob = job;
           await execute(
             fileData: job.fileData,
             dataType: job.dataType,
             expectedSliceLength: job.expectedSliceLength,
             onProgress: job.emitProgress,
+            validateTransfer: job.validateTransfer,
           );
+          job.validateTransfer?.call();
           if (!job.completer.isCompleted) job.completer.complete();
         } catch (error, stackTrace) {
           if (!job.completer.isCompleted) {
             job.completer.completeError(error, stackTrace);
           }
         } finally {
+          if (identical(_activeJob, job)) _activeJob = null;
           _inFlight.remove(job.key);
         }
       }
@@ -123,6 +137,7 @@ class _MassSendJob {
     required this.fileData,
     required this.dataType,
     required this.expectedSliceLength,
+    required this.validateTransfer,
     required void Function(SendMassCallbackData data)? onProgress,
   }) {
     listeners.add(onProgress);
@@ -132,6 +147,7 @@ class _MassSendJob {
   final Uint8List fileData;
   final MassDataType dataType;
   final int? expectedSliceLength;
+  final void Function()? validateTransfer;
   final completer = Completer<void>();
   final listeners = <void Function(SendMassCallbackData data)?>[];
 
@@ -156,12 +172,14 @@ class XiaomiMassSystem extends XiaomiSystem {
           required fileData,
           required dataType,
           expectedSliceLength,
+          validateTransfer,
           onProgress,
         }) => _sendFileNow(
           fileData: fileData,
           dataType: dataType,
           expectedSliceLength: expectedSliceLength,
           onProgress: onProgress,
+          validateTransfer: validateTransfer,
         ),
   );
 
@@ -177,6 +195,7 @@ class XiaomiMassSystem extends XiaomiSystem {
     required Uint8List fileData,
     required MassDataType dataType,
     int? expectedSliceLength,
+    void Function()? validateTransfer,
     void Function(SendMassCallbackData data)? onProgress,
   }) async {
     return _sendQueue.enqueue(
@@ -184,8 +203,12 @@ class XiaomiMassSystem extends XiaomiSystem {
       dataType: dataType,
       expectedSliceLength: expectedSliceLength,
       onProgress: onProgress,
+      validateTransfer: validateTransfer,
     );
   }
+
+  bool isActiveTransfer(void Function() guard) =>
+      _sendQueue.isActiveTransfer(guard);
 
   void abortPending([Object? reason, StackTrace? stackTrace]) {
     _sendQueue.abortPending(reason, stackTrace);
@@ -201,14 +224,17 @@ class XiaomiMassSystem extends XiaomiSystem {
     required Uint8List fileData,
     required MassDataType dataType,
     int? expectedSliceLength,
+    void Function()? validateTransfer,
     void Function(SendMassCallbackData data)? onProgress,
   }) async {
+    validateTransfer?.call();
     if (component.sppV1) {
       return _sendSppV1File(
         fileData: fileData,
         dataType: dataType,
         expectedSliceLength: expectedSliceLength,
         onProgress: onProgress,
+        validateTransfer: validateTransfer,
       );
     }
     return _transfer.sendFileWithKnownSliceLength(
@@ -216,6 +242,7 @@ class XiaomiMassSystem extends XiaomiSystem {
       dataType: dataType,
       expectedSliceLength: expectedSliceLength,
       onProgress: onProgress,
+      validateTransfer: validateTransfer,
     );
   }
 
@@ -223,8 +250,10 @@ class XiaomiMassSystem extends XiaomiSystem {
     required Uint8List fileData,
     required MassDataType dataType,
     int? expectedSliceLength,
+    void Function()? validateTransfer,
     void Function(SendMassCallbackData data)? onProgress,
   }) async {
+    validateTransfer?.call();
     final md5 = Uint8List.fromList(crypto.md5.convert(fileData).bytes);
     final response = await component.requestPool.request<PrepareResponse>(
       packet: pb.WearPacket(
@@ -244,8 +273,18 @@ class XiaomiMassSystem extends XiaomiSystem {
       responseMapper: (packet) => packet.mass.prepareResponse,
       timeout: const Duration(seconds: 10),
     );
-    if (response.prepareStatus != pb_common.PrepareStatus.READY) {
+    validateTransfer?.call();
+    final strictWatchface = dataType == MassDataType.watchface;
+    if (response.prepareStatus != pb_common.PrepareStatus.READY ||
+        strictWatchface &&
+            (!response.hasPrepareStatus() ||
+                !response.hasDataId() ||
+                !_sameBytes(response.dataId, md5))) {
       throw ProtocolException('SPP v1 mass prepare not READY');
+    }
+    if (response.hasRemainedDataLength() &&
+        response.remainedDataLength > fileData.length) {
+      throw ProtocolException('SPP v1 invalid resume length');
     }
     final resume = response.hasRemainedDataLength()
         ? response.remainedDataLength.clamp(0, fileData.length)
@@ -260,9 +299,15 @@ class XiaomiMassSystem extends XiaomiSystem {
       dataType,
     ).encodeWithCrc32(sentLength: resume);
     final partSize = chunkSize - 4;
-    if (partSize <= 0) throw ProtocolException('Invalid SPP v1 chunk size');
+    if (partSize <= 0 || chunkSize > 65535) {
+      throw const ProtocolException('Invalid SPP v1 chunk size');
+    }
     final total = (payload.length / partSize).ceil();
+    if (total > 65535) {
+      throw const ProtocolException('SPP v1 part count exceeds 16-bit framing');
+    }
     for (var index = 0; index < total; index++) {
+      validateTransfer?.call();
       final current = index + 1;
       final start = index * partSize;
       final end = (start + partSize).clamp(0, payload.length);
@@ -273,6 +318,7 @@ class XiaomiMassSystem extends XiaomiSystem {
         ..addByte((current >> 8) & 0xff)
         ..add(Uint8List.sublistView(payload, start, end));
       await component.sendSppV1MassChunk(chunk.toBytes());
+      validateTransfer?.call();
       onProgress?.call(
         SendMassCallbackData(
           progress: current / total,
@@ -283,6 +329,10 @@ class XiaomiMassSystem extends XiaomiSystem {
       );
     }
   }
+
+  static bool _sameBytes(List<int> a, List<int> b) =>
+      a.length == b.length &&
+      List.generate(a.length, (i) => a[i] == b[i]).every((v) => v);
 
   Future<ReverseMassReceiveResult> beginReverseMassReceive(
     L2Channel channel, {

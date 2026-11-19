@@ -7,7 +7,8 @@ import 'package:crypto/crypto.dart' as crypto;
 
 import 'package:oronbox/src/core/logging/logging_service.dart';
 import 'package:oronbox/src/device/core/device_state.dart';
-import 'package:oronbox/src/device/xiaomi/protocol/generated/wear.pb.dart' as pb;
+import 'package:oronbox/src/device/xiaomi/protocol/generated/wear.pb.dart'
+    as pb;
 import 'package:oronbox/src/device/xiaomi/protocol/generated/wear_common.pbenum.dart'
     as pb_common;
 import 'package:oronbox/src/device/xiaomi/protocol/generated/wear_mass.pb.dart';
@@ -265,8 +266,10 @@ class MassTransfer {
     required Uint8List fileData,
     required MassDataType dataType,
     int? expectedSliceLength,
+    void Function()? validateTransfer,
     void Function(SendMassCallbackData data)? onProgress,
   }) async {
+    validateTransfer?.call();
     final operation = tracer?.beginOperation(
       'mass.transfer',
       data: {
@@ -300,7 +303,17 @@ class MassTransfer {
             'remainedDataLength': prepareResponse.remainedDataLength,
         },
       );
-      if (prepareResponse.prepareStatus != pb_common.PrepareStatus.READY) {
+      validateTransfer?.call();
+      final strictWatchface = dataType == MassDataType.watchface;
+      if (prepareResponse.prepareStatus != pb_common.PrepareStatus.READY ||
+          strictWatchface &&
+              (!prepareResponse.hasPrepareStatus() ||
+                  !prepareResponse.hasDataId() ||
+                  prepareResponse.dataId.length != fileMd5.length ||
+                  List.generate(
+                    fileMd5.length,
+                    (i) => prepareResponse.dataId[i] != fileMd5[i],
+                  ).any((v) => v))) {
         throw ProtocolException(
           'Mass data prepare was not READY. '
           'Please check whether the device has enough storage space and try again.',
@@ -316,6 +329,9 @@ class MassTransfer {
       final remainedDataLength = prepareResponse.hasRemainedDataLength()
           ? prepareResponse.remainedDataLength
           : 0;
+      if (remainedDataLength > fileLen) {
+        throw ProtocolException('MASS resume exceeds payload');
+      }
       var sentLength = remainedDataLength.clamp(0, fileLen);
       if (sentLength > 0) {
         _log.fine(
@@ -331,6 +347,7 @@ class MassTransfer {
         sentLength: sentLength,
         operation: operation,
         onProgress: onProgress,
+        validateTransfer: validateTransfer,
       );
     } catch (e) {
       sar.abortPendingTransmissions(e);
@@ -467,9 +484,11 @@ class MassTransfer {
     required MassDataType dataType,
     required int expectedSliceLength,
     required int sentLength,
+    void Function()? validateTransfer,
     XiaomiTraceOperation? operation,
     void Function(SendMassCallbackData data)? onProgress,
   }) async {
+    validateTransfer?.call();
     final fileLen = fileData.length;
     final effectiveSentLength = sentLength.clamp(0, fileLen);
     final progressBase = fileLen == 0
@@ -488,11 +507,11 @@ class MassTransfer {
       );
     }
 
-    final totalParts =
-        ((massInnerPayloadWithCrc32.length / massFragmentMaxLen).ceil()).clamp(
-          0,
-          65535,
-        );
+    final totalParts = (massInnerPayloadWithCrc32.length / massFragmentMaxLen)
+        .ceil();
+    if (totalParts > 65535) {
+      throw const ProtocolException('MASS part count exceeds 16-bit framing');
+    }
     if (totalParts == 0 && massInnerPayloadWithCrc32.isNotEmpty) {
       throw ProtocolException(
         'Calculated total_parts is 0 for non-empty payload.',
@@ -523,6 +542,7 @@ class MassTransfer {
     var flushCount = 0;
 
     for (var i = 0; i < totalParts; i++) {
+      validateTransfer?.call();
       final currentPartNum = i + 1;
       final startIndex = i * massFragmentMaxLen;
       final endIndex =
@@ -556,6 +576,7 @@ class MassTransfer {
           batchMeta: batchMeta,
           pendingParts: pendingParts,
           flushRound: flushCount,
+          validateTransfer: validateTransfer,
         );
         await _enforceFlowControl(
           pendingParts: pendingParts,
@@ -595,6 +616,7 @@ class MassTransfer {
       data: {'pendingParts': pendingParts.length},
     );
     while (pendingParts.isNotEmpty) {
+      validateTransfer?.call();
       final frontSeq = pendingParts.first.seq;
       await _waitForSeqAck(frontSeq);
       await _consumeAckedParts(
@@ -605,6 +627,7 @@ class MassTransfer {
       );
     }
 
+    validateTransfer?.call();
     operation?.step('all_parts_acknowledged');
     _log.fine('[Mass] All mass data parts acknowledged.');
   }
@@ -614,6 +637,7 @@ class MassTransfer {
     required List<(int, int)> batchMeta,
     required Queue<_PendingMassPart> pendingParts,
     required int flushRound,
+    void Function()? validateTransfer,
   }) async {
     if (batchPayloads.isEmpty) return;
 
@@ -622,6 +646,7 @@ class MassTransfer {
     batchPayloads.clear();
     batchMeta.clear();
 
+    validateTransfer?.call();
     final seqs = sar.enqueueBatch(payloads);
     if (seqs.length != meta.length) {
       throw ProtocolException(

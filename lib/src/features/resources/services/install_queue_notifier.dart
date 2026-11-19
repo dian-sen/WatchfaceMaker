@@ -173,11 +173,10 @@ class InstallQueueNotifier extends Notifier<InstallQueueState> {
     );
   }
 
-  void enqueueLocalFile(XFile file) {
-    unawaited(_enqueueLocalFile(file));
-  }
+  Future<void> enqueueLocalFile(XFile file) => _enqueueLocalFile(file);
 
   Future<void> _enqueueLocalFile(XFile file) async {
+    final selectedTarget = ref.read(deviceManagerProvider).currentDevice?.addr;
     final bytes = await file.readAsBytes();
     if (kIsWeb) {
       final type = ResourceInstallService().detectLocalInstallType(
@@ -199,12 +198,24 @@ class InstallQueueNotifier extends Notifier<InstallQueueState> {
       _addWebTask(task);
       return;
     }
+    final type = ResourceInstallService().detectLocalInstallType(
+      file.name,
+      bytes,
+    );
+    if (type == LocalDeviceInstallType.watchface &&
+        (selectedTarget == null || selectedTarget.isEmpty)) {
+      throw const proto.ProtocolException(
+        'Select a target before queuing a watchface',
+      );
+    }
     final path = await _stage(file.name, bytes);
     await _enqueue(
       OronBoxCommand(
         method: 'install.local',
         params: {
           'type': 'auto',
+          if (selectedTarget != null && selectedTarget.isNotEmpty)
+            'device': selectedTarget,
           'path': path,
           'title': file.name,
           'deleteAfter': true,
@@ -238,6 +249,15 @@ class InstallQueueNotifier extends Notifier<InstallQueueState> {
       start();
       return;
     }
+    final pinnedTarget =
+        (targetDevice ?? ref.read(deviceManagerProvider).currentDevice?.addr)
+            ?.trim();
+    if (type == LocalDeviceInstallType.watchface &&
+        (pinnedTarget == null || pinnedTarget.isEmpty)) {
+      throw const proto.ProtocolException(
+        'Select a target before queuing a watchface',
+      );
+    }
     final path = await _stageFile(file);
     await _enqueue(
       OronBoxCommand(
@@ -245,7 +265,8 @@ class InstallQueueNotifier extends Notifier<InstallQueueState> {
         params: {
           'type': type.name,
           'installMode': installMode.name,
-          if (targetDevice != null) 'device': targetDevice,
+          if (pinnedTarget != null && pinnedTarget.isNotEmpty)
+            'device': pinnedTarget,
           if (identifier != null && identifier.isNotEmpty)
             'identifier': identifier,
           'path': path,
@@ -341,11 +362,18 @@ class InstallQueueNotifier extends Notifier<InstallQueueState> {
       if (startImmediately) start();
       return;
     }
+    final pinnedTarget = ref.read(deviceManagerProvider).currentDevice?.addr;
+    if (pinnedTarget == null || pinnedTarget.isEmpty) {
+      throw const proto.ProtocolException(
+        'Select a target before queuing a watchface',
+      );
+    }
     await _enqueue(
       OronBoxCommand(
         method: 'install.local',
         params: {
           'type': 'watchface',
+          'device': pinnedTarget,
           'identifier': identifier,
           'path': task.filePath,
           'title': task.name,

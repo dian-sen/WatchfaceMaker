@@ -33,6 +33,7 @@ void main() {
             required fileData,
             required dataType,
             expectedSliceLength,
+            validateTransfer,
             onProgress,
           }) async {
             started.add(dataType);
@@ -85,6 +86,7 @@ void main() {
               required fileData,
               required dataType,
               expectedSliceLength,
+              validateTransfer,
               onProgress,
             }) async {
               started.add(dataType);
@@ -118,6 +120,7 @@ void main() {
         required fileData,
         required dataType,
         expectedSliceLength,
+        validateTransfer,
         onProgress,
       }) => releaseFirst.future,
     );
@@ -138,6 +141,114 @@ void main() {
 
     await Future.wait([firstError, secondError]);
   });
+
+  test(
+    'guarded equal bytes never coalesce distinct target contracts',
+    () async {
+      final release = Completer<void>();
+      var calls = 0;
+      final queue = XiaomiMassSendQueue(
+        execute:
+            ({
+              required fileData,
+              required dataType,
+              expectedSliceLength,
+              validateTransfer,
+              onProgress,
+            }) async {
+              calls++;
+              if (calls == 1) await release.future;
+            },
+      );
+      final first = queue.enqueue(
+        fileData: Uint8List(3),
+        dataType: MassDataType.watchface,
+        validateTransfer: () {},
+      );
+      final second = queue.enqueue(
+        fileData: Uint8List(3),
+        dataType: MassDataType.watchface,
+        validateTransfer: () {},
+      );
+      release.complete();
+      await Future.wait([first, second]);
+      expect(calls, 2);
+    },
+  );
+
+  test('queued target guard runs again after prior transfer unwinds', () async {
+    final release = Completer<void>();
+    var calls = 0, valid = true;
+    final queue = XiaomiMassSendQueue(
+      execute:
+          ({
+            required fileData,
+            required dataType,
+            expectedSliceLength,
+            validateTransfer,
+            onProgress,
+          }) async {
+            calls++;
+            if (calls == 1) await release.future;
+          },
+    );
+    final first = queue.enqueue(
+      fileData: Uint8List.fromList([1]),
+      dataType: MassDataType.watchface,
+    );
+    final second = queue.enqueue(
+      fileData: Uint8List.fromList([2]),
+      dataType: MassDataType.watchface,
+      validateTransfer: () {
+        if (!valid) throw StateError('Target changed');
+      },
+    );
+    final rejected = expectLater(second, throwsStateError);
+    valid = false;
+    release.complete();
+    await first;
+    await rejected;
+    expect(calls, 1);
+  });
+
+  test(
+    'timeout ownership identifies only the currently active guarded transfer',
+    () async {
+      final release = Completer<void>();
+      void firstGuard() {}
+      void queuedGuard() {}
+      var calls = 0;
+      final queue = XiaomiMassSendQueue(
+        execute:
+            ({
+              required fileData,
+              required dataType,
+              expectedSliceLength,
+              validateTransfer,
+              onProgress,
+            }) async {
+              calls++;
+              if (calls == 1) await release.future;
+            },
+      );
+      final first = queue.enqueue(
+        fileData: Uint8List.fromList([1]),
+        dataType: MassDataType.watchface,
+        validateTransfer: firstGuard,
+      );
+      final second = queue.enqueue(
+        fileData: Uint8List.fromList([2]),
+        dataType: MassDataType.watchface,
+        validateTransfer: queuedGuard,
+      );
+      expect(queue.isActiveTransfer(firstGuard), isTrue);
+      expect(queue.isActiveTransfer(queuedGuard), isFalse);
+      release.complete();
+      await Future.wait([first, second]);
+      expect(queue.isActiveTransfer(firstGuard), isFalse);
+      expect(queue.isActiveTransfer(queuedGuard), isFalse);
+    },
+  );
 
   test('supports MassDataType.audioRecord value 132 and calculateCrc32', () {
     expect(MassDataType.audioRecord.value, 132);

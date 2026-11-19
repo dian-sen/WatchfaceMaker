@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:oronbox/src/core/logging/logging_service.dart';
 import 'package:oronbox/src/core/storage/data_archive.dart';
 import 'package:oronbox/src/device/core/watchface_install_policy.dart';
+import 'package:oronbox/src/device/core/research_watchface_policy.dart';
 import 'package:oronbox/src/device/zeppos/install/zeppos_package_parser.dart';
 
 enum LocalDeviceInstallType { app, watchface, firmware }
@@ -62,6 +63,9 @@ class ResourcePayloadAnalyzer {
     LocalDeviceInstallType? hint,
     String source = 'local',
   }) {
+    // Policy failures are not "unknown type": forcing another resource type
+    // must not turn a known research file into a firmware/app installation.
+    rejectKnownResearchWatchface(bytes, fileName: fileName);
     ResourcePayloadAnalysis? result;
     Object? failure;
     try {
@@ -81,6 +85,7 @@ class ResourcePayloadAnalyzer {
       return null;
     }
 
+    rejectKnownResearchWatchface(result.payload);
     final mismatch = hint != null && hint != result.type;
     _log.info(
       'resource analysis source=$source file="$fileName" '
