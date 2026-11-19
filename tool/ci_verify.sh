@@ -91,6 +91,7 @@ python3 -m unittest discover -s test/tool -p 'verify_apk_abi_test.py'
 python3 -m unittest discover -s test/tool -p 'verify_maker_identity_test.py'
 python3 -m unittest discover -s test/tool -p 'verify_maker_test_signature_test.py'
 python3 -m unittest discover -s test/tool -p 'audit_native_clock_test.py'
+python3 -m unittest discover -s test/tool -p 'audit_n67_runtime_test.py'
 
 if "$verify_android"; then
   xms_revision=$(git -C android/xms-wearable-lib-cleanroom rev-parse HEAD)

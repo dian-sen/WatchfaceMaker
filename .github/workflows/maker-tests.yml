@@ -17,3 +17,4 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-pub lib/src/features/maker test/features/maker
       - run: flutter test --no-pub --reporter expanded test/features/maker
+      - run: python3 -m unittest discover -s test/tool -p 'audit_n67_runtime_test.py'
