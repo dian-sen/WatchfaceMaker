@@ -22,19 +22,37 @@ void rejectKnownResearchWatchface(List<int> input, {String? fileName}) {
     return;
   }
   final bytes = input is Uint8List ? input : Uint8List.fromList(input);
-  var knownResearch = false;
-  try {
-    NativeCandidateInspector.inspect(bytes);
-    knownResearch = true;
-  } on FormatException {
-    // The legacy Maker subset is a different exact structural profile.
-  }
-  if (!knownResearch) {
+  bool matchesResearch(Uint8List candidate) {
     try {
-      NativeSceneInspector.inspect(bytes);
-      knownResearch = true;
+      NativeCandidateInspector.inspect(candidate);
+      return true;
     } on FormatException {
-      // Unknown runtime formats are NOT certified by this negative check.
+      // The legacy Maker subset is a different exact structural profile.
+    }
+    try {
+      NativeSceneInspector.inspect(candidate);
+      return true;
+    } on FormatException {
+      return false;
+    }
+  }
+
+  var knownResearch = matchesResearch(bytes);
+  if (!knownResearch) {
+    final idField = bytes.sublist(0x28, 0x68);
+    final end = idField.indexOf(0);
+    final wellFormedId =
+        (end == 9 || end == 12) &&
+        idField.take(end).every((b) => b >= 48 && b <= 57) &&
+        idField.skip(end).every((b) => b == 0);
+    if (wellFormedId) {
+      // Studio can replace a legacy nine-digit ID with twelve digits. Use a
+      // scratch identity only for negative recognition; never modify input,
+      // version, properties, resources or any actual transmitted bytes.
+      final scratch = Uint8List.fromList(bytes);
+      scratch.fillRange(0x28, 0x68, 0);
+      scratch.setAll(0x28, '991234567'.codeUnits);
+      knownResearch = matchesResearch(scratch);
     }
   }
   if (knownResearch) {

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -21,7 +22,13 @@ import 'package:oronbox/src/device/xiaomi/systems/install_system.dart';
 import 'package:oronbox/src/device/xiaomi/systems/info_system.dart';
 import 'package:oronbox/src/device/xiaomi/systems/mass_system.dart';
 
-// No radio, plugin calls, personal identifiers, or real watchface artwork.
+import 'package:oronbox/src/features/resources/services/watchface_bin_import.dart';
+import 'package:oronbox/src/features/resources/services/resource_payload_analyzer.dart';
+import 'package:oronbox/src/device/core/watchface_install_policy.dart';
+import 'package:oronbox/src/device/xiaomi/protocol/watchface_install_payload.dart';
+
+// No radio or plugin calls. Public fixtures contain no personal identifiers or
+// artwork; optional local fixture tests read user samples without publishing them.
 Uint8List fixture() => Uint8List(0x80)
   ..setAll(0, [0x5a, 0xa5, 0x34, 0x12, 3, 2, 1])
   ..setAll(0x28, ascii.encode('993456789012'));
@@ -312,6 +319,98 @@ void main() {
       expect(rig.events.whereType<InstallCompleted>(), isEmpty);
     },
   );
+
+  Future<void> replayStudioRoute(
+    Uint8List source, {
+    String? originalSha256,
+  }) async {
+    final original = Uint8List.fromList(source);
+    final originalId = extractVelaWatchfaceId(source)!;
+    if (originalSha256 != null) {
+      expect(sha256.convert(source).toString(), originalSha256);
+    }
+    expect(
+      () => WatchfaceInstallPayload.prepare(
+        source,
+        requestedId: effectiveId,
+        generateId: () => effectiveId,
+      ),
+      throwsA(isA<WatchfaceInstallBlockedException>()),
+    );
+    var confirmations = 0;
+    final prepared = (await prepareWatchfaceBinBytes(
+      source,
+      '$originalId.bin',
+      requestRandomId: (id) async {
+        confirmations++;
+        expect(id, originalId);
+        return true;
+      },
+      // Deterministic, synthetic ID for an in-memory replay ONLY. It has not
+      // been checked against a real device and is not cleared for upload.
+      generateId: () => effectiveId,
+    ))!;
+    expect(confirmations, 1);
+    expect(originalId.length, 12);
+    expect(extractVelaWatchfaceId(prepared), effectiveId);
+    expect(source, orderedEquals(original));
+    expect(prepared.sublist(0, 0x28), orderedEquals(original.sublist(0, 0x28)));
+    expect(prepared.sublist(0x34), orderedEquals(original.sublist(0x34)));
+    expect(prepared.length, original.length);
+    final analysis = ResourcePayloadAnalyzer().analyze(
+      fileName: '$originalId.bin',
+      bytes: prepared,
+    )!;
+    expect(analysis.identifier, effectiveId);
+    final finalPayload = WatchfaceInstallPayload.prepare(
+      prepared,
+      requestedId: analysis.identifier!,
+      generateId: () => throw StateError('Unexpected second ID'),
+    );
+    expect(finalPayload.bytes, orderedEquals(prepared));
+    expect(finalPayload.sha256Hex, sha256.convert(prepared).toString());
+    expect(finalPayload.md5Bytes, md5.convert(prepared).bytes);
+    await rig.run(prepared);
+    expect(rig.mass.captured.single, orderedEquals(prepared));
+    final request = rig.component.requests.first.watchFace.prepareInfo;
+    expect(request.id, effectiveId);
+    expect(request.size, prepared.length);
+    expect(request.versionCode.toInt(), finalPayload.versionCode);
+    expect(rig.listFetches, 1);
+    await Future<void>.delayed(Duration.zero);
+    expect(rig.events.whereType<InstallCompleted>(), hasLength(1));
+    expect(source, orderedEquals(original));
+  }
+
+  test(
+    'Studio confirmed ID preparation is preserved by final-byte installer',
+    () async {
+      final source = Uint8List(0x148)
+        ..setAll(0, [0x5a, 0xa5, 0x34, 0x12, 0, 0, 1])
+        ..setAll(0x28, ascii.encode('120912345678'));
+      await replayStudioRoute(source);
+    },
+  );
+
+  final privateRoot = Platform.environment['BAND9PRO_FIXTURE_DIR'];
+  const hashes = [
+    '2e74a97caca911403b742a68896578074dc8568999c7ab046b96e9bbe79d1a08',
+    'cd1733f3b5c83d29b67967e0cf9a4d4ee78f44d2caca31aaf2c5c4cd970870b7',
+  ];
+  for (var i = 0; i < hashes.length; i++) {
+    test(
+      'private Studio historical sample ${i + 1} replays without radio or file rewrite',
+      () async {
+        final file = File('$privateRoot/sample${i + 1}/resource.bin');
+        final source = file.readAsBytesSync();
+        await replayStudioRoute(source, originalSha256: hashes[i]);
+        expect(sha256.convert(file.readAsBytesSync()).toString(), hashes[i]);
+      },
+      skip: privateRoot == null
+          ? 'private Studio control not configured'
+          : false,
+    );
+  }
 
   test('external pinned-target guard runs before any packet', () async {
     await expectLater(

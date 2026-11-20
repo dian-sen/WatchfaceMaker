@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:oronbox/src/device/core/research_watchface_policy.dart';
+import 'package:oronbox/src/device/core/watchface_install_policy.dart';
+import 'package:oronbox/src/features/resources/services/watchface_bin_import.dart';
 import 'package:oronbox/src/device/xiaomi/protocol/watchface_install_payload.dart';
 import 'package:oronbox/src/features/devices/controllers/device_manager.dart';
 import 'package:oronbox/src/features/maker/compiler/native_candidate_compiler.dart';
@@ -77,6 +79,36 @@ void main() {
         ),
         throwsFormatException,
       );
+    }
+  });
+
+  test('Studio confirmed random-ID preparation does not authorize Maker research bytes', () async {
+    const replacement = '991234567890';
+    for (final source in candidates) {
+      final before = Uint8List.fromList(source);
+      final prepared = (await prepareWatchfaceBinBytes(
+        source,
+        'renamed.bin',
+        requestRandomId: (_) async => true,
+        generateId: () => replacement,
+      ))!;
+      expect(extractVelaWatchfaceId(prepared), replacement);
+      expect(source, orderedEquals(before));
+      expect(
+        () => analyzer.analyze(fileName: 'renamed.bin', bytes: prepared),
+        throwsFormatException,
+      );
+      final originalPrepared = Uint8List.fromList(prepared);
+      expect(
+        () => WatchfaceInstallPayload.prepare(
+          prepared,
+          requestedId: replacement,
+          generateId: () => replacement,
+        ),
+        throwsFormatException,
+      );
+      expect(prepared, orderedEquals(originalPrepared));
+      expect(source, orderedEquals(before));
     }
   });
 
