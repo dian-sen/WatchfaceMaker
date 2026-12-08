@@ -1,0 +1,17 @@
+﻿{
+    "name":  "rotation-samples-current",
+    "startedAtUtc":  "2026-12-04T03:56:56.9332495Z",
+    "finishedAtUtc":  "2026-12-04T03:57:31.9256813Z",
+    "exitCode":  0,
+    "log":  "docs/evidence/editor-0.9.14/rotation-samples-current.utf8.log",
+    "sampleParent":  "docs/evidence/editor-0.9.14/text-rotation-samples",
+    "environmentVariable":  "MAKER_TEXT_ROTATION_EVIDENCE_DIR",
+    "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+    "arguments":  [
+                      "test",
+                      "--no-pub",
+                      "--concurrency=1",
+                      "--reporter=expanded",
+                      "test/features/maker/maker_text_rotation_test.dart"
+                  ]
+}

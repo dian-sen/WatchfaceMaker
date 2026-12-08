@@ -1,0 +1,11 @@
+﻿Formatted lib\src\features\maker\compiler\maker_export_capability.dart
+Formatted lib\src\features\maker\compiler\maker_scene_rasterizer.dart
+Formatted lib\src\features\maker\data\maker_project_repository.dart
+Formatted lib\src\features\maker\domain\maker_models.dart
+Formatted lib\src\features\maker\domain\watchface_project.dart
+Formatted lib\src\features\maker\presentation\maker_adapt_project_sheet.dart
+Formatted lib\src\features\maker\presentation\maker_digit_images_dialog.dart
+Formatted lib\src\features\maker\presentation\maker_editor_page.dart
+Formatted lib\src\features\maker\presentation\maker_image_plan.dart
+Formatted lib\src\features\maker\presentation\maker_text_metrics.dart
+Formatted 44 files (10 changed) in 0.93 seconds.

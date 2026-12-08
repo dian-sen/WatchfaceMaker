@@ -1,0 +1,220 @@
+﻿[
+    {
+        "name":  "format-focus-corrective",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "lib/src/features/maker/presentation/maker_editor_page.dart",
+                          "test/features/maker/maker_unit_image_repository_test.dart",
+                          "test/features/maker/maker_unit_image_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\format-focus-corrective.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:15:57.0835499Z",
+        "finishedAtUtc":  "2026-12-04T21:15:57.7498410Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "unit-repository-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_repository_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-repository-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:15:57.8340725Z",
+        "finishedAtUtc":  "2026-12-04T21:16:39.6639041Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "unit-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:16:39.6690553Z",
+        "finishedAtUtc":  "2026-12-04T21:18:29.8801473Z",
+        "exitCode":  1
+    },
+    {
+        "name":  "nonui-regression-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/asset_image_rasterizer_test.dart",
+                          "test/features/maker/band9pro_candidate_research_test.dart",
+                          "test/features/maker/band9pro_private_fixture_test.dart",
+                          "test/features/maker/maker_alignment_bin_test.dart",
+                          "test/features/maker/maker_alignment_test.dart",
+                          "test/features/maker/maker_bin_compiler_test.dart",
+                          "test/features/maker/maker_bin_export_service_test.dart",
+                          "test/features/maker/maker_compiler_test.dart",
+                          "test/features/maker/maker_crop_test.dart",
+                          "test/features/maker/maker_diagnostics_test.dart",
+                          "test/features/maker/maker_digit_images_test.dart",
+                          "test/features/maker/maker_digit_spacing_test.dart",
+                          "test/features/maker/maker_domain_test.dart",
+                          "test/features/maker/maker_export_capability_test.dart",
+                          "test/features/maker/maker_layer_operations_test.dart",
+                          "test/features/maker/maker_layer_rendering_test.dart",
+                          "test/features/maker/maker_letter_spacing_test.dart",
+                          "test/features/maker/maker_number_options_test.dart",
+                          "test/features/maker/maker_project_adaptation_test.dart",
+                          "test/features/maker/maker_project_duplicate_test.dart",
+                          "test/features/maker/maker_project_rasterizer_test.dart",
+                          "test/features/maker/maker_project_restore_test.dart",
+                          "test/features/maker/maker_render_consistency_test.dart",
+                          "test/features/maker/maker_scene_geometry_test.dart",
+                          "test/features/maker/maker_scene_rasterizer_test.dart",
+                          "test/features/maker/maker_seconds_test.dart",
+                          "test/features/maker/maker_templates_test.dart",
+                          "test/features/maker/maker_text_rotation_test.dart",
+                          "test/features/maker/native_candidate_compiler_test.dart",
+                          "test/features/maker/native_candidate_preflight_test.dart",
+                          "test/features/maker/native_minimal_clock_test.dart",
+                          "test/features/maker/native_scene_compiler_test.dart",
+                          "test/features/maker/native_scene_renderer_test.dart",
+                          "test/features/maker/smart_band_image_codec_test.dart",
+                          "test/features/maker/smart_band_image_codec_vectors_test.dart",
+                          "test/device/core/watchface_install_payload_test.dart",
+                          "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+                          "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+                          "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+                          "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+                          "test/features/resources/services/research_watchface_install_guard_test.dart",
+                          "test/features/resources/services/resource_payload_analyzer_test.dart",
+                          "test/features/resources/services/watchface_queue_target_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\nonui-regression-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:18:30.4365274Z",
+        "finishedAtUtc":  "2026-12-04T21:23:21.9401719Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "legacy-ui-shard-0-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "--total-shards=2",
+                          "--shard-index=0",
+                          "test/features/maker/maker_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\legacy-ui-shard-0-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:23:21.9456855Z",
+        "finishedAtUtc":  "2026-12-04T21:24:43.6555973Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "legacy-ui-shard-1-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "--total-shards=2",
+                          "--shard-index=1",
+                          "test/features/maker/maker_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\legacy-ui-shard-1-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:24:43.6585885Z",
+        "finishedAtUtc":  "2026-12-04T21:25:24.8373573Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "adaptation-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_adaptation_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\adaptation-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:25:24.8408757Z",
+        "finishedAtUtc":  "2026-12-04T21:25:46.1051468Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "style-gesture-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_snap_ui_test.dart",
+                          "test/features/maker/maker_snap_interruption_ui_test.dart",
+                          "test/features/maker/maker_letter_spacing_ui_test.dart",
+                          "test/features/maker/maker_digit_spacing_ui_test.dart",
+                          "test/features/maker/maker_number_options_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\style-gesture-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:25:46.1091363Z",
+        "finishedAtUtc":  "2026-12-04T21:27:37.1749080Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "text-rotation-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_text_rotation_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\text-rotation-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:27:37.1808921Z",
+        "finishedAtUtc":  "2026-12-04T21:28:12.8357751Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "digit-images-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_digit_images_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\digit-images-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:28:12.8405278Z",
+        "finishedAtUtc":  "2026-12-04T21:29:12.1783528Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "python-tool-current",
+        "executable":  "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+        "arguments":  [
+                          "-B",
+                          "-m",
+                          "unittest",
+                          "discover",
+                          "-s",
+                          "test/tool",
+                          "-p",
+                          "*_test.py",
+                          "-v"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\python-tool-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:29:12.1823483Z",
+        "finishedAtUtc":  "2026-12-04T21:29:17.9141075Z",
+        "exitCode":  0
+    }
+]

@@ -1,0 +1,306 @@
+{
+  "format": "watchface-maker",
+  "schemaVersion": 2,
+  "id": "spacing-band10",
+  "name": "Letter spacing",
+  "profile": {
+    "id": "band10",
+    "name": "小米手环 10",
+    "width": 212,
+    "height": 520
+  },
+  "createdAt": "2026-12-01T00:00:00.000Z",
+  "updatedAt": "2026-12-02T18:22:27.797081Z",
+  "components": [
+    {
+      "id": "f08097395b3ac056613298bb48cfe69c",
+      "type": "background",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 212.0,
+        "height": 520.0
+      },
+      "style": {
+        "color": 4280299584,
+        "backgroundColor": 0,
+        "fontSize": 32.0,
+        "letterSpacing": 0.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 0,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "label-0",
+      "type": "text",
+      "rect": {
+        "x": 12.25,
+        "y": 24.75,
+        "width": 187.5,
+        "height": 40.5
+      },
+      "style": {
+        "color": 2968551456,
+        "backgroundColor": 0,
+        "fontSize": 18.0,
+        "letterSpacing": 2.5,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.65,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 1,
+      "visible": true,
+      "locked": false,
+      "text": "MAKER",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "label-1",
+      "type": "text",
+      "rect": {
+        "x": 12.25,
+        "y": 84.75,
+        "width": 187.5,
+        "height": 40.5
+      },
+      "style": {
+        "color": 4291879152,
+        "backgroundColor": 0,
+        "fontSize": 18.0,
+        "letterSpacing": 6.0,
+        "fontFamily": "sans",
+        "bold": true,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 2,
+      "visible": true,
+      "locked": false,
+      "text": "A B",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "label-2",
+      "type": "text",
+      "rect": {
+        "x": 12.25,
+        "y": 144.75,
+        "width": 187.5,
+        "height": 40.5
+      },
+      "style": {
+        "color": 4291879152,
+        "backgroundColor": 0,
+        "fontSize": 18.0,
+        "letterSpacing": 64.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "right",
+        "cornerRadius": 0.0
+      },
+      "layer": 3,
+      "visible": true,
+      "locked": false,
+      "text": "AB",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "time",
+      "type": "time",
+      "rect": {
+        "x": 12.0,
+        "y": 220.0,
+        "width": 188.0,
+        "height": 32.0
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 0,
+        "fontSize": 16.0,
+        "letterSpacing": 0.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 4,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "HH:mm:ss",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "date",
+      "type": "date",
+      "rect": {
+        "x": 12.0,
+        "y": 260.0,
+        "width": 188.0,
+        "height": 32.0
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 0,
+        "fontSize": 16.0,
+        "letterSpacing": 0.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 5,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "yyyy-MM-dd",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "rect": {
+        "x": 12.0,
+        "y": 300.0,
+        "width": 188.0,
+        "height": 32.0
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 0,
+        "fontSize": 16.0,
+        "letterSpacing": 0.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 6,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "rect": {
+        "x": 12.0,
+        "y": 340.0,
+        "width": 188.0,
+        "height": 32.0
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 0,
+        "fontSize": 16.0,
+        "letterSpacing": 0.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 7,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "seconds",
+      "type": "seconds",
+      "rect": {
+        "x": 12.0,
+        "y": 380.0,
+        "width": 188.0,
+        "height": 32.0
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 0,
+        "fontSize": 16.0,
+        "letterSpacing": 0.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 8,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "embeddedAssets": {}
+}

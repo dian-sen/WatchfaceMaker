@@ -12,11 +12,20 @@ import '../data/maker_project_repository.dart';
 import '../domain/maker_domain.dart';
 import '../compiler/asset_image_rasterizer.dart';
 import '../compiler/maker_export_capability.dart';
+import '../compiler/maker_bin_export_service.dart';
 import '../compiler/maker_scene_rasterizer.dart';
 import '../compiler/native_scene_compiler.dart';
 import 'maker_canvas.dart';
+import 'maker_preview_controls.dart';
 import 'maker_crop_page.dart';
+import 'maker_bin_export_page.dart';
 import 'maker_editor_diagnostics.dart';
+import 'maker_digit_images_dialog.dart';
+import 'maker_unit_image_dialog.dart';
+import 'maker_image_plan.dart';
+import 'maker_layout_dialog.dart';
+
+enum _MakerSlider { spacing, opacity, fontSize, width, height }
 
 class MakerEditorPage extends StatefulWidget {
   const MakerEditorPage({
@@ -43,13 +52,18 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   bool _busy = false;
   bool _allowPop = false;
   bool _discardOnDispose = false;
+  bool _disposing = false;
   late String? _savedContent = widget.isNew ? null : _content(widget.project);
   Timer? _saveDebounce;
   Future<bool>? _saving;
-  final Map<String, Future<void>> _imageLoads = {};
+  Future<void>? _imageRefresh;
   String _content(WatchfaceProject project) =>
       jsonEncode(project.toJson()..remove('updatedAt'));
   WatchfaceProject? _dragDocument;
+  int _dragRevision = 0;
+  int _spacingRevision = 0;
+  String? _spacingDragId;
+  _MakerSlider? _sliderKind;
   WatchfaceProject get _project => _dragDocument ?? _history.current;
   MakerComponent? get _selected {
     for (final component in _project.components) {
@@ -62,9 +76,9 @@ class _MakerEditorPageState extends State<MakerEditorPage>
 
   void _scheduleSave() {
     _saveDebounce?.cancel();
-    if (_dirty) {
+    if (_dirty && _spacingDragId == null) {
       _saveDebounce = Timer(const Duration(milliseconds: 800), () {
-        if (mounted) unawaited(_save(quiet: true));
+        if (mounted && _spacingDragId == null) unawaited(_save(quiet: true));
       });
     }
   }
@@ -93,6 +107,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
 
   @override
   void dispose() {
+    _disposing = true;
     WidgetsBinding.instance.removeObserver(this);
     _saveDebounce?.cancel();
     // Best effort only: a force-killed process cannot finish asynchronous IO.
@@ -113,79 +128,177 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     WatchfaceProject? document,
     bool strict = false,
   }) async {
-    final snapshot = document ?? _project;
+    Future<void>? pending;
     try {
-      final referenced = snapshot.components
-          .where((c) => c.visible && c.assetId != null)
-          .map((c) => c.assetId!)
-          .toSet();
-      // Preview is bounded to native canvas resolution; unused/history assets
-      // stay on disk and are decoded only when referenced again.
-      for (final id in _images.keys.toList()) {
-        if (!referenced.contains(id)) _images.remove(id)?.dispose();
-      }
-      var decodedPixels = 0;
-      for (final asset in snapshot.assets.where(
-        (a) => referenced.contains(a.id),
-      )) {
-        final scale = math.min(
-          1.0,
-          math.max(
-            snapshot.profile.width / asset.width,
-            snapshot.profile.height / asset.height,
-          ),
-        );
-        final targetWidth = math.max(1, (asset.width * scale).ceil());
-        final targetHeight = math.max(1, (asset.height * scale).ceil());
-        decodedPixels += targetWidth * targetHeight;
-        if (decodedPixels > 8000000) {
-          throw StateError('预览照片总像素过多，请减少可见图片');
-        }
-        if (_images.containsKey(asset.id)) continue;
-        final pending = _imageLoads.putIfAbsent(asset.id, () async {
-          final bytes = await widget.repository.readAsset(snapshot, asset.id);
-          if (bytes == null) throw StateError('找不到照片 ${asset.id}');
-          final codec = await ui.instantiateImageCodec(
-            bytes,
-            targetWidth: targetWidth,
-            targetHeight: targetHeight,
-            allowUpscaling: false,
-          );
-          ui.Image image;
-          try {
-            image = (await codec.getNextFrame()).image;
-          } finally {
-            codec.dispose();
-          }
-          if (!mounted) {
-            image.dispose();
-            return;
-          }
-          setState(() => _images[asset.id] = image);
-        });
+      // Serialize the whole cache, including budget checks and replacements.
+      // A waiting editor refresh takes the latest document after the prior load.
+      while (_imageRefresh != null) {
         try {
-          await pending;
-        } finally {
-          _imageLoads.remove(asset.id);
+          await _imageRefresh;
+        } catch (_) {
+          // The owning request reports its failure; this request can retry.
         }
+        if (!mounted) return;
       }
-      if (strict &&
-          snapshot.components.any(
-            (c) =>
-                c.visible &&
-                c.assetId != null &&
-                !_images.containsKey(c.assetId),
-          )) {
-        throw StateError('照片尚未就绪，无法导出完整预览');
-      }
+      if (!mounted) return;
+      pending = _refreshImages(document ?? _project);
+      _imageRefresh = pending;
+      await pending;
     } catch (error) {
       if (strict) rethrow;
       _message('照片读取失败：$error');
+    } finally {
+      if (identical(_imageRefresh, pending)) {
+        _imageRefresh = null;
+      }
     }
   }
 
+  Future<void> _refreshImages(WatchfaceProject snapshot) async {
+    final referenced = MakerImagePlans.visibleAssetIds(snapshot);
+    // Preflight every photo and digit before allocating or replacing the cache.
+    // The shared planner retains the 8M budget and original glyph dimensions.
+    final plans = MakerImagePlans.forProject(snapshot).toList();
+    for (final id in _images.keys.toList()) {
+      if (!referenced.contains(id)) _images.remove(id)?.dispose();
+    }
+    int addedPixels(MakerImageDecodePlan plan) {
+      final cached = _images[plan.asset.id];
+      return plan.width * plan.height -
+          (cached == null ? 0 : cached.width * cached.height);
+    }
+
+    // Free oversized caches before growing others, irrespective of asset order.
+    plans.sort((a, b) => addedPixels(a).compareTo(addedPixels(b)));
+    for (final plan in plans) {
+      final asset = plan.asset;
+      final cached = _images[asset.id];
+      if (cached?.width == plan.width && cached?.height == plan.height) {
+        continue;
+      }
+      final bytes = await widget.repository.readAsset(snapshot, asset.id);
+      if (!mounted) return;
+      if (bytes == null) throw StateError('找不到照片 ${asset.id}');
+      final codec = await ui.instantiateImageCodec(
+        bytes,
+        targetWidth: plan.width,
+        targetHeight: plan.height,
+        allowUpscaling: false,
+      );
+      ui.Image image;
+      try {
+        image = (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+      if (!mounted ||
+          !MakerImagePlans.visibleAssetIds(_project).contains(asset.id)) {
+        image.dispose();
+        if (!mounted) return;
+        continue;
+      }
+      final previous = _images[asset.id];
+      setState(() => _images[asset.id] = image);
+      previous?.dispose();
+    }
+    if (referenced.any((id) => !_images.containsKey(id))) {
+      throw StateError('图片尚未就绪，无法导出完整预览');
+    }
+  }
+
+  bool _commitDrag() {
+    final pending = _dragDocument;
+    if (pending == null) return false;
+    _dragDocument = null;
+    _history.apply(pending);
+    return true;
+  }
+
+  bool _commitActiveSlider() {
+    if (_spacingDragId == null) return false;
+    var committed = false;
+    void finish() {
+      committed = _commitDrag();
+      _spacingDragId = null;
+      _sliderKind = null;
+      _dragRevision++;
+      _spacingRevision++;
+    }
+
+    if (mounted && !_disposing) {
+      setState(finish);
+    } else {
+      finish();
+    }
+    if (committed && mounted && !_disposing) unawaited(_loadImages());
+    return committed;
+  }
+
+  bool _beginBusy() {
+    if (!mounted || _busy) return false;
+    var committed = false;
+    setState(() {
+      committed = _commitDrag();
+      _spacingDragId = null;
+      _sliderKind = null;
+      _dragRevision++;
+      _spacingRevision++;
+      _busy = true;
+    });
+    if (committed) unawaited(_loadImages());
+    // Starting a gesture pauses autosave, even if it made no actual change.
+    _scheduleSave();
+    return true;
+  }
+
   void _apply(WatchfaceProject next) {
-    setState(() => _history.apply(next));
+    setState(() {
+      _commitDrag();
+      _spacingDragId = null;
+      _sliderKind = null;
+      _dragRevision++;
+      _spacingRevision++;
+      _history.apply(next);
+    });
+    unawaited(_loadImages());
+    _scheduleSave();
+  }
+
+  void _select(String? id, {bool fromCanvas = false}) {
+    if (_selectedId == id) return;
+    var committed = false;
+    setState(() {
+      committed = _commitDrag();
+      _spacingDragId = null;
+      _sliderKind = null;
+      // The Canvas selects at the start of its own pan. Preserve that new
+      // gesture while still invalidating every old spacing callback.
+      if (!fromCanvas) {
+        _dragRevision++;
+      }
+      _spacingRevision++;
+      _selectedId = id;
+    });
+    if (committed) unawaited(_loadImages());
+    // The selection change cancels any stationary Canvas gesture too; restore
+    // a debounce that its onDragStart may have paused.
+    _scheduleSave();
+  }
+
+  void _changeHistory({required bool redo}) {
+    if (_busy) return;
+    setState(() {
+      _commitDrag();
+      _spacingDragId = null;
+      _sliderKind = null;
+      _dragRevision++;
+      _spacingRevision++;
+      if (redo) {
+        _history.redo();
+      } else {
+        _history.undo();
+      }
+    });
     unawaited(_loadImages());
     _scheduleSave();
   }
@@ -193,11 +306,76 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   void _update(MakerComponent component) =>
       _apply(_project.updateComponent(component));
 
+  Future<void> _editLayout(MakerComponent component) async {
+    if (_busy ||
+        component.locked ||
+        component.type == MakerComponentType.background) {
+      return;
+    }
+    final rect = await MakerLayoutDialog.show(
+      context,
+      initial: component.rect,
+      canvasWidth: _project.profile.width.toDouble(),
+      canvasHeight: _project.profile.height.toDouble(),
+    );
+    if (!mounted || _busy || rect == null) return;
+    final current = _project.components
+        .where((c) => c.id == component.id)
+        .firstOrNull;
+    if (current == null ||
+        current.locked ||
+        current.type == MakerComponentType.background) {
+      return;
+    }
+    _update(current.copyWith(rect: rect));
+  }
+
+  void _align(MakerComponent component, MakerCanvasAlignment alignment) {
+    if (_busy) return;
+    // Explicit layout actions end the current edit before applying a new one.
+    if (_spacingDragId != null) {
+      _commitActiveSlider();
+      _scheduleSave();
+    } else if (_dragDocument != null) {
+      _endDrag();
+    }
+    try {
+      final next = _project.alignComponent(component.id, alignment: alignment);
+      if (!identical(next, _project)) _apply(next);
+    } on FormatException catch (error) {
+      _message(error.message);
+    }
+  }
+
+  void _duplicate(MakerComponent component) {
+    if (_busy ||
+        component.locked ||
+        component.type == MakerComponentType.background) {
+      return;
+    }
+    try {
+      final next = _project.duplicateComponent(component.id);
+      final clone = next.components.last;
+      _apply(next);
+      setState(() {
+        _selectedId = clone.id;
+        _tab = 2;
+      });
+    } on FormatException catch (error) {
+      _message(error.message);
+    }
+  }
+
   Future<bool> _save({bool quiet = false}) async {
+    // Explicit/lifecycle saves finish a slider before waiting for earlier IO.
+    // Its old pointer callbacks must not start a second history transaction.
+    _commitActiveSlider();
     _saveDebounce?.cancel();
     final pending = _saving;
     if (pending != null) {
       if (!await pending) return false;
+      // An older request must not finish a slider started while it awaited IO.
+      if (_spacingDragId != null) return !_dirty;
       if (!_dirty) return true;
       return _save(quiet: quiet);
     }
@@ -206,6 +384,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     if (drag != null) {
       _history.apply(drag);
       _dragDocument = null;
+      unawaited(_loadImages());
     }
     if (!_dirty) return true;
     final saved = _history.current.copyWith(updatedAt: DateTime.now());
@@ -213,6 +392,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     _saving = operation;
     final success = await operation;
     if (identical(_saving, operation)) _saving = null;
+    if (success && _spacingDragId != null) return !_dirty;
     if (success && !quiet && _dirty) return _save(quiet: quiet);
     if (success && !quiet) _message('作品已保存到本机');
     if (success && mounted && _dirty) _scheduleSave();
@@ -277,12 +457,13 @@ class _MakerEditorPageState extends State<MakerEditorPage>
       .firstOrNull;
 
   Future<void> _photo({MakerComponent? target, bool addImage = false}) async {
-    if (_busy || target?.locked == true) return;
+    final effectiveTarget = target ?? (addImage ? null : _background);
+    if (_busy || effectiveTarget?.locked == true) return;
     if (addImage && _project.components.length >= 128) {
       _message('最多支持 128 个组件');
       return;
     }
-    setState(() => _busy = true);
+    if (!_beginBusy()) return;
     ui.Image? previewImage;
     try {
       final picked = await FilePicker.pickFile(
@@ -367,7 +548,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
 
   Future<void> _cropImage(MakerComponent component) async {
     if (_busy || component.locked || component.assetId == null) return;
-    setState(() => _busy = true);
+    if (!_beginBusy()) return;
     ui.Image? owned;
     try {
       await _loadImages(strict: true);
@@ -405,6 +586,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   void _backgroundColor(int color) {
+    if (_busy || _background?.locked == true) return;
     MakerComponent? background;
     for (final component in _project.components) {
       if (component.type == MakerComponentType.background) {
@@ -456,7 +638,9 @@ class _MakerEditorPageState extends State<MakerEditorPage>
 
   void _move(String id, Offset delta) {
     final component = _selected;
-    if (component == null ||
+    if (_busy ||
+        _spacingDragId != null ||
+        component == null ||
         component.id != id ||
         component.locked ||
         component.type == MakerComponentType.background) {
@@ -477,12 +661,550 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   void _endDrag() {
-    final result = _dragDocument;
-    setState(() {
-      _dragDocument = null;
-      if (result != null) _history.apply(result);
-    });
+    final committed = _dragDocument != null;
+    if (committed) {
+      setState(_commitDrag);
+      unawaited(_loadImages());
+    }
+    // Even a stationary drag pauses the existing save debounce at start.
     _scheduleSave();
+  }
+
+  MakerComponent? _sliderTarget(String id, int revision, _MakerSlider kind) {
+    final c = _selected;
+    if (!mounted ||
+        _busy ||
+        revision != _spacingRevision ||
+        c == null ||
+        c.id != id ||
+        c.locked ||
+        c.type == MakerComponentType.background ||
+        (kind == _MakerSlider.spacing &&
+            c.type != MakerComponentType.text &&
+            !c.type.isNumeric) ||
+        (kind == _MakerSlider.fontSize && c.type == MakerComponentType.image)) {
+      return null;
+    }
+    return c;
+  }
+
+  void _rotateText(String id, int revision, int angle) {
+    final current = _sliderTarget(id, revision, _MakerSlider.opacity);
+    if (current == null ||
+        current.type != MakerComponentType.text ||
+        !const [0, 90, 180, 270].contains(angle) ||
+        current.style.textRotation == angle) {
+      return;
+    }
+    _update(
+      current.copyWith(style: current.style.copyWith(textRotation: angle)),
+    );
+  }
+
+  Widget _textRotationControls(MakerComponent component) {
+    final id = component.id, revision = _spacingRevision;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('文字旋转（顺时针）'),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final angle in const [0, 90, 180, 270])
+              ChoiceChip(
+                key: ValueKey('maker-text-rotation-$angle'),
+                label: Text('$angle°'),
+                selected: component.style.textRotation == angle,
+                onSelected: _busy
+                    ? null
+                    : (_) => _rotateText(id, revision, angle),
+              ),
+          ],
+        ),
+        const Text('组件框保持不变；90°/270° 交换文字排版宽高，对齐方向随文字旋转。'),
+      ],
+    );
+  }
+
+  MakerComponent? _spacingTarget(String id, int revision) =>
+      _sliderTarget(id, revision, _MakerSlider.spacing);
+
+  void _startSlider(String id, int revision, _MakerSlider kind) {
+    if (_sliderTarget(id, revision, kind) == null || _spacingDragId != null) {
+      return;
+    }
+    if (_dragDocument != null) _endDrag();
+    setState(() {
+      _dragRevision++;
+      _spacingDragId = id;
+      _sliderKind = kind;
+    });
+    _saveDebounce?.cancel();
+  }
+
+  void _changeSlider(String id, int revision, _MakerSlider kind, double value) {
+    final c = _sliderTarget(id, revision, kind);
+    if (_spacingDragId != id ||
+        _sliderKind != kind ||
+        c == null ||
+        !value.isFinite) {
+      return;
+    }
+    final maximum = switch (kind) {
+      _MakerSlider.spacing => 64.0,
+      _MakerSlider.opacity => 1.0,
+      _MakerSlider.fontSize => 120.0,
+      _MakerSlider.width => _project.profile.width.toDouble(),
+      _MakerSlider.height => _project.profile.height.toDouble(),
+    };
+    final minimum = switch (kind) {
+      _MakerSlider.fontSize => 8.0,
+      _MakerSlider.width || _MakerSlider.height => math.min(24.0, maximum),
+      _ => 0.0,
+    };
+    if (value < minimum ||
+        value > maximum ||
+        (kind == _MakerSlider.spacing &&
+            c.type.isNumeric &&
+            value != value.roundToDouble())) {
+      return;
+    }
+    final next = switch (kind) {
+      _MakerSlider.spacing => c.copyWith(
+        style: c.type.isNumeric
+            ? c.style.copyWith(digitSpacing: value.toInt())
+            : c.style.copyWith(letterSpacing: value),
+      ),
+      _MakerSlider.opacity => c.copyWith(
+        style: c.style.copyWith(opacity: value),
+      ),
+      _MakerSlider.fontSize => c.copyWith(
+        style: c.style.copyWith(fontSize: value),
+      ),
+      _MakerSlider.width => c.copyWith(
+        rect: c.rect.copyWith(
+          width: value,
+          x: math.min(c.rect.x, _project.profile.width - value),
+        ),
+      ),
+      _MakerSlider.height => c.copyWith(
+        rect: c.rect.copyWith(
+          height: value,
+          y: math.min(c.rect.y, _project.profile.height - value),
+        ),
+      ),
+    };
+    if (jsonEncode(next.toJson()) == jsonEncode(c.toJson())) return;
+    setState(() => _dragDocument = _project.updateComponent(next));
+  }
+
+  void _finishSlider(String id, int revision, _MakerSlider kind) {
+    if (_spacingDragId != id ||
+        _sliderKind != kind ||
+        _sliderTarget(id, revision, kind) == null) {
+      return;
+    }
+    _commitActiveSlider();
+    _scheduleSave();
+  }
+
+  void _startSpacing(String id, int revision) =>
+      _startSlider(id, revision, _MakerSlider.spacing);
+  void _changeSpacing(String id, int revision, double value) =>
+      _changeSlider(id, revision, _MakerSlider.spacing, value);
+  void _finishSpacing(String id, int revision) =>
+      _finishSlider(id, revision, _MakerSlider.spacing);
+
+  Widget _spacingControls(MakerComponent component) {
+    final id = component.id, revision = _spacingRevision;
+    final numeric = component.type.isNumeric;
+    final value = numeric
+        ? component.style.digitSpacing.toDouble()
+        : component.style.letterSpacing;
+    final caption = numeric ? '数字间距' : '字距';
+    final label = numeric ? value.toInt().toString() : value.toStringAsFixed(1);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('$caption $label 像素'),
+        if (numeric) const Text('分别调整时、分等每组数字内的间距；分隔符和单位保持紧邻。'),
+        Slider(
+          key: ValueKey(
+            numeric ? 'maker-digit-spacing' : 'maker-letter-spacing',
+          ),
+          value: value.clamp(0, 64).toDouble(),
+          min: 0,
+          max: 64,
+          divisions: numeric ? 64 : 128,
+          label: label,
+          onChangeStart: (_) => _startSpacing(id, revision),
+          onChanged: (v) => _changeSpacing(id, revision, v),
+          onChangeEnd: (_) => _finishSpacing(id, revision),
+        ),
+        TextButton(
+          key: ValueKey(
+            numeric
+                ? 'maker-digit-spacing-reset'
+                : 'maker-letter-spacing-reset',
+          ),
+          onPressed: value == 0 || _busy
+              ? null
+              : () {
+                  final current = _spacingTarget(id, revision);
+                  if (current == null) return;
+                  _update(
+                    current.copyWith(
+                      style: numeric
+                          ? current.style.copyWith(digitSpacing: 0)
+                          : current.style.copyWith(letterSpacing: 0),
+                    ),
+                  );
+                },
+          child: Text(numeric ? '重置数字间距' : '重置字距'),
+        ),
+      ],
+    );
+  }
+
+  Widget _opacityControls(MakerComponent c) {
+    final id = c.id, revision = _spacingRevision;
+    final label = '${(c.style.opacity * 100).round()}%';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${c.type == MakerComponentType.image ? '图片不透明度' : '不透明度'} $label',
+        ),
+        Slider(
+          key: ValueKey(
+            c.type == MakerComponentType.image
+                ? 'maker-image-opacity'
+                : 'maker-component-opacity',
+          ),
+          value: c.style.opacity.clamp(0, 1).toDouble(),
+          min: 0,
+          max: 1,
+          divisions: 100,
+          label: label,
+          onChangeStart: (_) =>
+              _startSlider(id, revision, _MakerSlider.opacity),
+          onChanged: (v) =>
+              _changeSlider(id, revision, _MakerSlider.opacity, v),
+          onChangeEnd: (_) => _finishSlider(id, revision, _MakerSlider.opacity),
+        ),
+      ],
+    );
+  }
+
+  MakerComponent? _numberTarget(String id, int revision) {
+    final c = _sliderTarget(id, revision, _MakerSlider.opacity);
+    return c != null && c.hasNumberOptions ? c : null;
+  }
+
+  Widget _numberControls(MakerComponent c) {
+    final id = c.id, revision = _spacingRevision;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          key: const ValueKey('maker-leading-zero'),
+          title: const Text('补前导零'),
+          contentPadding: EdgeInsets.zero,
+          value: c.leadingZero,
+          subtitle: Text(
+            '固定 ${c.type == MakerComponentType.battery ? 3 : 6} 位；关闭后，零值仍显示 0。',
+          ),
+          onChanged: _busy
+              ? null
+              : (v) {
+                  final current = _numberTarget(id, revision);
+                  if (current != null && current.leadingZero != v) {
+                    _update(current.copyWith(leadingZero: v));
+                  }
+                },
+        ),
+        OutlinedButton(
+          key: const ValueKey('maker-number-unit'),
+          onPressed: _busy ? null : () => _editUnit(id, revision),
+          child: Text(
+            '单位：${c.unitImage != null
+                ? '图片'
+                : c.effectiveUnitText.isEmpty
+                ? '不显示'
+                : c.effectiveUnitText}',
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              key: const ValueKey('maker-edit-unit-image'),
+              onPressed: _busy ? null : () => _editUnitImage(id, revision),
+              icon: const Icon(Icons.photo_library_outlined),
+              label: Text(c.unitImage == null ? '选择图片单位' : '替换图片单位'),
+            ),
+            if (c.unitImage != null)
+              TextButton(
+                key: const ValueKey('maker-clear-unit-image'),
+                onPressed: _busy
+                    ? null
+                    : () {
+                        final current = _numberTarget(id, revision);
+                        if (current == null || current.unitImage == null) {
+                          return;
+                        }
+                        _update(
+                          current.copyWith(
+                            clearUnitImage: true,
+                            clearUnitText: true,
+                          ),
+                        );
+                      },
+                child: const Text('删除图片单位'),
+              ),
+          ],
+        ),
+        const Text('单位紧跟数字；文字留空可隐藏，最多 12 个字符。'),
+        if (c.unitImage != null)
+          const Text('图片单位保留原色和透明度，随数字高度等比缩放，不受颜色和粗体影响。'),
+      ],
+    );
+  }
+
+  MakerComponent? _digitImagesTarget(String id, int revision) {
+    final c = _sliderTarget(id, revision, _MakerSlider.opacity);
+    return c != null && c.type.isNumeric ? c : null;
+  }
+
+  Widget _digitImagesControls(MakerComponent c) {
+    final id = c.id, revision = _spacingRevision;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('数字图片：${c.digitImages == null ? '内置' : '自定义 0–9'}'),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              key: const ValueKey('maker-digit-images-edit'),
+              onPressed: _busy ? null : () => _editDigitImages(id, revision),
+              icon: const Icon(Icons.photo_library_outlined),
+              label: const Text('编辑 0–9 图片'),
+            ),
+            TextButton(
+              key: const ValueKey('maker-digit-images-reset'),
+              onPressed: _busy || c.digitImages == null
+                  ? null
+                  : () {
+                      final current = _digitImagesTarget(id, revision);
+                      if (current == null || current.digitImages == null) {
+                        return;
+                      }
+                      _update(current.copyWith(clearDigitImages: true));
+                    },
+              child: const Text('恢复内置数字'),
+            ),
+          ],
+        ),
+        if (c.digitImages != null)
+          const Text('数字图片保留原色，字号控制图片高度；颜色和粗体用于分隔符或单位。'),
+      ],
+    );
+  }
+
+  Future<void> _editDigitImages(String id, int revision) async {
+    if (_digitImagesTarget(id, revision) == null || !_beginBusy()) return;
+    final dialogRevision = _spacingRevision;
+    final snapshot = _project;
+    bool isCurrent() {
+      if (!mounted ||
+          _disposing ||
+          !_busy ||
+          dialogRevision != _spacingRevision ||
+          _selectedId != id) {
+        return false;
+      }
+      final current = _selected;
+      return current != null &&
+          !current.locked &&
+          current.type.isNumeric &&
+          _content(_project) == _content(snapshot);
+    }
+
+    try {
+      final table = _selected!.digitImages;
+      List<Uint8List>? initial;
+      if (table != null) {
+        initial = <Uint8List>[];
+        for (var digit = 0; digit < table.assetIds.length; digit++) {
+          final bytes = await widget.repository.readAsset(
+            snapshot,
+            table.assetIds[digit],
+          );
+          if (!isCurrent()) return;
+          if (bytes == null) {
+            throw FormatException('找不到数字 $digit 的图片，请恢复内置后重新选择。');
+          }
+          initial.add(bytes);
+        }
+      }
+      if (!mounted || !isCurrent()) return;
+      final result = await MakerDigitImagesDialog.show(
+        context,
+        initial: initial,
+      );
+      if (result == null || !isCurrent()) return;
+      await widget.repository.setDigitImages(
+        snapshot,
+        id,
+        result,
+        isCurrent: isCurrent,
+        accept: (next) {
+          if (!isCurrent()) return false;
+          if (_content(next) != _content(snapshot)) _apply(next);
+          return true;
+        },
+      );
+    } catch (error) {
+      if (isCurrent()) _message('数字图片设置失败：$error');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _editUnitImage(String id, int revision) async {
+    if (_numberTarget(id, revision) == null || !_beginBusy()) return;
+    final dialogRevision = _spacingRevision;
+    final snapshot = _project;
+    bool isCurrent() {
+      if (!mounted ||
+          _disposing ||
+          !_busy ||
+          dialogRevision != _spacingRevision ||
+          _selectedId != id) {
+        return false;
+      }
+      final current = _selected;
+      return current != null &&
+          !current.locked &&
+          current.hasNumberOptions &&
+          _content(_project) == _content(snapshot);
+    }
+
+    try {
+      final unitImage = _selected!.unitImage;
+      Uint8List? initial;
+      if (unitImage != null) {
+        initial = await widget.repository.readAsset(
+          snapshot,
+          unitImage.assetId,
+        );
+        if (!isCurrent()) return;
+        if (initial == null) {
+          throw const FormatException('找不到单位图片，请删除图片单位后重新选择。');
+        }
+      }
+      if (!mounted || !isCurrent()) return;
+      final result = await MakerUnitImageDialog.show(context, initial: initial);
+      if (result == null || !isCurrent()) return;
+      await widget.repository.setUnitImage(
+        snapshot,
+        id,
+        result,
+        isCurrent: isCurrent,
+        accept: (next) {
+          if (!isCurrent()) return false;
+          if (_content(next) != _content(snapshot)) _apply(next);
+          return true;
+        },
+      );
+      // Acceptance runs synchronously under the repository lock. An accepted
+      // result is already in history, even if the editor closes before return.
+    } catch (error) {
+      if (isCurrent()) _message('图片单位设置失败：$error');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _editUnit(String id, int revision) async {
+    final c = _numberTarget(id, revision);
+    if (c == null || !_beginBusy()) return;
+    final dialogRevision = _spacingRevision;
+    final controller = TextEditingController(text: c.effectiveUnitText);
+    String? error;
+    try {
+      final result = await showDialog<({String? text})>(
+        context: context,
+        builder: (context) => StatefulBuilder(
+          builder: (context, setDialogState) => AlertDialog(
+            title: const Text('编辑单位'),
+            content: TextField(
+              key: const ValueKey('maker-number-unit-input'),
+              controller: controller,
+              autofocus: true,
+              maxLines: 1,
+              decoration: InputDecoration(
+                hintText: '留空不显示单位',
+                helperText: '最多 12 个字符',
+                errorText: error,
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, (text: null)),
+                child: const Text('恢复默认'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('取消'),
+              ),
+              FilledButton(
+                onPressed: () {
+                  try {
+                    MakerComponent.validateUnitText(controller.text);
+                    Navigator.pop(context, (text: controller.text));
+                  } on FormatException catch (e) {
+                    setDialogState(() => error = e.message);
+                  }
+                },
+                child: const Text('确定'),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (!mounted ||
+          result == null ||
+          dialogRevision != _spacingRevision ||
+          _selectedId != id) {
+        return;
+      }
+      final current = _selected;
+      if (current == null ||
+          current.locked ||
+          !current.hasNumberOptions ||
+          (current.unitText == result.text && current.unitImage == null)) {
+        return;
+      }
+      _update(
+        current.copyWith(
+          unitText: result.text,
+          clearUnitText: result.text == null,
+          clearUnitImage: true,
+        ),
+      );
+    } finally {
+      // Route animations can still retain the text field for this frame.
+      Future<void>.delayed(
+        const Duration(milliseconds: 400),
+        controller.dispose,
+      );
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _editText() async {
@@ -549,8 +1271,8 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   Future<void> _export(String format) async {
+    if (!_beginBusy()) return;
     final snapshot = _project;
-    setState(() => _busy = true);
     try {
       final Uint8List bytes;
       final String extension, mime;
@@ -587,9 +1309,9 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   Future<void> _exportExperimental() async {
+    if (!_beginBusy()) return;
     final snapshot = _project;
     final owned = <String, ui.Image>{};
-    setState(() => _busy = true);
     try {
       await _loadImages(document: snapshot, strict: true);
       if (!mounted) return;
@@ -625,6 +1347,49 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     } catch (error) {
       _message(
         error is FormatException ? '实验导出被阻止：${error.message}' : '实验导出失败，请重试。',
+      );
+    } finally {
+      for (final image in owned.values) {
+        image.dispose();
+      }
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _exportBin() async {
+    if (!_beginBusy()) return;
+    final snapshot = _project;
+    final owned = <String, ui.Image>{};
+    try {
+      await _loadImages(document: snapshot, strict: true);
+      if (!mounted) return;
+      final capability = MakerExperimentalExportStatus.inspect(
+        snapshot,
+        loadedImageIds: _images.keys.toSet(),
+      );
+      if (!capability.ready) {
+        throw FormatException(capability.reasons.join('；'));
+      }
+      for (final entry in _images.entries) {
+        owned[entry.key] = entry.value.clone();
+      }
+      final result = await MakerBinExportService.build(
+        snapshot,
+        targetId: snapshot.profile.id,
+        images: owned,
+      );
+      if (!mounted) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              MakerBinExportPage(result: result, projectName: snapshot.name),
+        ),
+      );
+    } catch (error) {
+      _message(
+        error is FormatException
+            ? 'BIN 候选生成被阻止：${error.message}'
+            : 'BIN 候选生成失败：$error',
       );
     } finally {
       for (final image in owned.values) {
@@ -697,11 +1462,38 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                     ? () => Navigator.pop(context, 'experimental')
                     : null,
               ),
-              const ListTile(
-                enabled: false,
-                leading: Icon(Icons.block),
-                title: Text('设备 BIN · 尚未验证'),
-                subtitle: Text('手环 9 / 9 Pro 尚未通过真机验证，暂不可导出安装。'),
+              ListTile(
+                enabled:
+                    _project.profile.binExportCapability ==
+                        MakerExportCapability.candidate &&
+                    capability.ready &&
+                    !_busy,
+                leading: Icon(
+                  _project.profile.binExportCapability ==
+                          MakerExportCapability.candidate
+                      ? Icons.developer_board
+                      : Icons.block,
+                ),
+                title: Text(
+                  _project.profile.binExportCapability ==
+                          MakerExportCapability.candidate
+                      ? '候选 BIN · 生成并预览'
+                      : '设备 BIN · 尚未验证',
+                ),
+                subtitle: Text(
+                  _project.profile.binExportCapability ==
+                              MakerExportCapability.candidate &&
+                          !capability.ready
+                      ? capability.reasons.join('；')
+                      : _project.profile.binExportReason,
+                ),
+                onTap:
+                    _project.profile.binExportCapability ==
+                            MakerExportCapability.candidate &&
+                        capability.ready &&
+                        !_busy
+                    ? () => Navigator.pop(context, 'candidate')
+                    : null,
               ),
               ...MakerDiagnostics.inspect(_project)
                   .where((e) => e.code != 'bin_export_unavailable')
@@ -719,6 +1511,8 @@ class _MakerEditorPageState extends State<MakerEditorPage>
     if (result != null && mounted) {
       if (result == 'experimental') {
         await _exportExperimental();
+      } else if (result == 'candidate') {
+        await _exportBin();
       } else {
         await _export(result);
       }
@@ -803,8 +1597,8 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   Future<void> _preview() async {
+    if (!_beginBusy()) return;
     final snapshot = _project;
-    setState(() => _busy = true);
     try {
       await _loadImages(document: snapshot, strict: true);
       if (!mounted) return;
@@ -823,6 +1617,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final canvasRevision = _dragRevision;
     return PopScope(
       canPop: _allowPop,
       onPopInvokedWithResult: (didPop, _) {
@@ -860,23 +1655,16 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                   children: [
                     IconButton(
                       tooltip: '撤销',
-                      onPressed: !_busy && _history.canUndo
-                          ? () {
-                              setState(() => _history.undo());
-                              unawaited(_loadImages());
-                              _scheduleSave();
-                            }
+                      onPressed:
+                          !_busy && (_history.canUndo || _dragDocument != null)
+                          ? () => _changeHistory(redo: false)
                           : null,
                       icon: const Icon(Icons.undo),
                     ),
                     IconButton(
                       tooltip: '重做',
                       onPressed: !_busy && _history.canRedo
-                          ? () {
-                              setState(() => _history.redo());
-                              unawaited(_loadImages());
-                              _scheduleSave();
-                            }
+                          ? () => _changeHistory(redo: true)
                           : null,
                       icon: const Icon(Icons.redo),
                     ),
@@ -910,12 +1698,36 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                       document: _project,
                       images: _images,
                       selectedId: _selectedId,
-                      onSelect: (id) => setState(() => _selectedId = id),
+                      onSelect: (id) => _select(id, fromCanvas: true),
+                      dragRevision: _dragRevision,
                       onDragStart: () {
+                        if (!mounted ||
+                            _busy ||
+                            canvasRevision != _dragRevision) {
+                          return;
+                        }
+                        if (_spacingDragId != null) {
+                          setState(() {
+                            _commitDrag();
+                            _spacingDragId = null;
+                            _sliderKind = null;
+                            _spacingRevision++;
+                          });
+                        }
                         _saveDebounce?.cancel();
                       },
-                      onMove: _move,
-                      onDragEnd: _endDrag,
+                      onMove: (id, delta) {
+                        if (canvasRevision == _dragRevision) _move(id, delta);
+                      },
+                      onDragEnd: () {
+                        if (!mounted ||
+                            _busy ||
+                            _spacingDragId != null ||
+                            canvasRevision != _dragRevision) {
+                          return;
+                        }
+                        _endDrag();
+                      },
                     ),
                   ),
                 ),
@@ -949,7 +1761,17 @@ class _MakerEditorPageState extends State<MakerEditorPage>
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (value) {
-            if (!_busy) setState(() => _tab = value);
+            if (_busy) return;
+            if (_spacingDragId != null) {
+              final id = _spacingDragId!;
+              _finishSlider(id, _spacingRevision, _sliderKind!);
+            } else if (_dragDocument != null) {
+              _endDrag();
+            }
+            setState(() {
+              if (value != _tab) _spacingRevision++;
+              _tab = value;
+            });
           },
           destinations: const [
             NavigationDestination(
@@ -972,32 +1794,35 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   }
 
   Widget _panel() => switch (_tab) {
-    0 => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: 12,
-          runSpacing: 8,
-          children: [
-            FilledButton.tonalIcon(
-              onPressed: () => _photo(),
-              icon: const Icon(Icons.add_photo_alternate_outlined),
-              label: const Text('选择照片'),
+    0 =>
+      _background?.locked == true
+          ? const Text('背景已锁定，请先在「图层」解锁。')
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton.tonalIcon(
+                      onPressed: () => _photo(),
+                      icon: const Icon(Icons.add_photo_alternate_outlined),
+                      label: const Text('选择照片'),
+                    ),
+                    if (_background?.assetId != null)
+                      OutlinedButton.icon(
+                        onPressed: () => _cropImage(_background!),
+                        icon: const Icon(Icons.crop),
+                        label: const Text('调整取景'),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Text('或使用纯色背景（会移除照片）'),
+                const SizedBox(height: 8),
+                _palette((color) => _backgroundColor(color)),
+              ],
             ),
-            if (_background?.assetId != null)
-              OutlinedButton.icon(
-                onPressed: () => _cropImage(_background!),
-                icon: const Icon(Icons.crop),
-                label: const Text('调整取景'),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        const Text('或使用纯色背景（会移除照片）'),
-        const SizedBox(height: 8),
-        _palette((color) => _backgroundColor(color)),
-      ],
-    ),
     1 => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1009,6 +1834,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
           children:
               [
                     MakerComponentType.time,
+                    MakerComponentType.seconds,
                     MakerComponentType.date,
                     MakerComponentType.battery,
                     MakerComponentType.steps,
@@ -1033,19 +1859,40 @@ class _MakerEditorPageState extends State<MakerEditorPage>
   };
   Widget _stylePanel() {
     final selected = _selected;
+    final sliderRevision = _spacingRevision;
     if (selected == null) {
       return const Padding(
         padding: EdgeInsets.all(16),
         child: Text('先在画布或「图层」中选择一个组件。'),
       );
     }
+    if (selected.locked) return const Text('组件已锁定，请先在「图层」解锁。');
     if (selected.type == MakerComponentType.background) {
       return const Text('背景请在「背景」中调整照片或底色。');
     }
-    if (selected.locked) return const Text('组件已锁定，请先在「图层」解锁。');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              key: const ValueKey('maker-layout'),
+              onPressed: _busy ? null : () => _editLayout(selected),
+              icon: const Icon(Icons.straighten),
+              label: const Text('精确位置与尺寸'),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey('maker-duplicate'),
+              onPressed: _busy || _project.components.length >= 128
+                  ? null
+                  : () => _duplicate(selected),
+              icon: const Icon(Icons.copy_outlined),
+              label: const Text('复制组件'),
+            ),
+          ],
+        ),
         if (selected.type == MakerComponentType.image)
           Wrap(
             spacing: 8,
@@ -1063,6 +1910,9 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                 ),
             ],
           ),
+        _opacityControls(selected),
+        if (selected.type.isNumeric) _digitImagesControls(selected),
+        if (selected.hasNumberOptions) _numberControls(selected),
         if (selected.type == MakerComponentType.time ||
             selected.type == MakerComponentType.date) ...[
           const Text('显示格式'),
@@ -1072,11 +1922,13 @@ class _MakerEditorPageState extends State<MakerEditorPage>
             children: [
               for (final format
                   in selected.type == MakerComponentType.time
-                      ? const ['HH:mm', 'hh:mm']
+                      ? const ['HH:mm', 'HH:mm:ss', 'hh:mm']
                       : const ['MM/dd', 'dd/MM', 'yyyy-MM-dd'])
                 ChoiceChip(
+                  key: ValueKey('maker-format-$format'),
                   label: Text(switch (format) {
                     'HH:mm' => '24小时',
+                    'HH:mm:ss' => '24小时含秒',
                     'hh:mm' => '12小时',
                     'MM/dd' => '月/日',
                     'dd/MM' => '日/月',
@@ -1093,110 +1945,122 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                 ),
             ],
           ),
+          if (selected.type == MakerComponentType.time)
+            const Text('12 小时格式可编辑和预览；候选 BIN 目前仅支持 24 小时。'),
           const SizedBox(height: 8),
         ],
-        if (selected.type == MakerComponentType.text)
+        if (selected.type == MakerComponentType.text) ...[
           OutlinedButton.icon(
             onPressed: _editText,
             icon: const Icon(Icons.edit_outlined),
             label: const Text('编辑文字'),
           ),
-        Row(
-          children: [
-            Text(
-              '${_label(selected.type)} · 字号 ${selected.style.fontSize.round()}',
-            ),
-            const Spacer(),
-            IconButton(
-              tooltip: '粗体',
-              isSelected: selected.style.bold,
-              icon: const Icon(Icons.format_bold),
-              onPressed: () => _update(
-                selected.copyWith(
-                  style: selected.style.copyWith(bold: !selected.style.bold),
-                ),
+          _textRotationControls(selected),
+        ],
+        if (selected.type == MakerComponentType.text || selected.type.isNumeric)
+          _spacingControls(selected),
+        if (selected.type != MakerComponentType.image) ...[
+          Row(
+            children: [
+              Text(
+                '${_label(selected.type)} · 字号 ${selected.style.fontSize.round()}',
               ),
-            ),
-          ],
-        ),
-        Slider(
-          value: selected.style.fontSize.clamp(8, 120).toDouble(),
-          min: 8,
-          max: 120,
-          divisions: 112,
-          label: '${selected.style.fontSize.round()}',
-          onChangeStart: (_) {
-            _saveDebounce?.cancel();
-          },
-          onChanged: (value) => setState(
-            () => _dragDocument = _project.updateComponent(
-              _selected!.copyWith(
-                style: _selected!.style.copyWith(fontSize: value),
-              ),
-            ),
-          ),
-          onChangeEnd: (_) => _endDrag(),
-        ),
-        _palette(
-          (color) => _update(
-            _selected!.copyWith(style: _selected!.style.copyWith(color: color)),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final alignment in ['left', 'center', 'right'])
-              ChoiceChip(
-                label: Text(switch (alignment) {
-                  'left' => '左对齐',
-                  'right' => '右对齐',
-                  _ => '居中',
-                }),
-                selected: selected.style.alignment == alignment,
-                onSelected: (_) => _update(
+              const Spacer(),
+              IconButton(
+                tooltip: '粗体',
+                isSelected: selected.style.bold,
+                icon: const Icon(Icons.format_bold),
+                onPressed: () => _update(
                   selected.copyWith(
-                    style: selected.style.copyWith(alignment: alignment),
+                    style: selected.style.copyWith(bold: !selected.style.bold),
                   ),
                 ),
               ),
-          ],
-        ),
+            ],
+          ),
+          Slider(
+            key: const ValueKey('maker-font-size'),
+            value: selected.style.fontSize.clamp(8, 120).toDouble(),
+            min: 8,
+            max: 120,
+            divisions: 112,
+            label: '${selected.style.fontSize.round()}',
+            onChangeStart: (_) => _startSlider(
+              selected.id,
+              sliderRevision,
+              _MakerSlider.fontSize,
+            ),
+            onChanged: (value) => _changeSlider(
+              selected.id,
+              sliderRevision,
+              _MakerSlider.fontSize,
+              value,
+            ),
+            onChangeEnd: (_) => _finishSlider(
+              selected.id,
+              sliderRevision,
+              _MakerSlider.fontSize,
+            ),
+          ),
+          _palette(
+            (color) => _update(
+              _selected!.copyWith(
+                style: _selected!.style.copyWith(color: color),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final alignment in ['left', 'center', 'right'])
+                ChoiceChip(
+                  label: Text(switch (alignment) {
+                    'left' => '左对齐',
+                    'right' => '右对齐',
+                    _ => '居中',
+                  }),
+                  selected: selected.style.alignment == alignment,
+                  onSelected: (_) => _update(
+                    selected.copyWith(
+                      style: selected.style.copyWith(alignment: alignment),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: 8),
         Text('位置 X ${selected.rect.x.round()} · Y ${selected.rect.y.round()}'),
+        const Text('对齐到画布（组件框）'),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            OutlinedButton.icon(
-              onPressed: () => _update(
-                selected.copyWith(
-                  rect: selected.rect.copyWith(
-                    x: math.max(
-                      0,
-                      (_project.profile.width - selected.rect.width) / 2,
-                    ),
-                  ),
-                ),
+            for (final alignment in MakerCanvasAlignment.values)
+              OutlinedButton.icon(
+                key: ValueKey('maker-align-${alignment.name}'),
+                onPressed: _busy ? null : () => _align(selected, alignment),
+                icon: Icon(switch (alignment) {
+                  MakerCanvasAlignment.left => Icons.align_horizontal_left,
+                  MakerCanvasAlignment.horizontalCenter =>
+                    Icons.align_horizontal_center,
+                  MakerCanvasAlignment.right => Icons.align_horizontal_right,
+                  MakerCanvasAlignment.top => Icons.align_vertical_top,
+                  MakerCanvasAlignment.verticalCenter =>
+                    Icons.align_vertical_center,
+                  MakerCanvasAlignment.bottom => Icons.align_vertical_bottom,
+                }),
+                label: Text(switch (alignment) {
+                  MakerCanvasAlignment.left => '贴左边',
+                  MakerCanvasAlignment.horizontalCenter => '水平居中',
+                  MakerCanvasAlignment.right => '贴右边',
+                  MakerCanvasAlignment.top => '贴上边',
+                  MakerCanvasAlignment.verticalCenter => '垂直居中',
+                  MakerCanvasAlignment.bottom => '贴下边',
+                }),
               ),
-              icon: const Icon(Icons.align_horizontal_center),
-              label: const Text('水平居中'),
-            ),
-            OutlinedButton.icon(
-              onPressed: () => _update(
-                selected.copyWith(
-                  rect: selected.rect.copyWith(
-                    y: math.max(
-                      0,
-                      (_project.profile.height - selected.rect.height) / 2,
-                    ),
-                  ),
-                ),
-              ),
-              icon: const Icon(Icons.align_vertical_center),
-              label: const Text('垂直居中'),
-            ),
           ],
         ),
         Wrap(
@@ -1225,72 +2089,124 @@ class _MakerEditorPageState extends State<MakerEditorPage>
           ],
         ),
         Text(
-          '组件框 ${selected.rect.width.round()} × ${selected.rect.height.round()}，过大文字会裁切。',
+          selected.type == MakerComponentType.image
+              ? '图片框 ${selected.rect.width.round()} × ${selected.rect.height.round()}，可用「调整取景」重新构图。'
+              : '组件框 ${selected.rect.width.round()} × ${selected.rect.height.round()}，过大文字会裁切。',
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        Slider(
-          value: selected.rect.width
-              .clamp(
-                math.min(24, _project.profile.width),
-                _project.profile.width,
-              )
-              .toDouble(),
-          min: math.min(24, _project.profile.width).toDouble(),
-          max: _project.profile.width.toDouble(),
-          label: '宽度',
-          onChangeStart: (_) {
-            _saveDebounce?.cancel();
-          },
-          onChanged: (value) {
-            final c = _selected!;
-            setState(
-              () => _dragDocument = _project.updateComponent(
-                c.copyWith(
-                  rect: c.rect.copyWith(
-                    width: value,
-                    x: math.min(c.rect.x, _project.profile.width - value),
-                  ),
-                ),
-              ),
-            );
-          },
-          onChangeEnd: (_) => _endDrag(),
-        ),
-        Slider(
-          value: selected.rect.height
-              .clamp(
-                math.min(24, _project.profile.height),
-                _project.profile.height,
-              )
-              .toDouble(),
-          min: math.min(24, _project.profile.height).toDouble(),
-          max: _project.profile.height.toDouble(),
-          label: '高度',
-          onChangeStart: (_) {
-            _saveDebounce?.cancel();
-          },
-          onChanged: (value) {
-            final c = _selected!;
-            setState(
-              () => _dragDocument = _project.updateComponent(
-                c.copyWith(
-                  rect: c.rect.copyWith(
-                    height: value,
-                    y: math.min(c.rect.y, _project.profile.height - value),
-                  ),
-                ),
-              ),
-            );
-          },
-          onChangeEnd: (_) => _endDrag(),
-        ),
+        for (final kind in [_MakerSlider.width, _MakerSlider.height])
+          Slider(
+            key: ValueKey(
+              kind == _MakerSlider.width ? 'maker-width' : 'maker-height',
+            ),
+            value:
+                (kind == _MakerSlider.width
+                        ? selected.rect.width
+                        : selected.rect.height)
+                    .clamp(
+                      math.min(
+                        24,
+                        kind == _MakerSlider.width
+                            ? _project.profile.width
+                            : _project.profile.height,
+                      ),
+                      kind == _MakerSlider.width
+                          ? _project.profile.width
+                          : _project.profile.height,
+                    )
+                    .toDouble(),
+            min: math
+                .min(
+                  24,
+                  kind == _MakerSlider.width
+                      ? _project.profile.width
+                      : _project.profile.height,
+                )
+                .toDouble(),
+            max:
+                (kind == _MakerSlider.width
+                        ? _project.profile.width
+                        : _project.profile.height)
+                    .toDouble(),
+            label: kind == _MakerSlider.width ? '宽度' : '高度',
+            onChangeStart: (_) =>
+                _startSlider(selected.id, sliderRevision, kind),
+            onChanged: (value) =>
+                _changeSlider(selected.id, sliderRevision, kind, value),
+            onChangeEnd: (_) =>
+                _finishSlider(selected.id, sliderRevision, kind),
+          ),
       ],
     );
   }
 
   void _nudge(Offset delta) {
+    if (_busy || _spacingDragId != null || _selectedId == null) return;
     _move(_selectedId!, delta);
     _endDrag();
+  }
+
+  Widget _layerActions(MakerComponent component) {
+    final foreground = _project.sortedComponents
+        .where((e) => e.type != MakerComponentType.background)
+        .toList();
+    final index = foreground.indexWhere((e) => e.id == component.id);
+    final editable = !_busy && !component.locked && index >= 0;
+    final canRaise = editable && index < foreground.length - 1;
+    final canLower = editable && index > 0;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      children: [
+        TextButton.icon(
+          key: const ValueKey('maker-duplicate'),
+          onPressed: editable && _project.components.length < 128
+              ? () => _duplicate(component)
+              : null,
+          icon: const Icon(Icons.copy_outlined, size: 18),
+          label: const Text('复制组件'),
+        ),
+        TextButton.icon(
+          key: const ValueKey('maker-raise'),
+          onPressed: canRaise ? () => _reorder(component, true) : null,
+          icon: const Icon(Icons.arrow_upward, size: 18),
+          label: const Text('上移一层'),
+        ),
+        TextButton.icon(
+          key: const ValueKey('maker-lower'),
+          onPressed: canLower ? () => _reorder(component, false) : null,
+          icon: const Icon(Icons.arrow_downward, size: 18),
+          label: const Text('下移一层'),
+        ),
+        TextButton.icon(
+          key: const ValueKey('maker-top'),
+          onPressed: canRaise
+              ? () => _reorderToEdge(component, top: true)
+              : null,
+          icon: const Icon(Icons.vertical_align_top, size: 18),
+          label: const Text('置顶'),
+        ),
+        TextButton.icon(
+          key: const ValueKey('maker-bottom'),
+          onPressed: canLower
+              ? () => _reorderToEdge(component, top: false)
+              : null,
+          icon: const Icon(Icons.vertical_align_bottom, size: 18),
+          label: const Text('置底'),
+        ),
+        TextButton.icon(
+          onPressed: editable
+              ? () {
+                  if (_busy) return;
+                  _apply(_project.removeComponent(component.id));
+                  setState(() => _selectedId = null);
+                }
+              : null,
+          icon: const Icon(Icons.delete_outline, size: 18),
+          label: const Text('删除'),
+        ),
+      ],
+    );
   }
 
   Widget _layerPanel() => Column(
@@ -1305,12 +2221,13 @@ class _MakerEditorPageState extends State<MakerEditorPage>
               child: Column(
                 children: [
                   ListTile(
+                    key: ValueKey('maker-layer-${component.id}'),
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(_icon(component.type)),
                     title: Text(_label(component.type)),
                     subtitle: Text(component.locked ? '已锁定' : '点击选择并编辑'),
-                    onTap: () => setState(() => _selectedId = component.id),
+                    onTap: () => _select(component.id),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -1341,40 +2258,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
                   ),
                   if (_selectedId == component.id &&
                       component.type != MakerComponentType.background)
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        TextButton.icon(
-                          onPressed: component.locked
-                              ? null
-                              : () => _reorder(component, true),
-                          icon: const Icon(Icons.vertical_align_top, size: 18),
-                          label: const Text('上移一层'),
-                        ),
-                        TextButton.icon(
-                          onPressed: component.locked
-                              ? null
-                              : () => _reorder(component, false),
-                          icon: const Icon(
-                            Icons.vertical_align_bottom,
-                            size: 18,
-                          ),
-                          label: const Text('下移一层'),
-                        ),
-                        TextButton.icon(
-                          onPressed: component.locked
-                              ? null
-                              : () {
-                                  _apply(
-                                    _project.removeComponent(component.id),
-                                  );
-                                  setState(() => _selectedId = null);
-                                },
-                          icon: const Icon(Icons.delete_outline, size: 18),
-                          label: const Text('删除'),
-                        ),
-                      ],
-                    ),
+                    _layerActions(component),
                 ],
               ),
             ),
@@ -1383,26 +2267,29 @@ class _MakerEditorPageState extends State<MakerEditorPage>
         .toList(),
   );
   void _reorder(MakerComponent component, bool up) {
-    final components = _project.sortedComponents
+    final foreground = _project.sortedComponents
         .where((e) => e.type != MakerComponentType.background)
         .toList();
-    final index = components.indexWhere((e) => e.id == component.id);
+    final index = foreground.indexWhere((e) => e.id == component.id);
     final target = index + (up ? 1 : -1);
-    if (target < 0 || target >= components.length) return;
-    components.removeAt(index);
-    components.insert(target, component);
-    final backgrounds = _project.components
-        .where((e) => e.type == MakerComponentType.background)
-        .map((e) => e.copyWith(layer: -1));
-    _apply(
-      _project.copyWith(
-        components: [
-          ...backgrounds,
-          for (var i = 0; i < components.length; i++)
-            components[i].copyWith(layer: i),
-        ],
-      ),
-    );
+    if (_busy ||
+        component.locked ||
+        index < 0 ||
+        target < 0 ||
+        target >= foreground.length) {
+      return;
+    }
+    _apply(_project.reorderComponent(component.id, index: target));
+  }
+
+  void _reorderToEdge(MakerComponent component, {required bool top}) {
+    final foreground = _project.sortedComponents
+        .where((e) => e.type != MakerComponentType.background)
+        .toList();
+    final index = foreground.indexWhere((e) => e.id == component.id);
+    final target = top ? foreground.length - 1 : 0;
+    if (_busy || component.locked || index < 0 || index == target) return;
+    _apply(_project.reorderComponent(component.id, index: target));
   }
 
   Widget _palette(ValueChanged<int> onColor) => Wrap(
@@ -1446,6 +2333,7 @@ class _MakerEditorPageState extends State<MakerEditorPage>
 String _label(MakerComponentType type) => switch (type) {
   MakerComponentType.background => '背景',
   MakerComponentType.time => '数字时间',
+  MakerComponentType.seconds => '秒数',
   MakerComponentType.date => '日期',
   MakerComponentType.battery => '电量',
   MakerComponentType.steps => '步数',
@@ -1456,6 +2344,7 @@ IconData _icon(MakerComponentType type) => switch (type) {
   MakerComponentType.background ||
   MakerComponentType.image => Icons.photo_outlined,
   MakerComponentType.time => Icons.schedule,
+  MakerComponentType.seconds => Icons.timer_outlined,
   MakerComponentType.date => Icons.calendar_today_outlined,
   MakerComponentType.battery => Icons.battery_std,
   MakerComponentType.steps => Icons.directions_walk,
@@ -1471,7 +2360,7 @@ class _MakerPreviewPage extends StatefulWidget {
 }
 
 class _MakerPreviewPageState extends State<_MakerPreviewPage> {
-  double _hour = 10, _battery = 86, _steps = 6280;
+  MakerPreviewData _data = const MakerPreviewData();
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('模拟预览')),
@@ -1488,11 +2377,7 @@ class _MakerPreviewPageState extends State<_MakerPreviewPage> {
               child: MakerCanvas(
                 document: widget.project,
                 images: widget.images,
-                data: MakerPreviewData(
-                  hour: _hour.round(),
-                  battery: _battery.round(),
-                  steps: _steps.round(),
-                ),
+                data: _data,
               ),
             ),
           ),
@@ -1500,50 +2385,14 @@ class _MakerPreviewPageState extends State<_MakerPreviewPage> {
             height: 216,
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  _slider(
-                    '时间 ${_hour.round().toString().padLeft(2, '0')}:08',
-                    _hour,
-                    23,
-                    (v) => setState(() => _hour = v),
-                  ),
-                  _slider(
-                    '电量 ${_battery.round()}%',
-                    _battery,
-                    100,
-                    (v) => setState(() => _battery = v),
-                  ),
-                  _slider(
-                    '步数 ${_steps.round()}',
-                    _steps,
-                    20000,
-                    (v) => setState(() => _steps = v),
-                  ),
-                ],
+              child: MakerPreviewControls(
+                data: _data,
+                onChanged: (value) => setState(() => _data = value),
               ),
             ),
           ),
         ],
       ),
     ),
-  );
-  Widget _slider(
-    String label,
-    double value,
-    double max,
-    ValueChanged<double> onChanged,
-  ) => Row(
-    children: [
-      SizedBox(width: 116, child: Text(label)),
-      Expanded(
-        child: Slider(
-          value: value,
-          max: max,
-          divisions: max == 20000 ? 200 : max.toInt(),
-          onChanged: onChanged,
-        ),
-      ),
-    ],
   );
 }

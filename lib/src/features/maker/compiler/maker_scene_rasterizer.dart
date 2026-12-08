@@ -1,12 +1,13 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
-import 'dart:typed_data';
+
+import 'native_scene_renderer.dart';
 
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/maker_domain.dart';
-import '../presentation/maker_canvas.dart';
-import '../presentation/maker_fonts.dart';
+import '../presentation/maker_preview_data.dart';
+import '../presentation/maker_image_painter.dart';
+import '../presentation/maker_text_metrics.dart';
 import 'maker_project_scene_adapter.dart';
 import 'native_face_input.dart';
 import 'native_scene_input.dart';
@@ -18,13 +19,30 @@ abstract final class MakerSceneRasterizer {
     WatchfaceProject project, {
     required String nativeId,
     Map<String, ui.Image> images = const {},
+    MakerPreviewData previewData = const MakerPreviewData(),
+    int? previewWidth,
+    int? previewHeight,
   }) async {
+    previewData.validate();
     final layers = MakerProjectSceneAdapter.validate(project);
     for (final c in layers) {
-      if (c.assetId != null &&
-          (!images.containsKey(c.assetId) ||
-              !project.assets.any((a) => a.id == c.assetId))) {
-        throw FormatException('组件 ${c.id} 的图片未加载');
+      for (final id in c.referencedAssetIds) {
+        final image = images[id];
+        if (image == null || !project.assets.any((a) => a.id == id)) {
+          throw FormatException('组件 ${c.id} 的图片未加载');
+        }
+        final table = c.digitImages;
+        if (table != null &&
+            table.assetIds.contains(id) &&
+            (image.width != table.width || image.height != table.height)) {
+          throw const FormatException('数字图片未按原始尺寸载入');
+        }
+        final unit = c.unitImage;
+        if (unit != null &&
+            unit.assetId == id &&
+            (image.width != unit.width || image.height != unit.height)) {
+          throw const FormatException('单位图片未按原始尺寸载入');
+        }
       }
     }
     var allocated = 0;
@@ -69,47 +87,43 @@ abstract final class MakerSceneRasterizer {
       }
     }
 
-    TextPainter text(MakerComponent c, String value) => TextPainter(
-      text: TextSpan(
-        text: value,
-        style: TextStyle(
-          color: Color(c.style.color).withValues(alpha: c.style.opacity),
-          fontSize: c.style.fontSize,
-          fontFamily: MakerFonts.resolve(c.style.fontFamily),
-          fontWeight: c.style.bold ? FontWeight.w700 : FontWeight.w400,
-          height: 1,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-      maxLines: 1,
-    )..layout();
+    TextPainter text(MakerComponent c, String value) => MakerTextMetrics.text(
+      c,
+      value,
+      color: makerColor(c.style.color, c.style.opacity),
+    );
     Future<NativeRgbaImage> staticLayer(MakerComponent c) async {
-      final w = c.rect.width.round(), h = c.rect.height.round();
+      final pixels = MakerProjectSceneAdapter.pixelBounds(c.rect);
+      final w = pixels.width, h = pixels.height;
       TextPainter? painter;
       try {
         if (c.type == MakerComponentType.text) {
           painter = text(c, c.text);
-          if (painter.width > c.rect.width || painter.height > c.rect.height) {
+          final size = MakerTextMetrics.textSize(c, painter);
+          if (size.width > c.rect.width || size.height > c.rect.height) {
             throw const FormatException('文字放不下，请缩小字号或放大组件');
           }
         }
         return await raster(w, h, (canvas) {
-          final rect = Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble());
+          // Preserve logical text fit and crop geometry when edge quantization
+          // changes the resource size by a fraction of a pixel.
+          canvas.scale(w / c.rect.width, h / c.rect.height);
+          final rect = Rect.fromLTWH(0, 0, c.rect.width, c.rect.height);
           canvas.clipRect(rect);
           if (painter != null) {
-            final x = switch (c.style.alignment) {
-              'left' => 0.0,
-              'right' => w - painter.width,
-              _ => (w - painter.width) / 2,
-            };
-            painter.paint(canvas, Offset(x, (h - painter.height) / 2));
+            MakerTextMetrics.paintText(canvas, c, painter);
           } else {
-            if (c.type == MakerComponentType.background) {
+            if (c.type == MakerComponentType.background ||
+                c.type == MakerComponentType.image) {
               canvas.drawRect(
                 rect,
                 Paint()
-                  ..color = Color(c.style.color)
-                      .withValues(alpha: c.style.opacity),
+                  ..color = makerColor(
+                    c.type == MakerComponentType.background
+                        ? c.style.color
+                        : c.style.backgroundColor,
+                    c.style.opacity,
+                  ),
               );
             }
             if (c.assetId != null) {
@@ -139,50 +153,37 @@ abstract final class MakerSceneRasterizer {
         statics[c.id] = await staticLayer(c);
         continue;
       }
-      final digits = List.generate(10, (i) => text(c, '$i'));
-      final symbol = c.type == MakerComponentType.time
-          ? ':'
-          : c.type == MakerComponentType.date
-          ? (c.format == 'yyyy-MM-dd' ? '-' : '/')
-          : c.type == MakerComponentType.battery
-          ? '%'
-          : null;
-      final marker = symbol == null ? null : text(c, symbol);
+      final layout = MakerTextMetrics.numberLayout(
+        c,
+        color: makerColor(c.style.color, c.style.opacity),
+      )!;
       try {
-        final dw = digits.map((d) => d.width.ceil()).reduce(math.max);
-        final h = math.max(
-          digits.map((d) => d.height.ceil()).reduce(math.max),
-          marker?.height.ceil() ?? 0,
-        );
+        final dw = layout.digitWidth, h = layout.height;
         final frames = <NativeRgbaImage>[];
-        for (final digit in digits) {
+        for (var digit = 0; digit < 10; digit++) {
           frames.add(
             await raster(
               dw,
               h,
-              (canvas) =>
-                  digit.paint(canvas, Offset((dw - digit.width) / 2, 0)),
+              (canvas) => layout.paintDigit(canvas, c, digit, images: images),
             ),
           );
         }
         glyphs[c.id] = frames;
-        if (marker != null) {
+        if (layout.markerWidth > 0) {
           final image = await raster(
-            math.max(1, marker.width.ceil()),
+            layout.markerWidth,
             h,
-            (canvas) => marker.paint(canvas, Offset.zero),
+            (canvas) => layout.paintMarker(canvas, c, images: images),
           );
-          if (c.type == MakerComponentType.battery) {
+          if (c.hasNumberOptions) {
             units[c.id] = image;
           } else {
             separators[c.id] = List.filled(sources.length - 1, image);
           }
         }
       } finally {
-        for (final p in digits) {
-          p.dispose();
-        }
-        marker?.dispose();
+        layout.dispose();
       }
     }
     final scene = MakerProjectSceneAdapter.adapt(
@@ -195,114 +196,26 @@ abstract final class MakerSceneRasterizer {
       separators: separators,
       units: units,
     );
-    // Preview the SAME fixed-width sprites and anchors, not system text layout.
-    final owned = <NativeRgbaImage, ui.Image>{};
-    Future<ui.Image> load(NativeRgbaImage image) async {
-      if (owned.containsKey(image)) return owned[image]!;
-      // Device resources are straight RGBA; Flutter's rgba8888 decoder expects
-      // premultiplied alpha. Convert a temporary copy, never the exported bytes.
-      final pixels = Uint8List.fromList(image.rgba);
-      for (var p = 0; p < pixels.length; p += 4) {
-        final a = pixels[p + 3];
-        for (var channel = 0; channel < 3; channel++) {
-          pixels[p + channel] = (pixels[p + channel] * a + 127) ~/ 255;
-        }
-      }
-      final buffer = await ui.ImmutableBuffer.fromUint8List(pixels);
-      final descriptor = ui.ImageDescriptor.raw(
-        buffer,
-        width: image.width,
-        height: image.height,
-        pixelFormat: ui.PixelFormat.rgba8888,
-      );
-      ui.Codec? codec;
-      try {
-        codec = await descriptor.instantiateCodec();
-        final frame = await codec.getNextFrame();
-        owned[image] = frame.image;
-        return frame.image;
-      } finally {
-        codec?.dispose();
-        descriptor.dispose();
-        buffer.dispose();
-      }
-    }
-
-    try {
-      await load(background);
-      for (final e in scene.elements) {
-        if (e is NativeSceneImage) {
-          await load(e.image);
-        }
-        if (e is NativeSceneNumber) {
-          for (final g in e.digits) {
-            await load(g);
-          }
-          if (e.unit != null) await load(e.unit!);
-        }
-      }
-      final preview = await raster(scene.width, scene.height, (canvas) {
-        canvas.drawImage(owned[background]!, Offset.zero, Paint());
-        const sample = {
-          'hour': 10,
-          'minute': 8,
-          'year': 2026,
-          'month': 11,
-          'day': 18,
-          'battery': 86,
-          'steps': 6280,
-        };
-        for (final e in scene.elements) {
-          if (e is NativeSceneImage) {
-            canvas.drawImage(
-              owned[e.image]!,
-              Offset(e.x.toDouble(), e.y.toDouble()),
-              Paint(),
-            );
-          }
-          if (e is NativeSceneNumber) {
-            var value = '${sample[e.source]!}';
-            if (e.leadingZero) value = value.padLeft(e.count, '0');
-            final w =
-                value.length * e.digitWidth +
-                (value.length - 1) * e.spacing +
-                (e.unit?.width ?? 0);
-            var x = switch (e.align) {
-              'right' => e.x - w.toDouble(),
-              'center' => e.x - w / 2,
-              _ => e.x.toDouble(),
-            };
-            for (final d in value.codeUnits) {
-              canvas.drawImage(
-                owned[e.digits[d - 48]]!,
-                Offset(x, e.y.toDouble()),
-                Paint(),
-              );
-              x += e.digitWidth + e.spacing;
-            }
-            if (e.unit != null) {
-              canvas.drawImage(
-                owned[e.unit]!,
-                Offset(x - e.spacing, e.y.toDouble()),
-                Paint(),
-              );
-            }
-          }
-        }
-      });
-      return NativeSceneInput(
-        width: scene.width,
-        height: scene.height,
-        id: scene.id,
-        name: scene.name,
-        preview: preview,
-        background: background,
-        elements: scene.elements,
-      );
-    } finally {
-      for (final image in owned.values) {
-        image.dispose();
-      }
-    }
+    // The preview and resource sprites share the same native digit renderer.
+    final fullPreview = await NativeSceneRenderer.render(
+      scene,
+      valueFor: previewData.sourceValue,
+    );
+    final embeddedPreview = previewWidth == null && previewHeight == null
+        ? fullPreview
+        : await NativeSceneRenderer.resize(
+            fullPreview,
+            width: previewWidth ?? fullPreview.width,
+            height: previewHeight ?? fullPreview.height,
+          );
+    return NativeSceneInput(
+      width: scene.width,
+      height: scene.height,
+      id: scene.id,
+      name: scene.name,
+      preview: embeddedPreview,
+      background: background,
+      elements: scene.elements,
+    );
   }
 }

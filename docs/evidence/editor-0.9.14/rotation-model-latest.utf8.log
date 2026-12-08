@@ -1,0 +1,27 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart
+flutter.bat : test/features/maker/maker_text_rotation_test.dart:917:22: Error: Required named parameter 'directPng' mus
+t be provided.
+At line:11 char:1
++ & $flutter test --no-pub --concurrency=1 --reporter=expanded test/fea ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test/features/m...st be provided.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+            _Evidence(
+                     ^
+test/features/maker/maker_text_rotation_test.dart:1511:9: Context: Found this candidate, but the arguments don't match.
+  const _Evidence({
+        ^^^^^^^^^
+00:00 +0 -1: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart [E]
+  Failed to load "C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart":
+  Compilation failed for testPath=C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: test/features/maker/maker_text_rotation_test.dart:917:22: Error: Required named parameter 'directPng' must be provided.
+              _Evidence(
+                       ^
+  test/features/maker/maker_text_rotation_test.dart:1511:9: Context: Found this candidate, but the arguments don't match.
+    const _Evidence({
+          ^^^^^^^^^
+  .
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart

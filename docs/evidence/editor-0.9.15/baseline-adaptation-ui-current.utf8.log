@@ -1,0 +1,18 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_adaptation_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: adaptation at 360px previews all target canvases and cancels without writes
+00:14 +1: adaptation locks stale callbacks from source loading through copy and reload
+00:15 +2: adaptation source load failure releases busy and permits retry
+00:15 +3: adaptation source missing releases busy and permits retry
+00:16 +4: adaptation write failure retains source and permits retry
+00:17 +5: adaptation unmount during source loading is safe
+00:17 +6: adaptation unmount during copy is safe
+00:18 +7: adaptation rejects stale create callbacks before and after the next target is ready
+00:18 +8: adaptation cancels during native rendering and releases image handles
+00:20 +9: adaptation unmounts during native rendering and releases image handles
+00:21 +10: adaptation rejects an unrepresentable target without creating a copy
+00:22 +11: adaptation photo budget is isolated per target and recovers after an oversized target
+00:28 +12: adaptation shows decoded photo pixels at the latest target and disposes pending loads
+00:30 +13: (tearDownAll)
+00:30 +13: All tests passed!

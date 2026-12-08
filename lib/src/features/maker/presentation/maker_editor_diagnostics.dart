@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/maker_domain.dart';
-import 'maker_fonts.dart';
+import 'maker_text_metrics.dart';
 
-/// Layout checks use the same font and single-line rendering as MakerCanvas.
-/// They describe an editable project, not device firmware compatibility.
+/// Layout checks share text and native digit-cell geometry with raster export.
+/// Unsupported formats retain editable string checks, not firmware eligibility.
 abstract final class MakerEditorDiagnostics {
   static List<String> samples(MakerComponent c) => switch (c.type) {
     MakerComponentType.time => [
@@ -17,30 +17,31 @@ abstract final class MakerEditorDiagnostics {
     MakerComponentType.date => [
       for (var m = 1; m <= 12; m++) c.displayText(now: DateTime(2026, m, 28)),
     ],
+    MakerComponentType.seconds => ['00', '08', '58', '59'],
     MakerComponentType.battery => ['0%', '88%', '100%'],
     MakerComponentType.steps => ['0', '888888', '999999'],
     MakerComponentType.text => [c.text],
     _ => [],
   };
   static Size measure(MakerComponent c) {
+    final number = MakerTextMetrics.numberLayout(c, editingOnly: true);
+    if (number != null) {
+      try {
+        return number.size;
+      } finally {
+        number.dispose();
+      }
+    }
     double width = 0, height = 0;
     for (final value in samples(c)) {
-      final painter = TextPainter(
-        text: TextSpan(
-          text: value,
-          style: TextStyle(
-            fontSize: c.style.fontSize,
-            fontFamily: MakerFonts.resolve(c.style.fontFamily),
-            height: 1,
-            fontWeight: c.style.bold ? FontWeight.w700 : FontWeight.w400,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-        maxLines: 1,
-      )..layout();
-      width = math.max(width, painter.width);
-      height = math.max(height, painter.height);
-      painter.dispose();
+      final painter = MakerTextMetrics.text(c, value);
+      try {
+        final size = MakerTextMetrics.textSize(c, painter);
+        width = math.max(width, size.width);
+        height = math.max(height, size.height);
+      } finally {
+        painter.dispose();
+      }
     }
     return Size(width, height);
   }
@@ -58,18 +59,21 @@ abstract final class MakerEditorDiagnostics {
       }
       final sample = samples(c);
       if (sample.isNotEmpty) {
-        final size = measure(c);
-        if (size.width > c.rect.width + .5 ||
-            size.height > c.rect.height + .5) {
-          issues.add(
-            MakerDiagnostic(
-              code: 'text_overflow',
-              severity: MakerDiagnosticSeverity.warning,
-              componentId: c.id,
-              message:
-                  '文字可能被裁切：内容约 ${size.width.ceil()}×${size.height.ceil()}，组件框 ${c.rect.width.round()}×${c.rect.height.round()}。',
-            ),
-          );
+        try {
+          final size = measure(c);
+          if (size.width > c.rect.width || size.height > c.rect.height) {
+            issues.add(
+              MakerDiagnostic(
+                code: 'text_overflow',
+                severity: MakerDiagnosticSeverity.warning,
+                componentId: c.id,
+                message:
+                    '文字可能被裁切：内容约 ${size.width.ceil()}×${size.height.ceil()}，组件框 ${c.rect.width.round()}×${c.rect.height.round()}。',
+              ),
+            );
+          }
+        } on FormatException {
+          // MakerDiagnostics already reports malformed rotation values.
         }
       }
       if (c.type == MakerComponentType.text && c.text.trim().isEmpty) {
@@ -129,17 +133,24 @@ abstract final class MakerEditorDiagnostics {
       );
     }
     if (issue.code == 'text_overflow') {
-      final size = measure(c);
-      final scale = math.min(
-        c.rect.width / math.max(1, size.width),
-        c.rect.height / math.max(1, size.height),
-      );
-      final fontSize = math.min(
-        c.style.fontSize,
-        (c.style.fontSize * scale * .98).floorToDouble(),
-      );
-      if (fontSize < 8 || fontSize == c.style.fontSize) return null;
-      return c.copyWith(style: c.style.copyWith(fontSize: fontSize));
+      if (!c.style.fontSize.isFinite || c.style.fontSize <= 8) return null;
+      // Native cells are rounded per glyph. A proportional estimate can still
+      // overflow at the next rounding boundary, so test each readable size.
+      // The candidate font range bounds this search to at most 113 sizes.
+      for (
+        var fontSize = math.min(120, c.style.fontSize.ceil() - 1);
+        fontSize >= 8;
+        fontSize--
+      ) {
+        final candidate = c.copyWith(
+          style: c.style.copyWith(fontSize: fontSize.toDouble()),
+        );
+        final size = measure(candidate);
+        if (size.width <= c.rect.width && size.height <= c.rect.height) {
+          return candidate;
+        }
+      }
+      return null;
     }
     return null;
   }

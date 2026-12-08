@@ -1,0 +1,310 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.14+29",
+  "date": "2026-12-04",
+  "feature": "Static single-line text clockwise quarter-turn rotation with fixed frame, local alignment, safe editing history and independent actual BIN pixels",
+  "environment": {
+    "platform": "Windows",
+    "flutter": "3.47.9",
+    "dart": "3.13.7",
+    "flutterExecutable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+    "dartExecutable": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+    "pythonExecutable": "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+    "pubCache": "D:/WatchfaceTools/pub-cache",
+    "androidBuild": false
+  },
+  "scope": {
+    "version": "0.9.14+29",
+    "makerNonUiFiles": 34,
+    "relatedFiles": 8,
+    "nonUiInputs": [
+      "test/device/core/watchface_install_payload_test.dart",
+      "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+      "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+      "test/features/maker/asset_image_rasterizer_test.dart",
+      "test/features/maker/band9pro_candidate_research_test.dart",
+      "test/features/maker/band9pro_private_fixture_test.dart",
+      "test/features/maker/maker_alignment_bin_test.dart",
+      "test/features/maker/maker_alignment_test.dart",
+      "test/features/maker/maker_bin_compiler_test.dart",
+      "test/features/maker/maker_bin_export_service_test.dart",
+      "test/features/maker/maker_compiler_test.dart",
+      "test/features/maker/maker_crop_test.dart",
+      "test/features/maker/maker_diagnostics_test.dart",
+      "test/features/maker/maker_digit_spacing_test.dart",
+      "test/features/maker/maker_domain_test.dart",
+      "test/features/maker/maker_export_capability_test.dart",
+      "test/features/maker/maker_layer_operations_test.dart",
+      "test/features/maker/maker_layer_rendering_test.dart",
+      "test/features/maker/maker_letter_spacing_test.dart",
+      "test/features/maker/maker_number_options_test.dart",
+      "test/features/maker/maker_project_adaptation_test.dart",
+      "test/features/maker/maker_project_duplicate_test.dart",
+      "test/features/maker/maker_project_rasterizer_test.dart",
+      "test/features/maker/maker_project_restore_test.dart",
+      "test/features/maker/maker_render_consistency_test.dart",
+      "test/features/maker/maker_scene_geometry_test.dart",
+      "test/features/maker/maker_scene_rasterizer_test.dart",
+      "test/features/maker/maker_seconds_test.dart",
+      "test/features/maker/maker_templates_test.dart",
+      "test/features/maker/maker_text_rotation_test.dart",
+      "test/features/maker/native_candidate_compiler_test.dart",
+      "test/features/maker/native_candidate_preflight_test.dart",
+      "test/features/maker/native_minimal_clock_test.dart",
+      "test/features/maker/native_scene_compiler_test.dart",
+      "test/features/maker/native_scene_renderer_test.dart",
+      "test/features/maker/smart_band_image_codec_test.dart",
+      "test/features/maker/smart_band_image_codec_vectors_test.dart",
+      "test/features/resources/services/research_watchface_install_guard_test.dart",
+      "test/features/resources/services/resource_payload_analyzer_test.dart",
+      "test/features/resources/services/watchface_queue_target_test.dart"
+    ],
+    "makerUiFiles": [
+      "test/features/maker/maker_adaptation_ui_test.dart",
+      "test/features/maker/maker_digit_spacing_ui_test.dart",
+      "test/features/maker/maker_letter_spacing_ui_test.dart",
+      "test/features/maker/maker_number_options_ui_test.dart",
+      "test/features/maker/maker_snap_interruption_ui_test.dart",
+      "test/features/maker/maker_snap_ui_test.dart",
+      "test/features/maker/maker_text_rotation_ui_test.dart",
+      "test/features/maker/maker_ui_test.dart"
+    ],
+    "wholeInheritedRepository": false,
+    "androidBuild": false,
+    "installation": false,
+    "publication": false,
+    "sampleEnvironment": "MAKER_TEXT_ROTATION_EVIDENCE_DIR set only for the single sample generation run; full regression clears all MAKER_* variables"
+  },
+  "flutter": {
+    "passed": 685,
+    "skipped": 4,
+    "failed": 0,
+    "groups": [
+      {
+        "name": "nonui-regression-current",
+        "passed": 491,
+        "skipped": 3,
+        "failed": 0,
+        "log": "nonui-regression-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-ui-shard-0-current",
+        "passed": 28,
+        "skipped": 1,
+        "failed": 0,
+        "log": "legacy-ui-shard-0-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-ui-shard-1-current",
+        "passed": 29,
+        "skipped": 0,
+        "failed": 0,
+        "log": "legacy-ui-shard-1-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "adaptation-ui-current",
+        "passed": 13,
+        "skipped": 0,
+        "failed": 0,
+        "log": "adaptation-ui-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "style-gesture-ui-current",
+        "passed": 104,
+        "skipped": 0,
+        "failed": 0,
+        "log": "style-gesture-ui-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "text-rotation-ui-current",
+        "passed": 20,
+        "skipped": 0,
+        "failed": 0,
+        "log": "text-rotation-ui-current.utf8.log",
+        "exitCode": 0
+      }
+    ],
+    "newModelCases": 28,
+    "newUiCases": 20,
+    "targetedRerun": {
+      "passed": 48,
+      "skipped": 0,
+      "failed": 0,
+      "exitCode": 0,
+      "log": "rotation-targeted-corrected-current.utf8.log"
+    },
+    "deduplication": "Full-regression totals count each case once. Targeted and sample-generation reruns are supplementary."
+  },
+  "python": {
+    "passed": 45,
+    "skipped": 0,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "python-tool-current.utf8.log"
+  },
+  "analysis": {
+    "issues": 0,
+    "exitCode": 0,
+    "log": "analyze-corrected-current.utf8.log"
+  },
+  "format": {
+    "files": 84,
+    "changed": 0,
+    "exitCode": 0,
+    "log": "format-current.utf8.log"
+  },
+  "commands": {
+    "initial": "regression-command-results.json",
+    "final": "regression-command-results-final.json",
+    "corrective": "corrective-command-results.json",
+    "targeted": "targeted-command-result.json",
+    "samples": "sample-command-result.json"
+  },
+  "initialFailures": [
+    {
+      "stage": "PowerShell script-file loading",
+      "beforeTests": true,
+      "exitCode": 1,
+      "reason": "Local execution policy disallows loading unsigned script files",
+      "resolution": "Executed the reviewed command body inline without changing execution policy"
+    },
+    {
+      "stage": "Initial Maker analysis",
+      "exitCode": 1,
+      "infos": 42,
+      "source": "analyze-current.utf8.log",
+      "resolution": "37 targeted style fixes in the two new test files; reviewed changes and reran both suites, analysis and format",
+      "fixLog": "lint-fixes-current.utf8.log",
+      "correctiveStagesPassed": 4
+    },
+    {
+      "stage": "Python sample readback",
+      "beforeArchiveCreation": true,
+      "reason": "261-character Windows path returned false for an existing comparison PNG",
+      "source": "archive-validation-initial.utf8.log",
+      "resolution": "Added Windows extended path reads; revalidated the same unchanged sample directory and created the new ZIP",
+      "successLog": "archive-validation-final.utf8.log"
+    }
+  ],
+  "sample": {
+    "directory": "docs/evidence/editor-0.9.14/text-rotation-samples/text-rotation-2026-12-04T03-57-30.533920Z-61b5847baddbbce94f29e1dd5b868b6a",
+    "generatedAtUtc": "2026-12-04T03:57:30.533920Z",
+    "manifest": "docs/evidence/editor-0.9.14/text-rotation-samples/text-rotation-2026-12-04T03-57-30.533920Z-61b5847baddbbce94f29e1dd5b868b6a/manifest.json",
+    "manifestSha256": "543baa838a50b0370e55c1d764104f3f2be4e9dec11f75a12ded22577e7e6c70",
+    "modelCasesPassed": 28,
+    "completeSuite": true,
+    "files": 77,
+    "candidateBins": 3,
+    "pngs": 57,
+    "pixelComparisons": 27,
+    "observedMaxChannelError": 0,
+    "allowedChannelTolerance": 2,
+    "archive": {
+      "path": "docs/evidence/editor-0.9.14/watchface-maker-0.9.14-text-rotation-candidates.zip",
+      "bytes": 304283,
+      "sha256": "9b0bb34aac1964ef3dada3e2109e85a068eacc6c674bdfcb989d934a3b60fc80",
+      "entries": 77
+    },
+    "summary": "text-rotation-archive-summary.json",
+    "checks": {
+      "artifactSha256AndBytes": true,
+      "manifestAndCandidateSidecars": true,
+      "pngCrcDecodeDimensions": true,
+      "oraclePixels": true,
+      "portableAndEditableZipAssets": true,
+      "projectReportMetadata": true,
+      "exactArtifactSet": true,
+      "noLocalHistory": true,
+      "zipCrc": true,
+      "zipByteReadback": true
+    },
+    "binaryFormatEvidence": "Flutter actual BIN inspection and independent pixels; Python does not parse BIN"
+  },
+  "qualification": {
+    "candidateTargets": [
+      "band8pro",
+      "band9pro",
+      "band10"
+    ],
+    "diagnosticOnlyTargets": [
+      "band8"
+    ],
+    "disabledTargets": [
+      "band9",
+      "band11"
+    ],
+    "candidateOnly": true,
+    "deviceValidated": false,
+    "allSixProfilesDeviceValidated": false,
+    "androidBuild": false,
+    "apk": false,
+    "installation": false,
+    "publication": false
+  },
+  "preservation": {
+    "historicalArchivesRegenerated": false,
+    "sdkChanged": false,
+    "dependenciesChanged": false,
+    "lockChanged": false,
+    "audit": "release-audit.json",
+    "fingerprints": {
+      "pubspec.lock": {
+        "bytes": 57505,
+        "sha256": "8a2c7a961e2f91b8dc08195f6faca8f5846361ded9e033b9175d54465975ccd0"
+      },
+      "docs/evidence/editor-0.9.13/watchface-maker-0.9.13-number-options-candidates.zip": {
+        "bytes": 263717,
+        "sha256": "0a6d99cb271102e615f12d23ced720f8241c0ec64f181abdfae92e4db2ca0a28"
+      },
+      "docs/evidence/editor-0.9.13/number-options-samples/0.9.13+28-number-options-2026-12-03T17-56-48.145149Z/manifest.json": {
+        "bytes": 16683,
+        "sha256": "bd7f53530f47106942f7a6585312e5a311ae883af514c150342be7830290ab5d"
+      }
+    },
+    "dartSdkVersionFile": {
+      "path": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/version",
+      "bytes": 8,
+      "sha256": "5b66c9e6b5551aec6443a157a44417f1ff5136114c8a1fc608a44a568a0ee0f3"
+    }
+  },
+  "remainingLimits": [
+    "Only static single-line 0/90/180/270-degree clockwise text; no arbitrary angle or dynamic numeric rotation",
+    "Platform fallback fonts and Android native UI, performance and memory behavior are not validated by desktop tests",
+    "No physical-device or firmware compatibility claim; candidates remain isolated from installation"
+  ],
+  "releaseAudit": {
+    "path": "release-audit.json",
+    "status": "passed",
+    "exitCode": 0,
+    "documents": 8,
+    "localLinks": 219,
+    "anchors": 10,
+    "brokenLinks": 0,
+    "sourceAndTestFiles": 84,
+    "checks": {
+      "localLinksAndAnchors": true,
+      "preservedHashes": true,
+      "sdkAndLockUnchanged": true,
+      "allStagesExitZero": true,
+      "utf8LogsReadable": true,
+      "candidateArchiveHash": true
+    }
+  },
+  "currentDocs": [
+    "README.md",
+    "docs/editor-0.9.14.md",
+    "docs/maker-feature-status.md",
+    "docs/android-maker-implementation.md",
+    "docs/watchface-maker-product-plan.md",
+    "docs/editor-comparison-and-repairs.md",
+    "docs/maker-reference-feature-matrix.md",
+    "docs/evidence/editor-0.9.14/README.md"
+  ]
+}

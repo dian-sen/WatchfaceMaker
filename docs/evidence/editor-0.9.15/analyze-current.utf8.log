@@ -1,0 +1,12 @@
+﻿Analyzing 2 items...                                            
+
+   info - The import of 'package:oronbox/src/features/maker/presentation/maker_preview_data.dart' is unnecessary because all of the used elements are also provided by the import of 'package:oronbox/src/features/maker/presentation/maker_canvas.dart'. Try removing the import directive - test\features\maker\maker_digit_images_test.dart:21:8 - unnecessary_import
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:445:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:1421:7 - curly_braces_in_flow_control_structures
+   info - Statements in a for should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:1486:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:1541:17 - curly_braces_in_flow_control_structures
+   info - Statements in a for should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:1603:46 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:1691:15 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_digit_images_test.dart:1699:13 - curly_braces_in_flow_control_structures
+
+8 issues found. (ran in 197.3s)

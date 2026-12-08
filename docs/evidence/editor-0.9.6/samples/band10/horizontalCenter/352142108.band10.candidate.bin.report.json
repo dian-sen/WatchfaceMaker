@@ -1,0 +1,70 @@
+{
+  "schema": "watchfacemaker.bin-candidate.v1",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "target": {
+    "id": "band10",
+    "name": "小米手环 10",
+    "canvas": {
+      "width": 212,
+      "height": 520
+    },
+    "embeddedPreview": {
+      "width": 212,
+      "height": 520
+    },
+    "formatParameters": {
+      "deviceType": 466,
+      "headerFlag": 2048,
+      "styleCount": 1,
+      "compressedImages": true,
+      "listLengthExcludesTable": false
+    }
+  },
+  "candidate": {
+    "fileName": "352142108.band10.candidate.bin",
+    "sha256": "c733fe32b4566c11b311f80f3d608bd53b5b8ca50f6028d840acfc600c5be9b9",
+    "bytes": 538192,
+    "decodedResourceBytes": 998076,
+    "resourceSigns": [
+      16,
+      0,
+      16,
+      16,
+      16
+    ],
+    "faceId": "352142108",
+    "faceName": "Alignment sample",
+    "validation": "小米手环 10：文件头、固定画布/预览尺寸、定义表、资源偏移与长度、图片解码、数字数据源及边界校验通过；538192 字节；实验性候选，未真机验证。"
+  },
+  "numericWidgets": [
+    {
+      "source": "battery",
+      "x": 151,
+      "y": 248,
+      "align": "right",
+      "leadingZero": false,
+      "spacing": 0,
+      "digitWidth": 11,
+      "digits": 3,
+      "unitWidth": 14
+    }
+  ],
+  "previewSample": {
+    "hour": 10,
+    "minute": 8,
+    "second": 59,
+    "year": 2026,
+    "month": 6,
+    "day": 18,
+    "battery": 100,
+    "steps": 6280
+  },
+  "limitations": "实验性静态 BIN；仅图片及时间（含秒）、日期、电量、步数数字控件；不含 AOD、Lua、动画和应用跳转。尚未真机验证。3.5MiB 是本软件安全预算，不是设备容量上限。",
+  "safetyBudgets": {
+    "encodedBytes": 3670016,
+    "decodedResourceBytes": 8388608,
+    "areFirmwareLimits": false
+  },
+  "installation": "Do not install. Validate on the named physical device first."
+}

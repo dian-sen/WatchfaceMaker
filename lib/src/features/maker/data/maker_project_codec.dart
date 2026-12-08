@@ -169,7 +169,7 @@ class _MakerCodec {
     }
   }
 
-  _ImageInfo imageInfo(Uint8List bytes) {
+  _ImageInfo imageInfo(Uint8List bytes, {int? maxEdge}) {
     if (bytes.isEmpty || bytes.length > limits.maxImageBytes) {
       throw const FormatException('图片为空或文件过大');
     }
@@ -182,6 +182,9 @@ class _MakerCodec {
         final width = data.getUint32(16);
         final height = data.getUint32(20);
         _dimensions(width, height);
+        if (maxEdge != null && (width > maxEdge || height > maxEdge)) {
+          throw const FormatException('数字图片边长须为 1–512 像素');
+        }
         final idat = BytesBuilder(copy: false);
         var position = 8;
         var first = true;
@@ -267,6 +270,9 @@ class _MakerCodec {
             final height = data.getUint16(position + 3);
             final width = data.getUint16(position + 5);
             _dimensions(width, height);
+            if (maxEdge != null && (width > maxEdge || height > maxEdge)) {
+              throw const FormatException('数字图片边长须为 1–512 像素');
+            }
             if (sawFrame) throw const FormatException('JPEG 包含多个帧');
             sawFrame = true;
             info = _ImageInfo('image/jpeg', width, height);

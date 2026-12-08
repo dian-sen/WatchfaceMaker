@@ -51,7 +51,7 @@ void main() {
   });
 
   test(
-    'known profiles are canonical and every BIN capability is unavailable',
+    'known profiles are canonical and BIN capabilities stay conservative',
     () {
       expect(
         [MakerDeviceProfiles.band9.width, MakerDeviceProfiles.band9.height],
@@ -89,9 +89,16 @@ void main() {
         height: 400,
       );
       expect(future.isKnown, isFalse);
-      for (final profile in [...MakerDeviceProfiles.all, future]) {
-        expect(profile.binExportCapability, MakerExportCapability.unavailable);
+      for (final profile in MakerDeviceProfiles.all) {
+        expect(
+          profile.binExportCapability,
+          const {'band8pro', 'band9pro', 'band10'}.contains(profile.id)
+              ? MakerExportCapability.candidate
+              : MakerExportCapability.unavailable,
+        );
+        expect(profile.binExportReason, isNotEmpty);
       }
+      expect(future.binExportCapability, MakerExportCapability.unavailable);
     },
   );
 

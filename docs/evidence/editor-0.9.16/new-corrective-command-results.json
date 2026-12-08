@@ -1,0 +1,75 @@
+﻿[
+    {
+        "name":  "format-new-corrective",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "lib/src/features/maker",
+                          "test/features/maker",
+                          "docs/evidence/editor-0.9.16/jpeg_orientation_probe_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\format-new-corrective.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:41:48.9742572Z",
+        "finishedAtUtc":  "2026-12-04T21:41:51.6710870Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "unit-images-candidate-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-images-candidate-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:41:51.7532877Z",
+        "finishedAtUtc":  "2026-12-04T21:42:13.0306558Z",
+        "exitCode":  1
+    },
+    {
+        "name":  "unit-ui-final-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-ui-final-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:42:13.0408115Z",
+        "finishedAtUtc":  "2026-12-04T21:43:16.3109560Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "analyze-clean-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "analyze",
+                          "--no-pub",
+                          "lib/src/features/maker",
+                          "test/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\analyze-clean-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:43:16.3194033Z",
+        "finishedAtUtc":  "2026-12-04T21:43:30.1516975Z",
+        "exitCode":  1
+    },
+    {
+        "name":  "format-clean-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "--output=none",
+                          "--set-exit-if-changed",
+                          "lib/src/features/maker",
+                          "test/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\format-clean-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:43:30.1576799Z",
+        "finishedAtUtc":  "2026-12-04T21:43:32.1734430Z",
+        "exitCode":  0
+    }
+]

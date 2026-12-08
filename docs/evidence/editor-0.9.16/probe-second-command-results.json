@@ -1,0 +1,30 @@
+﻿[
+    {
+        "name":  "jpeg-orientation-probe-second",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "docs/evidence/editor-0.9.16/jpeg_orientation_probe_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\jpeg-orientation-probe-second.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:09:44.9537260Z",
+        "finishedAtUtc":  "2026-12-04T21:10:22.5145921Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "analyze-source-initial",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "analyze",
+                          "--no-pub",
+                          "lib/src/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\analyze-source-initial.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:10:22.7703926Z",
+        "finishedAtUtc":  "2026-12-04T21:12:18.6485508Z",
+        "exitCode":  1
+    }
+]

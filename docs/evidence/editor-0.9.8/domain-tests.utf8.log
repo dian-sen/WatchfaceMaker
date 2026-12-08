@@ -1,0 +1,21 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart
+00:00 +0: known profiles are canonical and BIN capabilities stay conservative
+00:00 +1: all templates roundtrip, have immutable collections and fit known canvases
+00:00 +2: photo template leaves the subject area free and persists on both profiles
+00:02 +3: image crop roundtrips, clamps source geometry and rejects invalid values
+00:02 +4: strict parser rejects future versions, unsafe IDs, bad numbers and duplicate IDs
+00:02 +5: history ignores timestamps, tracks saved state and discards redo branches
+00:02 +6: diagnostics explain canvas bounds, missing images, package size and unknown models
+00:02 +7: preview values and stable layer ordering remain predictable
+00:02 +8: save atomically replaces JSON and recovers the previous valid version
+00:02 +9: unrecoverable files fail closed and invalid IDs never leave the root
+00:02 +10: PNG/JPEG assets are copied, hashed, deduplicated and preserved in ZIP roundtrip
+00:03 +11: embedded JSON roundtrips photo bytes; legacy manifest-only JSON fails with repair guidance
+00:03 +12: embedded JSON rejects tampered hashes, extra assets, wrong types and oversized manifest without partial writes
+00:03 +13: plain JSON import gets a fresh ID and rejects missing embedded assets
+00:03 +14: deflate project ZIP imports without depending on unbounded ZIP extraction
+00:03 +15: ZIP rejects traversal, absolute paths, scripts and unlisted image entries
+00:03 +16: ZIP rejects duplicate paths, symlinks, encrypted flags and header mismatches
+00:03 +17: limits reject input, JSON depth, expanded size, image pixels and excess files
+00:03 +18: private storage rejects symbolic links without changing their destination
+00:03 +19: All tests passed!

@@ -1,0 +1,30 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 检查问题可定位越界组件并修正且支持撤销
+00:04 +1: 图片组件可选图、调整取景并保存缩放位置
+00:06 +2: 360px new project offers all ten templates and previews selected device before creating
+00:08 +3: project copy menu disables actions while saving and leaves both projects available
+00:09 +4: project copy failure keeps source and permits retry
+00:09 +5: slow project load accepts only one open and blocks stale home actions
+00:10 +6: project open failure releases busy state and allows retry
+00:10 +7: project open missing releases busy state and allows retry
+00:10 +8: pending deletion excludes opens and copying until storage completes
+00:11 +9: 新建选择设备模板，保留小白四入口并自动保存新工程
+00:12 +10: 打开已有作品，添加组件、撤销重做并手动保存
+00:13 +11: 连续编辑防抖，保存中新增编辑不会被旧快照覆盖
+00:13 +12: 照片组件宽高滑块缩小再放大后立即刷新画布分辨率
+00:15 +13: 三张大照片先缩小A再放大C可在缓存预算内恢复清晰度
+00:18 +14: 第三张照片超出8M缓存预算时预检拒绝且不追加解码
+00:21 +15: 放大照片取景会重读原图，实际BIN保留原生像素细节
+00:24 +16: 锁定背景阻止旧照片和改色回调，解锁后恢复编辑
+00:25 +17: 照片不透明度可撤销重做和保存，隐藏文字样式控件
+00:26 +18: 文字组件显示编辑入口并能修改内容
+00:27 +19: band9 保留禁用设备BIN，不因尺寸相同而放行
+00:28 +20: band11 保留禁用设备BIN，不因尺寸相同而放行
+00:28 +21: custom-same-size-as-band8 保留禁用设备BIN，不因尺寸相同而放行
+00:28 +22: 退到后台立即保存，失败保留未保存状态并允许重试
+00:29 +23: 照片背景改色后撤销重做会重新加载引用图片
+00:29 +24: 导出能力真实展示，设备 BIN 禁用，PNG 等图片加载再输出
+00:37 +25: 含图工程JSON导出由仓库读取照片字节
+00:37 +26: (tearDownAll)
+00:37 +26: All tests passed!

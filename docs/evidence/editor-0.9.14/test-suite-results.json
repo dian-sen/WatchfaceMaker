@@ -1,0 +1,66 @@
+{
+  "version": "0.9.14+29",
+  "flutter": {
+    "passed": 685,
+    "skipped": 4,
+    "failed": 0,
+    "groups": [
+      {
+        "name": "nonui-regression-current",
+        "passed": 491,
+        "skipped": 3,
+        "failed": 0,
+        "log": "nonui-regression-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-ui-shard-0-current",
+        "passed": 28,
+        "skipped": 1,
+        "failed": 0,
+        "log": "legacy-ui-shard-0-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-ui-shard-1-current",
+        "passed": 29,
+        "skipped": 0,
+        "failed": 0,
+        "log": "legacy-ui-shard-1-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "adaptation-ui-current",
+        "passed": 13,
+        "skipped": 0,
+        "failed": 0,
+        "log": "adaptation-ui-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "style-gesture-ui-current",
+        "passed": 104,
+        "skipped": 0,
+        "failed": 0,
+        "log": "style-gesture-ui-current.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "text-rotation-ui-current",
+        "passed": 20,
+        "skipped": 0,
+        "failed": 0,
+        "log": "text-rotation-ui-current.utf8.log",
+        "exitCode": 0
+      }
+    ]
+  },
+  "python": {
+    "passed": 45,
+    "skipped": 0,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "python-tool-current.utf8.log"
+  },
+  "deduplication": "Full-regression totals count each case once. Targeted and sample-generation reruns are supplementary."
+}

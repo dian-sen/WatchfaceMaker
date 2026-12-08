@@ -1,0 +1,56 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: (setUpAll)
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: legacy style and schema 1/2 projects default rotation to zero
+00:00 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: quarter turns survive style, component and project JSON without moving the frame
+00:00 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: rotation JSON accepts only four integer values and never normalizes malformed input
+00:00 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: background rejects nonzero rotation at parser and candidate boundaries
+00:00 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: time rejects nonzero rotation at parser and candidate boundaries
+00:00 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: date rejects nonzero rotation at parser and candidate boundaries
+00:00 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: battery rejects nonzero rotation at parser and candidate boundaries
+00:00 +7: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: steps rejects nonzero rotation at parser and candidate boundaries
+00:00 +8: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: image rejects nonzero rotation at parser and candidate boundaries
+00:00 +9: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: seconds rejects nonzero rotation at parser and candidate boundaries
+00:00 +10: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: direct malformed text reports invalid_project without crashing editor diagnostics
+00:00 +11: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: rotation changes participate in dirty state, undo, redo and branch replacement
+00:00 +12: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: component duplication retains rotation, spacing and crop as independent state
+00:00 +13: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: profile adaptation retains quarter turns on hidden locked text while scaling local geometry
+00:01 +14: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: save/reopen, portable JSON, wfproject ZIP, duplication and restore retain every angle
+00:01 +15: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: real text measurements swap occupied width and height only on odd quarter turns
+00:01 +16: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: 0 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +17: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: 90 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +18: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: 180 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +19: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: 270 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: rotation fit uses swapped logical dimensions at exact and subpixel boundaries
+00:02 +21: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: empty rotated text remains a transparent resource and reports empty_text
+00:03 +22: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: overflow repair preserves rotation, opacity and spacing and keeps the fixed frame
+00:03 +23: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: rotation does not enable Band 8 export or disabled Band 9/11 codecs
+00:03 +24: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: rotated static-only preview stays stable when simulated values change
+00:04 +25: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: band8pro actual BIN and PNG four-corner rotation match independent pixels with crop and opacity
+00:05 +26: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: band9pro actual BIN and PNG four-corner rotation match independent pixels with crop and opacity
+00:06 +27: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: band10 actual BIN and PNG four-corner rotation match independent pixels with crop and opacity
+00:07 +28: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: (tearDownAll)
+00:07 +28: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart
+00:09 +28: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: (setUpAll)
+00:09 +28: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 旋转仅供未锁定静态文字，默认0度且未选中、数字、图片和背景均隐藏
+00:17 +29: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 真实Chip标签和ValueKey固定，四角切换不改组件框、对齐和邻层
+00:18 +30: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: left、center、right排版角度均可真实切换并逐次撤销重做
+00:22 +31: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 同角度真实点击是no-op，不增加历史或自动保存
+00:23 +32: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 无待提交编辑切换标签后旧rotation callback失效，不追加历史或保存
+00:23 +33: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 旧rotation callback经过A-B-A真实切选后失效，B和历史不串改
+00:24 +34: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 旧callback经过lock后失效，undo恢复同一id也不能复活
+00:26 +35: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 旧callback经过delete后失效，undo恢复同一id也不能复活
+00:26 +36: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 旧callback经过undo后失效，undo恢复同一id也不能复活
+00:27 +37: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 新角度进入预览busy固定快照，真Back等待路由退出后旧callback仍失效
+00:28 +38: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: dispose后旧rotation callback不会setState或追加保存
+00:29 +39: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: pending字距先提交一次再旋转，旧release不能污染
+00:30 +40: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: pending不透明度先提交一次再旋转，旧release不能污染
+00:31 +41: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: pending字号先提交一次再旋转，旧release不能污染
+00:32 +42: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: pending宽度先提交一次再旋转，旧release不能污染
+00:33 +43: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: pending高度先提交一次再旋转，旧release不能污染
+00:33 +44: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: pending Canvas真实拖动先提交再选角，旧move与release不得追加第三步
+00:34 +45: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 旋转后的静态文字溢出可诊断修复，保留角度和组件框并可撤销
+00:35 +46: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 800ms真实磁盘JSON保存两个角度并独立仓库reopen，无重复写盘
+00:37 +47: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: 手动保存旋转使用不可变快照，较旧IO完成后最新角度再保存一次
+00:38 +48: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_ui_test.dart: (tearDownAll)
+00:38 +48: All tests passed!

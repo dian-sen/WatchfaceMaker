@@ -1,0 +1,275 @@
+{
+  "format": "watchface-maker",
+  "schemaVersion": 2,
+  "id": "6413fe1baf7ecae13044d15047f158a2",
+  "name": "Adapt Photo 适配版",
+  "profile": {
+    "id": "band10",
+    "name": "小米手环 10",
+    "width": 212,
+    "height": 520
+  },
+  "createdAt": "2021-02-03T04:05:06.000Z",
+  "updatedAt": "2026-12-02T01:40:22.028703Z",
+  "components": [
+    {
+      "id": "background",
+      "type": "background",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 212.0,
+        "height": 520.0
+      },
+      "style": {
+        "color": 4279509037,
+        "backgroundColor": 0,
+        "fontSize": 24.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": -10,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": "e54e4bc48d357be7a89f329f083ea362",
+      "format": "",
+      "crop": {
+        "zoom": 1.4,
+        "x": 0.14,
+        "y": 0.83
+      }
+    },
+    {
+      "id": "photo",
+      "type": "image",
+      "rect": {
+        "x": 0.05678571428571428,
+        "y": 121.66369047619048,
+        "width": 211.94321428571428,
+        "height": 101.26785714285714
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 4279646026,
+        "fontSize": 24.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.91,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 0,
+      "visible": true,
+      "locked": true,
+      "text": "",
+      "assetId": "e54e4bc48d357be7a89f329f083ea362",
+      "format": "",
+      "crop": {
+        "zoom": 2.3,
+        "x": 0.77,
+        "y": 0.24
+      }
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "rect": {
+        "x": 10.883928571428571,
+        "y": 237.60119047619048,
+        "width": 190.23214285714283,
+        "height": 33.282738095238074
+      },
+      "style": {
+        "color": 4294498974,
+        "backgroundColor": 0,
+        "fontSize": 14.038690476190476,
+        "fontFamily": "sans",
+        "bold": true,
+        "opacity": 0.83,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 2,
+      "visible": true,
+      "locked": false,
+      "text": "ADAPT 09",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "time",
+      "type": "time",
+      "rect": {
+        "x": 7.886904761904762,
+        "y": 275.61607142857144,
+        "width": 195.5952380952381,
+        "height": 37.85714285714283
+      },
+      "style": {
+        "color": 4294959777,
+        "backgroundColor": 0,
+        "fontSize": 18.928571428571427,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 3,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "HH:mm:ss",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "date",
+      "type": "date",
+      "rect": {
+        "x": 7.886904761904762,
+        "y": 313.4732142857143,
+        "width": 195.5952380952381,
+        "height": 23.97619047619048
+      },
+      "style": {
+        "color": 4294959777,
+        "backgroundColor": 0,
+        "fontSize": 14.038690476190476,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 4,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "yyyy-MM-dd",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "rect": {
+        "x": 11.514880952380953,
+        "y": 340.44642857142856,
+        "width": 88.33333333333333,
+        "height": 29.02380952380952
+      },
+      "style": {
+        "color": 4294959777,
+        "backgroundColor": 0,
+        "fontSize": 14.196428571428571,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "right",
+        "cornerRadius": 0.0
+      },
+      "layer": 5,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "rect": {
+        "x": 109.94345238095238,
+        "y": 340.44642857142856,
+        "width": 90.22619047619048,
+        "height": 29.02380952380952
+      },
+      "style": {
+        "color": 4294959777,
+        "backgroundColor": 0,
+        "fontSize": 14.196428571428571,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 6,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "seconds",
+      "type": "seconds",
+      "rect": {
+        "x": 78.71130952380952,
+        "y": 375.9375,
+        "width": 54.57738095238096,
+        "height": 26.657738095238074
+      },
+      "style": {
+        "color": 4294959777,
+        "backgroundColor": 0,
+        "fontSize": 14.196428571428571,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 7,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "e54e4bc48d357be7a89f329f083ea362",
+      "path": "assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+      "mimeType": "image/png",
+      "bytes": 158,
+      "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411",
+      "width": 48,
+      "height": 64
+    }
+  ]
+}

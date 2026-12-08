@@ -1,0 +1,47 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: legacy schema 1 and 2 omit digitImages and remain readable
+00:00 +1: table snapshots ordered slots and permits repeated assets
+00:00 +2: table accepts inclusive source dimension boundaries
+00:00 +3: table rejects missing and extra slots
+00:00 +4: table rejects malformed dimensions and unsafe asset identifiers
+00:00 +5: component rejects explicit null, malformed table and nonnumeric attachment
+00:00 +6: project validates every declared slot and both source dimensions
+00:00 +7: copy preserves and clear removes only the digit table
+00:00 +8: duplicating a component shares the immutable ordered table and assets
+00:00 +9: project rejects one slot above 1 MiB independently of generic image allowance
+00:00 +10: project charges repeated slots against the 8 MiB table allowance
+00:00 +11: project accepts exact per-image and whole-table byte boundaries
+00:00 +12: PNG table import preserves slot order and commits no manifest/history step
+00:01 +13: mixed PNG and JPEG slots are decoded from bytes and keep correct MIME
+00:01 +14: repeated slots deduplicate assets and reapplying identical table is a no-op
+00:01 +15: repository snapshots mutable bytes before awaiting the queue
+00:02 +16: replacement retains old assets for restore points and clear-to-font history
+00:03 +17: wrong file count leaves persisted bytes and project untouched
+00:03 +18: empty, truncated, spoofed and GIF slots fail before any write
+00:04 +19: mixed dimensions and sources above 512 are rejected without leftovers
+00:04 +20: input single-file and aggregate byte guards precede decoding/writes
+00:04 +21: project asset budget validates the entire result before writing
+00:04 +22: locked, nonnumeric and missing targets have no repository side effects
+00:04 +23: cancelling while queued returns the original project and creates no assets
+00:04 +24: cancelling after asset IO rolls back only new files and preserves old manifest
+00:05 +25: rejecting synchronous acceptance rolls back ten written assets and keeps saved bytes
+00:05 +26: accepted synchronous handoff remains committed after current state changes
+00:05 +27: embedded JSON round trip preserves all ten source files and order
+00:06 +28: JSON rejects digit byte budgets before creating an imported project
+00:06 +29: ZIP round trip preserves all ten source files and order
+00:06 +30: ZIP rejects digit byte budgets before creating an imported project
+00:06 +31: custom metrics use source aspect, ceil font size and marker height
+00:07 +32: source RGB and alpha survive style color; only opacity scales digit alpha
+00:08 +33: direct canvas fallback matches independent fractional-frame image layout
+00:08 +34: candidate refuses a missing source slot and resized loaded source
+00:08 +35: 12 hour custom clock previews midnight/noon but remains editing only
+00:08 +36: clearing custom digits restores existing font resources byte for byte
+00:08 +37: missing source in editing fallback stays blank instead of switching fonts
+00:08 +38: oversized image digit layout refuses candidate rather than clipping
+00:08 +39: band8pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:11 +40: band9pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:13 +41: band10: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:15 +42: (tearDownAll)
+Digit-image evidence: docs/evidence/editor-0.9.15/digit-images-samples\digit-images-20261204T171004407701Z-fecfe8bf
+00:20 +42: All tests passed!

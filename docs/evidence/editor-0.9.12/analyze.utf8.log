@@ -1,0 +1,13 @@
+﻿Analyzing maker, maker...
+
+   info - test\features\maker\maker_digit_spacing_test.dart:685:17 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_digit_spacing_test.dart:746:11 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_digit_spacing_test.dart:806:13 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - test\features\maker\maker_digit_spacing_test.dart:1280:7 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - test\features\maker\maker_digit_spacing_test.dart:1467:7 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_digit_spacing_test.dart:1479:25 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_digit_spacing_test.dart:1479:48 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_digit_spacing_test.dart:1492:21 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_digit_spacing_test.dart:1538:14 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+
+9 issues found.

@@ -1,0 +1,217 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.11+26",
+  "date": "2026-12-03",
+  "feature": "Static single-line text letter spacing, 0..64 canvas pixels; UI step 0.5",
+  "environment": {
+    "flutter": "3.47.9",
+    "flutterRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+    "dart": "3.13.7",
+    "platform": "Windows desktop Flutter tests",
+    "concurrency": 1
+  },
+  "scope": {
+    "makerNonUiFiles": 31,
+    "relatedFiles": 8,
+    "makerUiFiles": [
+      "test/features/maker/maker_ui_test.dart",
+      "test/features/maker/maker_adaptation_ui_test.dart",
+      "test/features/maker/maker_snap_ui_test.dart",
+      "test/features/maker/maker_snap_interruption_ui_test.dart",
+      "test/features/maker/maker_letter_spacing_ui_test.dart"
+    ],
+    "wholeInheritedRepository": false,
+    "androidBuild": false,
+    "installation": false,
+    "publication": false,
+    "nonUiInputs": [
+      "test/features/maker/asset_image_rasterizer_test.dart",
+      "test/features/maker/band9pro_candidate_research_test.dart",
+      "test/features/maker/band9pro_private_fixture_test.dart",
+      "test/features/maker/maker_alignment_bin_test.dart",
+      "test/features/maker/maker_alignment_test.dart",
+      "test/features/maker/maker_bin_compiler_test.dart",
+      "test/features/maker/maker_bin_export_service_test.dart",
+      "test/features/maker/maker_compiler_test.dart",
+      "test/features/maker/maker_crop_test.dart",
+      "test/features/maker/maker_diagnostics_test.dart",
+      "test/features/maker/maker_domain_test.dart",
+      "test/features/maker/maker_export_capability_test.dart",
+      "test/features/maker/maker_layer_operations_test.dart",
+      "test/features/maker/maker_layer_rendering_test.dart",
+      "test/features/maker/maker_letter_spacing_test.dart",
+      "test/features/maker/maker_project_adaptation_test.dart",
+      "test/features/maker/maker_project_duplicate_test.dart",
+      "test/features/maker/maker_project_rasterizer_test.dart",
+      "test/features/maker/maker_project_restore_test.dart",
+      "test/features/maker/maker_render_consistency_test.dart",
+      "test/features/maker/maker_scene_geometry_test.dart",
+      "test/features/maker/maker_scene_rasterizer_test.dart",
+      "test/features/maker/maker_seconds_test.dart",
+      "test/features/maker/maker_templates_test.dart",
+      "test/features/maker/native_candidate_compiler_test.dart",
+      "test/features/maker/native_candidate_preflight_test.dart",
+      "test/features/maker/native_minimal_clock_test.dart",
+      "test/features/maker/native_scene_compiler_test.dart",
+      "test/features/maker/native_scene_renderer_test.dart",
+      "test/features/maker/smart_band_image_codec_test.dart",
+      "test/features/maker/smart_band_image_codec_vectors_test.dart",
+      "test/device/core/watchface_install_payload_test.dart",
+      "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+      "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+      "test/features/resources/services/research_watchface_install_guard_test.dart",
+      "test/features/resources/services/watchface_queue_target_test.dart",
+      "test/features/resources/services/resource_payload_analyzer_test.dart"
+    ]
+  },
+  "flutter": {
+    "passed": 536,
+    "skipped": 4,
+    "failed": 0,
+    "nonUi": {
+      "passed": 406,
+      "skipped": 3,
+      "failed": 0,
+      "log": "nonui-regression-final.utf8.log"
+    },
+    "uiShard0": {
+      "passed": 28,
+      "skipped": 1,
+      "failed": 0,
+      "log": "ui-shard-0-final.utf8.log"
+    },
+    "uiShard1": {
+      "passed": 29,
+      "skipped": 0,
+      "failed": 0,
+      "log": "ui-shard-1-final.utf8.log"
+    },
+    "adaptationUi": {
+      "passed": 13,
+      "skipped": 0,
+      "failed": 0,
+      "log": "adaptation-ui-final.utf8.log"
+    },
+    "gestureAndSpacingUi": {
+      "passed": 60,
+      "skipped": 0,
+      "failed": 0,
+      "breakdown": {
+        "centerSnap": 31,
+        "pointerInterruption": 9,
+        "letterSpacing": 20
+      },
+      "log": "gesture-interaction-final.utf8.log"
+    },
+    "supplementaryFinalRerun": {
+      "passed": 80,
+      "skipped": 0,
+      "failed": 0,
+      "log": "targeted-regression-final.utf8.log",
+      "includedInTotal": false,
+      "explanation": "20 letter-spacing model tests plus the same 60 gesture/spacing UI tests were rerun after final analyzer style fixes; they overlap the primary groups and are not added again."
+    },
+    "newFeatureTests": {
+      "modelStoragePixelsAndBin": 20,
+      "widgetInteractionAndRealDiskSave": 20,
+      "includedInTotal": true
+    },
+    "executionNote": "The combined regression command finished all its functional groups and Python, then exited on two test-only analyzer info diagnostics. Both style diagnostics were fixed. Final analysis, formatting and the overlapping 80-test rerun all exited 0."
+  },
+  "python": {
+    "passed": 45,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "python-tests-final.utf8.log",
+    "executionNote": "Python unittest normally writes verbose results to stderr. PowerShell formatting is retained in the log; the real exit code was 0 and the tail is Ran 45 tests / OK."
+  },
+  "analyze": {
+    "exitCode": 0,
+    "diagnostics": 0,
+    "fatalInfos": true,
+    "log": "analyze-clean-final.utf8.log"
+  },
+  "format": {
+    "exitCode": 0,
+    "files": 78,
+    "changed": 0,
+    "log": "format-final.utf8.log"
+  },
+  "skippedReasons": [
+    "Private Band9Pro fixture directory not configured: 1 test.",
+    "Private Studio historical control files not configured: 2 tests.",
+    "Optional legacy editor layout screenshots: MAKER_LAYOUT_EVIDENCE_DIR not set, 1 test."
+  ],
+  "samples": {
+    "root": "spacing-samples/0.9.11-letter-spacing-2026-12-02T18-22-28.407781Z",
+    "manifest": "spacing-samples/0.9.11-letter-spacing-2026-12-02T18-22-28.407781Z/manifest.json",
+    "manifestTestsPassed": 20,
+    "targets": [
+      "band8pro",
+      "band9pro",
+      "band10"
+    ],
+    "letterSpacings": [
+      2.5,
+      6,
+      64
+    ],
+    "baselineLetterSpacing": 0,
+    "filesIncludingManifest": 58,
+    "candidateBinFiles": 6,
+    "archive": "letter-spacing-three-target-samples.zip",
+    "archiveBytes": 213326,
+    "archiveSha256": "09c764e55b8ba973b5a7ac4b307eb8b925970b6c2cc6bd778b96e5381a2c19e5",
+    "archiveReadback": {
+      "crc": true,
+      "allEntryBytes": true,
+      "manifestArtifactSha256": true
+    },
+    "pixelOracle": "Independent TextPainter scene and resource oracles compared with actual decoded candidate BIN full scene, embedded preview and extracted text resources.",
+    "visualEvidence": "Desktop Flutter raster output; not Android screenshots or device photos.",
+    "candidateOnly": true,
+    "deviceValidated": false
+  },
+  "deviceCapabilities": {
+    "band8": {
+      "canExportCandidate": false,
+      "mode": "diagnostic",
+      "deviceValidated": false
+    },
+    "band8pro": {
+      "canExportCandidate": true,
+      "mode": "candidate",
+      "deviceValidated": false
+    },
+    "band9": {
+      "canExportCandidate": false,
+      "mode": "disabled",
+      "deviceValidated": false
+    },
+    "band9pro": {
+      "canExportCandidate": true,
+      "mode": "candidate",
+      "deviceValidated": false
+    },
+    "band10": {
+      "canExportCandidate": true,
+      "mode": "candidate",
+      "deviceValidated": false
+    },
+    "band11": {
+      "canExportCandidate": false,
+      "mode": "disabled",
+      "deviceValidated": false
+    }
+  },
+  "limitations": [
+    "Dynamic number letter spacing remains zero; no arbitrary data sources were added.",
+    "No Android build, APK, installation, publication or device/firmware validation.",
+    "No custom TTF import, text rotation, heart-rate/weather semantics, AOD or animation.",
+    "Desktop fallback glyphs for Chinese and legacy serif/monospace do not prove cross-platform font consistency.",
+    "Negative/over-64/non-finite spacing, non-text nonzero spacing and unsupported text overflow are rejected.",
+    "Compatibility of the new field after saving with older app versions was not tested."
+  ]
+}

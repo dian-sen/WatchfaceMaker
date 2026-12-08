@@ -1,0 +1,70 @@
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: (setUpAll)
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: overflow has component identity and repair makes actual text fit
+00:00 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: overflow has component identity and repair makes actual text fit
+00:01 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: overflow has component identity and repair makes actual text fit
+00:02 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: invalid seconds are rejected before rasterization and decoded rendering
+00:02 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: time HH:mm diagnostics match raster cells at their bounds
+00:02 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:02 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:03 +7: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:03 +8: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:03 +9: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:04 +10: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:04 +11: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:04 +12: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band8pro BIN retains two dynamic second widgets and exact decoded pixels
+00:04 +13: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: numeric repair reaches the readable minimum without a false fit
+00:04 +14: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+00:05 +15: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+00:05 +16: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+00:05 +17: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+00:05 +18: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+00:05 +19: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+00:06 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band10 BIN retains two dynamic second widgets and exact decoded pixels
+00:07 +21: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: (tearDownAll)
+00:10 +21: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets export, serialization and recognition capabilities are explicit
+00:10 +22: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band8 emits exact header, raw preview, sources and lossless pixels
+00:12 +23: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band8pro emits exact header, raw preview, sources and lossless pixels
+00:13 +24: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band9pro emits exact header, raw preview, sources and lossless pixels
+00:14 +25: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band10 emits exact header, raw preview, sources and lossless pixels
+00:16 +26: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets palette and >256-color BGRA RLE branches preserve every channel
+00:16 +27: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets raw BGRA starting with RLE magic stays raw for Band8 and all previews
+00:17 +28: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets 9 Pro uses its own digit-list length convention
+00:17 +29: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets static-only faces are valid in this subset
+00:19 +30: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets decoded scene reads actual BIN pixels widgets metadata and painter order
+00:19 +30 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets decoded scene reads actual BIN pixels widgets metadata and painter order [E]
+  Null check operator used on a null value
+  test\features\maker\maker_bin_compiler_test.dart 412:37  main.<fn>.<fn>
+  
+00:19 +30 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets wrong canvas and preview are rejected rather than silently resized
+00:19 +31 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets encoded safety budget is an application guard, including raw Band8
+00:19 +32 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization (setUpAll)
+00:19 +32 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization header magic flags face/style count and every reserved metadata region
+00:19 +33 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization unknown sections, excessive counts and shifted section tables
+00:19 +34 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization all supported definition tables require exact index type and reserved fields
+00:20 +35 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization property definitions must be exact ordered nonoverlapping spans
+00:20 +36 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization type0 painter order references unsupported types and reserved bytes
+00:21 +37 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization every widget validates source digit count flags list order and reserved bytes
+00:21 +37 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization every widget validates source digit count flags list order and reserved bytes [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => MakerBinInspection>
+     Which: returned <Instance of 'MakerBinInspection'>
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test\features\maker\maker_bin_compiler_test.dart 177:3  _reject
+  test\features\maker\maker_bin_compiler_test.dart 589:7  main.<fn>.<fn>
+  
+00:21 +37 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization resource offsets sizes gaps duplicate definitions and trailing bytes
+00:22 +38 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization preview has exact raw encoding fixed dimensions and length
+00:22 +39 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization compressed image sign mode reserved BPP dimensions and RLE packets
+00:22 +40 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization digit lists require ten frames exact lengths and all RLE frame headers
+00:22 +41 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization unused bytes inside final RLE payload are rejected even with adjusted lengths
+00:22 +42 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization raw Band8 images reject compressed flags and wrong frame length
+00:22 +43 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization truncation invalid bytes and encoded budget fail closed
+00:22 +44 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization (tearDownAll)
+00:22 +44 -2: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets decoded scene reads actual BIN pixels widgets metadata and painter order
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization every widget validates source digit count flags list order and reserved bytes

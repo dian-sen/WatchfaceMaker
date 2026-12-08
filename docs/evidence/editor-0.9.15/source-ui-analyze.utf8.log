@@ -1,0 +1,10 @@
+﻿Analyzing 2 items...                                            
+
+  error - Undefined class 'XFile'. Try changing the name to the name of an existing class, or creating a class with the name 'XFile' - test\features\maker\maker_digit_images_ui_test.dart:144:3 - undefined_class
+  error - Undefined name 'XFile'. Try correcting the name to one that is defined, or defining the name - test\features\maker\maker_digit_images_ui_test.dart:144:22 - undefined_identifier
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_digit_images_ui_test.dart:450:9 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_digit_images_ui_test.dart:450:35 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_digit_images_ui_test.dart:1263:20 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_digit_images_ui_test.dart:1263:46 - prefer_interpolation_to_compose_strings
+
+6 issues found. (ran in 92.8s)

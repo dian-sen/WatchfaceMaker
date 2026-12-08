@@ -1,0 +1,371 @@
+{
+  "format": "watchface-maker",
+  "schemaVersion": 2,
+  "id": "consistency-band8pro",
+  "name": "Render consistency",
+  "profile": {
+    "id": "band8pro",
+    "name": "小米手环 8 Pro",
+    "width": 336,
+    "height": 480
+  },
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T00:00:00.000Z",
+  "components": [
+    {
+      "id": "background",
+      "type": "background",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 336.0,
+        "height": 480.0
+      },
+      "style": {
+        "color": 4280299584,
+        "backgroundColor": 0,
+        "fontSize": 32.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 0,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "photo-red",
+      "type": "image",
+      "rect": {
+        "x": 12.4,
+        "y": 12.6,
+        "width": 80.4,
+        "height": 48.4
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 1610678016,
+        "fontSize": 32.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.5,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 1,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": "photo",
+      "format": "",
+      "crop": {
+        "zoom": 2.0,
+        "x": 0.0,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "photo-blue",
+      "type": "image",
+      "rect": {
+        "x": 112.6,
+        "y": 12.6,
+        "width": 82.4,
+        "height": 48.4
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 1610678016,
+        "fontSize": 32.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.5,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 2,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": "photo",
+      "format": "",
+      "crop": {
+        "zoom": 2.0,
+        "x": 1.0,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "photo-clear",
+      "type": "image",
+      "rect": {
+        "x": 12.4,
+        "y": 67.6,
+        "width": 80.4,
+        "height": 48.4
+      },
+      "style": {
+        "color": 4294967295,
+        "backgroundColor": 1610678016,
+        "fontSize": 32.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.5,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 3,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": "photo",
+      "format": "",
+      "crop": {
+        "zoom": 2.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "label-left",
+      "type": "text",
+      "rect": {
+        "x": 12.25,
+        "y": 123.75,
+        "width": 311.5,
+        "height": 24.5
+      },
+      "style": {
+        "color": 2700116000,
+        "backgroundColor": 0,
+        "fontSize": 18.5,
+        "fontFamily": "sans",
+        "bold": true,
+        "opacity": 0.65,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 4,
+      "visible": true,
+      "locked": false,
+      "text": "HI 10",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "label-center",
+      "type": "text",
+      "rect": {
+        "x": 12.25,
+        "y": 151.25,
+        "width": 311.5,
+        "height": 24.5
+      },
+      "style": {
+        "color": 2700116000,
+        "backgroundColor": 0,
+        "fontSize": 18.5,
+        "fontFamily": "sans",
+        "bold": true,
+        "opacity": 0.65,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 5,
+      "visible": true,
+      "locked": false,
+      "text": "HI 10",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "label-right",
+      "type": "text",
+      "rect": {
+        "x": 12.25,
+        "y": 178.75,
+        "width": 311.5,
+        "height": 24.5
+      },
+      "style": {
+        "color": 2700116000,
+        "backgroundColor": 0,
+        "fontSize": 18.5,
+        "fontFamily": "sans",
+        "bold": true,
+        "opacity": 0.65,
+        "alignment": "right",
+        "cornerRadius": 0.0
+      },
+      "layer": 6,
+      "visible": true,
+      "locked": false,
+      "text": "HI 10",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "clock",
+      "type": "time",
+      "rect": {
+        "x": 12.25,
+        "y": 214.4,
+        "width": 311.5,
+        "height": 44.4
+      },
+      "style": {
+        "color": 3235959039,
+        "backgroundColor": 0,
+        "fontSize": 28.5,
+        "fontFamily": "sans",
+        "bold": true,
+        "opacity": 0.75,
+        "alignment": "left",
+        "cornerRadius": 0.0
+      },
+      "layer": 7,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "HH:mm",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "date",
+      "type": "date",
+      "rect": {
+        "x": 12.25,
+        "y": 267.6,
+        "width": 311.5,
+        "height": 32.4
+      },
+      "style": {
+        "color": 3235959039,
+        "backgroundColor": 0,
+        "fontSize": 16.25,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.75,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 8,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "yyyy-MM-dd",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "rect": {
+        "x": 12.25,
+        "y": 316.4,
+        "width": 311.5,
+        "height": 36.4
+      },
+      "style": {
+        "color": 3235959039,
+        "backgroundColor": 0,
+        "fontSize": 22.25,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.75,
+        "alignment": "right",
+        "cornerRadius": 0.0
+      },
+      "layer": 9,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "rect": {
+        "x": 12.25,
+        "y": 367.6,
+        "width": 311.5,
+        "height": 36.4
+      },
+      "style": {
+        "color": 3235959039,
+        "backgroundColor": 0,
+        "fontSize": 19.75,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 0.75,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 10,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "photo",
+      "path": "assets/89a71966d11c11162d59a4efff0de392bc8efd7c3cc08525004fb622651d269e.png",
+      "mimeType": "image/png",
+      "bytes": 190,
+      "sha256": "89a71966d11c11162d59a4efff0de392bc8efd7c3cc08525004fb622651d269e",
+      "width": 96,
+      "height": 32
+    }
+  ],
+  "embeddedAssets": {
+    "photo": "iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAABoSURBVGiB7dExAYAwAMTAL8qRhrMi45acgQw5d3sHHdzf7ifrj4ynAVwDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUA+wF8SwP/fKUCAAAAAABJRU5ErkJggg=="
+  }
+}

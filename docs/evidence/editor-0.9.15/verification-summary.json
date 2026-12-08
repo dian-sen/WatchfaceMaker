@@ -1,0 +1,554 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.15+30",
+  "date": "2026-12-05",
+  "feature": "Custom ordered 0–9 images for time/date/seconds/battery/steps",
+  "status": "passed-software-scope",
+  "finalValidation": {
+    "audit": "docs/evidence/editor-0.9.15/release-audit.json",
+    "documents": 8,
+    "localLinks": 216,
+    "anchors": 10,
+    "brokenLinks": 0,
+    "testInputsPresent": 52,
+    "sourceAndTestFiles": 88,
+    "preservedFingerprints": true,
+    "archiveHashMatches": true,
+    "reproductionPowerShellSyntax": "passed",
+    "auditExitCode": 0
+  },
+  "environment": {
+    "flutter": "3.47.9",
+    "dart": "3.13.7",
+    "platform": "Windows desktop Flutter test",
+    "pubCache": "D:/WatchfaceTools/pub-cache",
+    "noPub": true,
+    "concurrency": 1,
+    "legacyUiShards": 2
+  },
+  "scope": {
+    "makerNonUiFiles": 35,
+    "relatedNonUiFiles": 8,
+    "nonUiInputs": [
+      "test/device/core/watchface_install_payload_test.dart",
+      "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+      "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+      "test/features/maker/asset_image_rasterizer_test.dart",
+      "test/features/maker/band9pro_candidate_research_test.dart",
+      "test/features/maker/band9pro_private_fixture_test.dart",
+      "test/features/maker/maker_alignment_bin_test.dart",
+      "test/features/maker/maker_alignment_test.dart",
+      "test/features/maker/maker_bin_compiler_test.dart",
+      "test/features/maker/maker_bin_export_service_test.dart",
+      "test/features/maker/maker_compiler_test.dart",
+      "test/features/maker/maker_crop_test.dart",
+      "test/features/maker/maker_diagnostics_test.dart",
+      "test/features/maker/maker_digit_spacing_test.dart",
+      "test/features/maker/maker_domain_test.dart",
+      "test/features/maker/maker_export_capability_test.dart",
+      "test/features/maker/maker_layer_operations_test.dart",
+      "test/features/maker/maker_layer_rendering_test.dart",
+      "test/features/maker/maker_letter_spacing_test.dart",
+      "test/features/maker/maker_number_options_test.dart",
+      "test/features/maker/maker_project_adaptation_test.dart",
+      "test/features/maker/maker_project_duplicate_test.dart",
+      "test/features/maker/maker_project_rasterizer_test.dart",
+      "test/features/maker/maker_project_restore_test.dart",
+      "test/features/maker/maker_render_consistency_test.dart",
+      "test/features/maker/maker_scene_geometry_test.dart",
+      "test/features/maker/maker_scene_rasterizer_test.dart",
+      "test/features/maker/maker_seconds_test.dart",
+      "test/features/maker/maker_templates_test.dart",
+      "test/features/maker/maker_text_rotation_test.dart",
+      "test/features/maker/native_candidate_compiler_test.dart",
+      "test/features/maker/native_candidate_preflight_test.dart",
+      "test/features/maker/native_minimal_clock_test.dart",
+      "test/features/maker/native_scene_compiler_test.dart",
+      "test/features/maker/native_scene_renderer_test.dart",
+      "test/features/maker/smart_band_image_codec_test.dart",
+      "test/features/maker/smart_band_image_codec_vectors_test.dart",
+      "test/features/resources/services/research_watchface_install_guard_test.dart",
+      "test/features/resources/services/resource_payload_analyzer_test.dart",
+      "test/features/resources/services/watchface_queue_target_test.dart",
+      "test/features/maker/maker_digit_images_test.dart"
+    ],
+    "makerUiFiles": [
+      "test/features/maker/maker_ui_test.dart",
+      "test/features/maker/maker_adaptation_ui_test.dart",
+      "test/features/maker/maker_snap_ui_test.dart",
+      "test/features/maker/maker_snap_interruption_ui_test.dart",
+      "test/features/maker/maker_letter_spacing_ui_test.dart",
+      "test/features/maker/maker_digit_spacing_ui_test.dart",
+      "test/features/maker/maker_number_options_ui_test.dart",
+      "test/features/maker/maker_text_rotation_ui_test.dart",
+      "test/features/maker/maker_digit_images_ui_test.dart"
+    ],
+    "uniqueTestInputs": 52,
+    "sourceAndTestDartFiles": 88
+  },
+  "results": {
+    "flutter": {
+      "passed": 752,
+      "skipped": 4,
+      "failed": 0,
+      "groups": [
+        {
+          "name": "baseline-nonui-regression-current",
+          "passed": 491,
+          "skipped": 3,
+          "failed": 0,
+          "log": "docs/evidence/editor-0.9.15/baseline-nonui-regression-current.utf8.log"
+        },
+        {
+          "name": "baseline-legacy-ui-shard-0-current",
+          "passed": 28,
+          "skipped": 1,
+          "failed": 0,
+          "log": "docs/evidence/editor-0.9.15/baseline-legacy-ui-shard-0-current.utf8.log"
+        },
+        {
+          "name": "baseline-legacy-ui-shard-1-current",
+          "passed": 29,
+          "skipped": 0,
+          "failed": 0,
+          "log": "docs/evidence/editor-0.9.15/baseline-legacy-ui-shard-1-current.utf8.log"
+        },
+        {
+          "name": "baseline-adaptation-ui-current",
+          "passed": 13,
+          "skipped": 0,
+          "failed": 0,
+          "log": "docs/evidence/editor-0.9.15/baseline-adaptation-ui-current.utf8.log"
+        },
+        {
+          "name": "baseline-style-gesture-ui-current",
+          "passed": 104,
+          "skipped": 0,
+          "failed": 0,
+          "log": "docs/evidence/editor-0.9.15/baseline-style-gesture-ui-current.utf8.log"
+        },
+        {
+          "name": "baseline-text-rotation-ui-current",
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "log": "docs/evidence/editor-0.9.15/baseline-text-rotation-ui-current.utf8.log"
+        },
+        {
+          "name": "digit-images-targeted-corrected",
+          "passed": 67,
+          "skipped": 0,
+          "failed": 0,
+          "modelTests": 42,
+          "uiTests": 25,
+          "log": "docs/evidence/editor-0.9.15/digit-images-targeted-corrected.utf8.log"
+        }
+      ],
+      "newFeature": {
+        "modelRepositoryRenderAndActualBin": 42,
+        "realWidgetAndDiskIo": 25,
+        "includedInTotals": true
+      },
+      "rerunsNotDoubleCounted": true
+    },
+    "python": {
+      "passed": 45,
+      "skipped": 0,
+      "failed": 0,
+      "exitCode": 0,
+      "log": "docs/evidence/editor-0.9.15/baseline-python-tool-current.utf8.log"
+    },
+    "analysis": {
+      "exitCode": 0,
+      "result": "No issues found!",
+      "log": "docs/evidence/editor-0.9.15/analyze-clean-final.utf8.log"
+    },
+    "format": {
+      "exitCode": 0,
+      "files": 88,
+      "changed": 0,
+      "log": "docs/evidence/editor-0.9.15/format-final.utf8.log"
+    }
+  },
+  "skippedReasons": [
+    {
+      "count": 1,
+      "reason": "Band 9 Pro private fixture not configured"
+    },
+    {
+      "count": 2,
+      "reason": "Two private Studio fixtures not configured"
+    },
+    {
+      "count": 1,
+      "reason": "Optional legacy layout screenshot: MAKER_LAYOUT_EVIDENCE_DIR unset"
+    }
+  ],
+  "commandResults": [
+    {
+      "name": "baseline-nonui-regression-current",
+      "executable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+      "arguments": [
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "test/device/core/watchface_install_payload_test.dart",
+        "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+        "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+        "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+        "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+        "test/features/maker/asset_image_rasterizer_test.dart",
+        "test/features/maker/band9pro_candidate_research_test.dart",
+        "test/features/maker/band9pro_private_fixture_test.dart",
+        "test/features/maker/maker_alignment_bin_test.dart",
+        "test/features/maker/maker_alignment_test.dart",
+        "test/features/maker/maker_bin_compiler_test.dart",
+        "test/features/maker/maker_bin_export_service_test.dart",
+        "test/features/maker/maker_compiler_test.dart",
+        "test/features/maker/maker_crop_test.dart",
+        "test/features/maker/maker_diagnostics_test.dart",
+        "test/features/maker/maker_digit_spacing_test.dart",
+        "test/features/maker/maker_domain_test.dart",
+        "test/features/maker/maker_export_capability_test.dart",
+        "test/features/maker/maker_layer_operations_test.dart",
+        "test/features/maker/maker_layer_rendering_test.dart",
+        "test/features/maker/maker_letter_spacing_test.dart",
+        "test/features/maker/maker_number_options_test.dart",
+        "test/features/maker/maker_project_adaptation_test.dart",
+        "test/features/maker/maker_project_duplicate_test.dart",
+        "test/features/maker/maker_project_rasterizer_test.dart",
+        "test/features/maker/maker_project_restore_test.dart",
+        "test/features/maker/maker_render_consistency_test.dart",
+        "test/features/maker/maker_scene_geometry_test.dart",
+        "test/features/maker/maker_scene_rasterizer_test.dart",
+        "test/features/maker/maker_seconds_test.dart",
+        "test/features/maker/maker_templates_test.dart",
+        "test/features/maker/maker_text_rotation_test.dart",
+        "test/features/maker/native_candidate_compiler_test.dart",
+        "test/features/maker/native_candidate_preflight_test.dart",
+        "test/features/maker/native_minimal_clock_test.dart",
+        "test/features/maker/native_scene_compiler_test.dart",
+        "test/features/maker/native_scene_renderer_test.dart",
+        "test/features/maker/smart_band_image_codec_test.dart",
+        "test/features/maker/smart_band_image_codec_vectors_test.dart",
+        "test/features/resources/services/research_watchface_install_guard_test.dart",
+        "test/features/resources/services/resource_payload_analyzer_test.dart",
+        "test/features/resources/services/watchface_queue_target_test.dart"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-nonui-regression-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:08:31.0724493Z",
+      "finishedAtUtc": "2026-12-04T16:17:23.8726874Z",
+      "exitCode": 0
+    },
+    {
+      "name": "baseline-legacy-ui-shard-0-current",
+      "executable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+      "arguments": [
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "--total-shards=2",
+        "--shard-index=0",
+        "test/features/maker/maker_ui_test.dart"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-legacy-ui-shard-0-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:17:55.2594357Z",
+      "finishedAtUtc": "2026-12-04T16:24:44.2734409Z",
+      "exitCode": 0
+    },
+    {
+      "name": "baseline-legacy-ui-shard-1-current",
+      "executable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+      "arguments": [
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "--total-shards=2",
+        "--shard-index=1",
+        "test/features/maker/maker_ui_test.dart"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-legacy-ui-shard-1-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:24:49.9795001Z",
+      "finishedAtUtc": "2026-12-04T16:31:08.3811094Z",
+      "exitCode": 0
+    },
+    {
+      "name": "baseline-adaptation-ui-current",
+      "executable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+      "arguments": [
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "test/features/maker/maker_adaptation_ui_test.dart"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-adaptation-ui-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:31:08.6524016Z",
+      "finishedAtUtc": "2026-12-04T16:35:59.0335396Z",
+      "exitCode": 0
+    },
+    {
+      "name": "baseline-style-gesture-ui-current",
+      "executable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+      "arguments": [
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "test/features/maker/maker_snap_ui_test.dart",
+        "test/features/maker/maker_snap_interruption_ui_test.dart",
+        "test/features/maker/maker_letter_spacing_ui_test.dart",
+        "test/features/maker/maker_digit_spacing_ui_test.dart",
+        "test/features/maker/maker_number_options_ui_test.dart"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-style-gesture-ui-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:35:59.6700196Z",
+      "finishedAtUtc": "2026-12-04T16:43:21.6237282Z",
+      "exitCode": 0
+    },
+    {
+      "name": "baseline-text-rotation-ui-current",
+      "executable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+      "arguments": [
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "test/features/maker/maker_text_rotation_ui_test.dart"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-text-rotation-ui-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:43:23.1397771Z",
+      "finishedAtUtc": "2026-12-04T16:47:04.1886936Z",
+      "exitCode": 0
+    },
+    {
+      "name": "baseline-python-tool-current",
+      "executable": "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+      "arguments": [
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "test/tool",
+        "-p",
+        "*_test.py",
+        "-v"
+      ],
+      "log": "docs/evidence/editor-0.9.15/baseline-python-tool-current.utf8.log",
+      "startedAtUtc": "2026-12-04T16:47:04.9818804Z",
+      "finishedAtUtc": "2026-12-04T16:49:28.9017390Z",
+      "exitCode": 0
+    },
+    {
+      "name": "new-tests-format-corrected",
+      "command": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe format test/features/maker/maker_digit_images_test.dart",
+      "exitCode": 0,
+      "log": "docs/evidence/editor-0.9.15/new-tests-format-corrected.utf8.log"
+    },
+    {
+      "name": "digit-images-targeted-corrected",
+      "command": "D:/WatchfaceTools/flutter/bin/flutter.bat test --no-pub --concurrency=1 --reporter=expanded test/features/maker/maker_digit_images_test.dart test/features/maker/maker_digit_images_ui_test.dart",
+      "exitCode": 0,
+      "log": "docs/evidence/editor-0.9.15/digit-images-targeted-corrected.utf8.log"
+    },
+    {
+      "name": "analyze-clean-final",
+      "command": "D:/WatchfaceTools/flutter/bin/flutter.bat analyze --no-pub lib/src/features/maker test/features/maker",
+      "exitCode": 0,
+      "log": "docs/evidence/editor-0.9.15/analyze-clean-final.utf8.log"
+    },
+    {
+      "name": "format-final",
+      "command": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe format --output=none --set-exit-if-changed lib/src/features/maker test/features/maker",
+      "exitCode": 0,
+      "log": "docs/evidence/editor-0.9.15/format-final.utf8.log"
+    }
+  ],
+  "artifactValidation": {
+    "exitCode": 0,
+    "script": "docs/evidence/editor-0.9.15/verify_digit_images_samples.py",
+    "log": "docs/evidence/editor-0.9.15/archive-validation-final.utf8.log",
+    "pythonDoesNotParseBin": true,
+    "flutterInspectedActualBin": true
+  },
+  "artifacts": {
+    "archive": {
+      "path": "docs/evidence/editor-0.9.15/watchface-maker-0.9.15-digit-images-candidates.zip",
+      "sha256": "a1f09d932842d6599799c7c57725ef1b7d20fe3932f1a57eb14a5df8d99168e8",
+      "bytes": 466248,
+      "entries": 523
+    },
+    "archiveSummary": "docs/evidence/editor-0.9.15/digit-images-archive-summary.json",
+    "sampleDirectory": "docs/evidence/editor-0.9.15/digit-images-samples/digit-images-20261204T171004407701Z-fecfe8bf",
+    "manifest": "docs/evidence/editor-0.9.15/digit-images-samples/digit-images-20261204T171004407701Z-fecfe8bf/manifest.json",
+    "manifestSha256": "ce2598b37717bc4d887ed127aa5fc69a6695cc3d13ebe39f8c1a94041fc2460f",
+    "files": 523,
+    "candidateBins": 3,
+    "pngs": 504,
+    "targets": [
+      {
+        "targetId": "band8pro",
+        "binSha256": "c3d3afa05cdeb7078ad8187437feaa1f0cda26407077897d05003c2f5b13a2ea",
+        "files": 174,
+        "pngs": 168,
+        "numericGroups": 15,
+        "glyphs": 150,
+        "rawAssets": 10
+      },
+      {
+        "targetId": "band9pro",
+        "binSha256": "402ed15060278f0c417d9b8e2ad103e4e9fb4373ac65ec91f770fc91c72201fa",
+        "files": 174,
+        "pngs": 168,
+        "numericGroups": 15,
+        "glyphs": 150,
+        "rawAssets": 10
+      },
+      {
+        "targetId": "band10",
+        "binSha256": "7f51280a116b1c8879f666b585c083aacb70d90ea143608bd7a19c4c457af0a3",
+        "files": 174,
+        "pngs": 168,
+        "numericGroups": 15,
+        "glyphs": 150,
+        "rawAssets": 10
+      }
+    ],
+    "pixelComparisons": [
+      {
+        "comparison": "band8pro/sample-0-readback.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band8pro/sample-1-readback.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band8pro/sample-2-readback.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band8pro/preview-full.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band9pro/sample-0-readback.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band9pro/sample-1-readback.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band9pro/sample-2-readback.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band9pro/preview-full.png",
+        "pixels": 161280,
+        "rgbaChannels": 645120,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band10/sample-0-readback.png",
+        "pixels": 110240,
+        "rgbaChannels": 440960,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band10/sample-1-readback.png",
+        "pixels": 110240,
+        "rgbaChannels": 440960,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band10/sample-2-readback.png",
+        "pixels": 110240,
+        "rgbaChannels": 440960,
+        "maxChannelError": 0,
+        "tolerance": 2
+      },
+      {
+        "comparison": "band10/preview-full.png",
+        "pixels": 110240,
+        "rgbaChannels": 440960,
+        "maxChannelError": 0,
+        "tolerance": 2
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "reviewer": "glyph-ui-audit",
+      "mode": "read-only",
+      "result": "no remaining blocker",
+      "scope": "ordered-slot byte budgets in import/save/candidate/decode plans; metadata and actual bytes"
+    },
+    {
+      "reviewer": "glyph-feasibility",
+      "mode": "read-only final source review",
+      "result": "no remaining blocker",
+      "scope": "early dimension rejection, synchronous transaction acceptance, rollback and queue-finally release",
+      "remainingObservation": "A lock.close exception after acceptance may not show an editor snackbar; it still propagates to the repository caller, accepted content is retained and the IO queue releases. No injected close-fault test."
+    }
+  ],
+  "corrections": {
+    "initialFailuresRetained": true,
+    "source": "Unified ordered-slot budgets, early 512-pixel rejection before PNG inflate/native decode, under-lock synchronous document acceptance and unconditional queue release.",
+    "testFixtures": "Added legitimate background, CRC-correct ancillary PNG padding, gated teardown order, independent logical clip and stable updatedAt comparison. Final eight analyzer infos were removed with import/braces-only edits.",
+    "history": "Initial compiler/lint/fixture failure logs remain; reruns do not increase unique totals.",
+    "executionPolicy": "Direct PS1 launch was refused before test execution; commands ran as inline PowerShell without policy changes.",
+    "pythonStderr": "unittest writes normal output to stderr; actual Python exit code 0 and 45/OK are recorded."
+  },
+  "qualification": {
+    "candidateOnly": true,
+    "deviceValidated": false,
+    "targets": {
+      "band8pro": "candidate",
+      "band9pro": "candidate",
+      "band10": "candidate",
+      "band8": "diagnostic-only",
+      "band9": "disabled",
+      "band11": "disabled"
+    },
+    "hardwareValidatedTargets": []
+  },
+  "limits": [
+    "No Android build, APK, installation, publication or hardware/firmware validation.",
+    "No SDK, dependency or lockfile changes; fingerprint audit records preserved files.",
+    "File picker tests use injected desktop test providers; Android native picker behavior remains unverified.",
+    "8,000,000 decoded-image pixels is a cache/planning guard, not a total-memory or Android performance guarantee.",
+    "Synthetic multicolor digit fixtures verify pixel identity, order and alpha, not a finished visual font.",
+    "TTF import, arbitrary digit count, image units, numeric rotation, arbitrary text angles, heart/weather, AOD, animation, clicks, Lua, cloud and batch adaptation remain outside this iteration."
+  ]
+}

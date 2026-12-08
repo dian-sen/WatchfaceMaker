@@ -1,0 +1,6 @@
+﻿Analyzing maker, maker...
+
+   info - test\features\maker\maker_letter_spacing_test.dart:1252:5 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - test\features\maker\maker_letter_spacing_ui_test.dart:493:7 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+
+2 issues found.

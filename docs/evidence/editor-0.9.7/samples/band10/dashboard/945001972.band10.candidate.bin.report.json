@@ -1,0 +1,130 @@
+{
+  "schema": "watchfacemaker.bin-candidate.v1",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "target": {
+    "id": "band10",
+    "name": "小米手环 10",
+    "canvas": {
+      "width": 212,
+      "height": 520
+    },
+    "embeddedPreview": {
+      "width": 212,
+      "height": 520
+    },
+    "formatParameters": {
+      "deviceType": 466,
+      "headerFlag": 2048,
+      "styleCount": 1,
+      "compressedImages": true,
+      "listLengthExcludesTable": false
+    }
+  },
+  "candidate": {
+    "fileName": "945001972.band10.candidate.bin",
+    "sha256": "31276f65da6ff6b88ed8b17ee4a0d9d7ae2e60de6ec747fc831a74b56992092e",
+    "bytes": 459243,
+    "decodedResourceBytes": 975020,
+    "resourceSigns": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "faceId": "945001972",
+    "faceName": "信息面板",
+    "validation": "小米手环 10：文件头、固定画布/预览尺寸、定义表、资源偏移与长度、图片解码、数字数据源及边界校验通过；459243 字节；实验性候选，未真机验证。"
+  },
+  "numericWidgets": [
+    {
+      "source": "hour",
+      "x": 59,
+      "y": 90,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 21,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "minute",
+      "x": 112,
+      "y": 90,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 21,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "month",
+      "x": 80,
+      "y": 154,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 11,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "day",
+      "x": 110,
+      "y": 154,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 11,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "steps",
+      "x": 56,
+      "y": 376,
+      "align": "center",
+      "leadingZero": false,
+      "spacing": 0,
+      "digitWidth": 10,
+      "digits": 6,
+      "unitWidth": 0
+    },
+    {
+      "source": "battery",
+      "x": 156,
+      "y": 376,
+      "align": "center",
+      "leadingZero": false,
+      "spacing": 0,
+      "digitWidth": 10,
+      "digits": 3,
+      "unitWidth": 12
+    }
+  ],
+  "previewSample": {
+    "hour": 23,
+    "minute": 59,
+    "second": 59,
+    "year": 2099,
+    "month": 12,
+    "day": 31,
+    "battery": 100,
+    "steps": 999999
+  },
+  "limitations": "实验性静态 BIN；仅图片及时间（含秒）、日期、电量、步数数字控件；不含 AOD、Lua、动画和应用跳转。尚未真机验证。3.5MiB 是本软件安全预算，不是设备容量上限。",
+  "safetyBudgets": {
+    "encodedBytes": 3670016,
+    "decodedResourceBytes": 8388608,
+    "areFirmwareLimits": false
+  },
+  "installation": "Do not install. Validate on the named physical device first."
+}

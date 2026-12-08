@@ -1,0 +1,37 @@
+{
+  "version": "0.9.14+29",
+  "targeted": {
+    "jobId": "pwsh-bb011c7f3afc4e16",
+    "startedAtUtc": "2026-12-04T03:28:45.968Z",
+    "finishedAtUtc": "2026-12-04T03:30:24.400Z",
+    "exitCode": 0,
+    "flutter": {
+      "passed": 48,
+      "skipped": 0,
+      "failed": 0,
+      "modelCases": 28,
+      "uiCases": 20
+    },
+    "log": "rotation-targeted-current.utf8.log",
+    "formatLog": "format-before-targeted-current.utf8.log",
+    "formatFiles": 84,
+    "formatChangedFiles": 1,
+    "changedByFormatter": [
+      "test/features/maker/maker_text_rotation_test.dart"
+    ]
+  },
+  "executionNotes": [
+    {
+      "jobId": "pwsh-4b573748adc64218",
+      "exitCode": 1,
+      "stage": "runner load, before test execution",
+      "error": "run_verification.ps1 cannot be loaded because running scripts is disabled on this system",
+      "resolution": "Execute the reviewed command body inline with the command tool; no execution-policy change",
+      "retryJobId": "pwsh-2e6ef7c1f4b4480e"
+    },
+    {
+      "issue": "Initial Tee-Object logs can be UTF-16 under Windows PowerShell",
+      "resolution": "All authoritative *-current.utf8.log files explicitly use UTF-8; older intermediate logs are retained as intermediate evidence"
+    }
+  ]
+}

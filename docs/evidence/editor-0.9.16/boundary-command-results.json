@@ -1,0 +1,75 @@
+﻿[
+    {
+        "name":  "format-boundary",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "lib/src/features/maker",
+                          "test/features/maker",
+                          "docs/evidence/editor-0.9.16/jpeg_orientation_probe_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\format-boundary.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:52:56.7456509Z",
+        "finishedAtUtc":  "2026-12-04T21:52:58.9157974Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "unit-images-boundary-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-images-boundary-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:52:58.9922556Z",
+        "finishedAtUtc":  "2026-12-04T21:53:15.4520363Z",
+        "exitCode":  1
+    },
+    {
+        "name":  "unit-ui-final2-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-ui-final2-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:53:15.4620083Z",
+        "finishedAtUtc":  "2026-12-04T21:54:15.2957722Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "analyze-boundary-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "analyze",
+                          "--no-pub",
+                          "lib/src/features/maker",
+                          "test/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\analyze-boundary-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:54:15.3058735Z",
+        "finishedAtUtc":  "2026-12-04T21:54:27.1799602Z",
+        "exitCode":  1
+    },
+    {
+        "name":  "format-boundary-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "--output=none",
+                          "--set-exit-if-changed",
+                          "lib/src/features/maker",
+                          "test/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\format-boundary-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:54:27.1879426Z",
+        "finishedAtUtc":  "2026-12-04T21:54:29.2436947Z",
+        "exitCode":  0
+    }
+]

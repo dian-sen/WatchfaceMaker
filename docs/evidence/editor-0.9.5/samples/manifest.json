@@ -1,0 +1,175 @@
+{
+  "schema": "watchfacemaker.seconds-samples.manifest.v1",
+  "version": "0.9.5+20",
+  "validationDate": "2026-11-30",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "installation": "Research samples only; do not install. Physical-device validation is still required.",
+  "previewSecond": 8,
+  "previewStates": [
+    0,
+    8,
+    9,
+    58,
+    59
+  ],
+  "verification": {
+    "flutterPassed": 255,
+    "flutterSkipped": 4,
+    "flutterFailed": 0,
+    "pythonPassed": 22,
+    "makerAnalyzerIssues": 0
+  },
+  "files": [
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin",
+      "bytes": 315313,
+      "sha256": "cf84ee48c3ddb1c9511025000381ae0c6e1e07bb0fa4b1a762dd0e79c01e0ad7"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.embedded.png",
+      "bytes": 4308,
+      "sha256": "3536a2034c00ffbee129d387b9c17d686da6e9fa1032e2a21e9015892e2e5c30"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.preview.png",
+      "bytes": 3724,
+      "sha256": "043053ed8c3ee2a29454ec72d43f09b79fa977404f39a76f65ee64b4974e0481"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.report.json",
+      "bytes": 2536,
+      "sha256": "fc55b66eb1eec74d7dab4905b12740db3b064199fae076473b0894f358310cdc"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.second-00.png",
+      "bytes": 3394,
+      "sha256": "b82bccb8f1de97b1f7124585fd789b8f6f5011054e8992dfae4e271db1c4d4db"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.second-08.png",
+      "bytes": 3724,
+      "sha256": "043053ed8c3ee2a29454ec72d43f09b79fa977404f39a76f65ee64b4974e0481"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.second-09.png",
+      "bytes": 4108,
+      "sha256": "880cb8baa48ee1be5d2b131d184d2391c3bb64706f4f6e73d1cdd506116a4f35"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.second-58.png",
+      "bytes": 4089,
+      "sha256": "2253f4ac4df239e368f46062de7e44211cd25f2b3141104ab2b9a52cebce56d9"
+    },
+    {
+      "path": "band8pro/212954840.band8pro.candidate.bin.second-59.png",
+      "bytes": 4313,
+      "sha256": "a642868925fcd34b2e0a611d5cdbac2eb6f2332818e2636379c0d1c8d6245756"
+    },
+    {
+      "path": "band8pro/sample.project.json",
+      "bytes": 2248,
+      "sha256": "8553bc1942d9e63209b71e965e81fe1ee9201abef494f14308f2b1e8b91fd204"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin",
+      "bytes": 315313,
+      "sha256": "61fcd6f035b71f5dedf95e5859ad272b186ca935cb25eeac5626c31410a55a57"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.embedded.png",
+      "bytes": 4308,
+      "sha256": "3536a2034c00ffbee129d387b9c17d686da6e9fa1032e2a21e9015892e2e5c30"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.preview.png",
+      "bytes": 3724,
+      "sha256": "043053ed8c3ee2a29454ec72d43f09b79fa977404f39a76f65ee64b4974e0481"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.report.json",
+      "bytes": 2536,
+      "sha256": "7a1afe1b262bf2b7e60e0ef9fab651dd024153990b3fc8164518dcaa2c6282e5"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.second-00.png",
+      "bytes": 3394,
+      "sha256": "b82bccb8f1de97b1f7124585fd789b8f6f5011054e8992dfae4e271db1c4d4db"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.second-08.png",
+      "bytes": 3724,
+      "sha256": "043053ed8c3ee2a29454ec72d43f09b79fa977404f39a76f65ee64b4974e0481"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.second-09.png",
+      "bytes": 4108,
+      "sha256": "880cb8baa48ee1be5d2b131d184d2391c3bb64706f4f6e73d1cdd506116a4f35"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.second-58.png",
+      "bytes": 4089,
+      "sha256": "2253f4ac4df239e368f46062de7e44211cd25f2b3141104ab2b9a52cebce56d9"
+    },
+    {
+      "path": "band9pro/485229572.band9pro.candidate.bin.second-59.png",
+      "bytes": 4313,
+      "sha256": "a642868925fcd34b2e0a611d5cdbac2eb6f2332818e2636379c0d1c8d6245756"
+    },
+    {
+      "path": "band9pro/sample.project.json",
+      "bytes": 2248,
+      "sha256": "ac4651241fa7944cf343c82ff66a073efd914a8efe23fb472927444dc865bebf"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin",
+      "bytes": 453711,
+      "sha256": "b4fd5f8bc0519816661f68e76c5fe73a0cb4b080f32efce2a5587a5fd72d8bc8"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.embedded.png",
+      "bytes": 3595,
+      "sha256": "f914a78b02fa8f10f3bab642ab4ac2c8cbe9c9c77981217a0a8c5d5669cbd710"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.preview.png",
+      "bytes": 3595,
+      "sha256": "f914a78b02fa8f10f3bab642ab4ac2c8cbe9c9c77981217a0a8c5d5669cbd710"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.report.json",
+      "bytes": 2524,
+      "sha256": "741e1022985009b65cac4163db3015d06127c47e96df0cd7845419bff8d645c8"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.second-00.png",
+      "bytes": 3270,
+      "sha256": "95a2aa15b7adb22d0fa2c062ff800b772c5a717537f2d7b0bb262cb73f4a1468"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.second-08.png",
+      "bytes": 3595,
+      "sha256": "f914a78b02fa8f10f3bab642ab4ac2c8cbe9c9c77981217a0a8c5d5669cbd710"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.second-09.png",
+      "bytes": 3981,
+      "sha256": "b1bc628100c8fb3fa72bc73bfbbcbded2aa98bb266e97256ef4f49f2322b2019"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.second-58.png",
+      "bytes": 3958,
+      "sha256": "ccc52b9ec90c34a38e32048a4e53981fe19f50a00f63c5fe40e3167c873c7824"
+    },
+    {
+      "path": "band10/183628806.band10.candidate.bin.second-59.png",
+      "bytes": 4178,
+      "sha256": "1533e8e4307f387becd5e9be5b2fcbc75d2c21be7ac5390f9c3a8527f77a7727"
+    },
+    {
+      "path": "band10/sample.project.json",
+      "bytes": 2243,
+      "sha256": "062326425fd70d8c1f98e480c75fe721b470dde23fe5241a93d773ecf69f9490"
+    }
+  ]
+}

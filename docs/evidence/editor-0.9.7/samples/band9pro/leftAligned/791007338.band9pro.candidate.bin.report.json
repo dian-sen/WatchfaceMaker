@@ -1,0 +1,106 @@
+{
+  "schema": "watchfacemaker.bin-candidate.v1",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "target": {
+    "id": "band9pro",
+    "name": "小米手环 9 Pro",
+    "canvas": {
+      "width": 336,
+      "height": 480
+    },
+    "embeddedPreview": {
+      "width": 230,
+      "height": 328
+    },
+    "formatParameters": {
+      "deviceType": 367,
+      "headerFlag": 2048,
+      "styleCount": 1,
+      "compressedImages": true,
+      "listLengthExcludesTable": true
+    }
+  },
+  "candidate": {
+    "fileName": "791007338.band9pro.candidate.bin",
+    "sha256": "98237513a56eae2176b1e6a02d5522cfb46924225ed7f95e27bcf00b34cfe42d",
+    "bytes": 321877,
+    "decodedResourceBytes": 1146348,
+    "resourceSigns": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "faceId": "791007338",
+    "faceName": "左对齐排版",
+    "validation": "小米手环 9 Pro：文件头、固定画布/预览尺寸、定义表、资源偏移与长度、图片解码、数字数据源及边界校验通过；321877 字节；实验性候选，未真机验证。"
+  },
+  "numericWidgets": [
+    {
+      "source": "hour",
+      "x": 12,
+      "y": 140,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 31,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "minute",
+      "x": 90,
+      "y": 140,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 31,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "month",
+      "x": 12,
+      "y": 213,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 13,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "day",
+      "x": 48,
+      "y": 213,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 13,
+      "digits": 2,
+      "unitWidth": 0
+    }
+  ],
+  "previewSample": {
+    "hour": 23,
+    "minute": 59,
+    "second": 59,
+    "year": 2099,
+    "month": 12,
+    "day": 31,
+    "battery": 100,
+    "steps": 999999
+  },
+  "limitations": "实验性静态 BIN；仅图片及时间（含秒）、日期、电量、步数数字控件；不含 AOD、Lua、动画和应用跳转。尚未真机验证。3.5MiB 是本软件安全预算，不是设备容量上限。",
+  "safetyBudgets": {
+    "encodedBytes": 3670016,
+    "decodedResourceBytes": 8388608,
+    "areFirmwareLimits": false
+  },
+  "installation": "Do not install. Validate on the named physical device first."
+}

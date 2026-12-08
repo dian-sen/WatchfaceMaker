@@ -16,6 +16,7 @@ abstract final class NativeSources {
   static const values = <String, NativeSourceDefinition>{
     'hour': NativeSourceDefinition('0811', 2, 23),
     'minute': NativeSourceDefinition('1011', 2, 59),
+    'second': NativeSourceDefinition('1811', 2, 59),
     'year': NativeSourceDefinition('0812', 4, 9999),
     'month': NativeSourceDefinition('1012', 2, 12),
     'day': NativeSourceDefinition('1812', 2, 31),

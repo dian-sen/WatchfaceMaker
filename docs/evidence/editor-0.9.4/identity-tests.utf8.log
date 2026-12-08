@@ -1,0 +1,10 @@
+test_accepts_expected_identity (verify_maker_identity_test.MakerIdentityTest.test_accepts_expected_identity) ... ok
+test_rejects_previous_release (verify_maker_identity_test.MakerIdentityTest.test_rejects_previous_release) ... ok
+test_rejects_unexpected_version_code (verify_maker_identity_test.MakerIdentityTest.test_rejects_unexpected_version_code) ... ok
+test_rejects_unexpected_version_name (verify_maker_identity_test.MakerIdentityTest.test_rejects_unexpected_version_name) ... ok
+test_rejects_watchface_studio_identity (verify_maker_identity_test.MakerIdentityTest.test_rejects_watchface_studio_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

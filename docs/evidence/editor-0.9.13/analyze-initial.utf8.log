@@ -1,0 +1,12 @@
+﻿Analyzing 2 items...                                            
+
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_number_options_test.dart:1506:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_number_options_test.dart:1979:5 - curly_braces_in_flow_control_structures
+
+flutter.bat : 2 issues found. (ran in 69.0s)
+At line:1 char:2055
++ ... STEXITCODE; & $flutter analyze --no-pub lib/src/features/maker test/f ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2 issues found. (ran in 69.0s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -1,0 +1,275 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.13+28",
+  "date": "2026-12-04",
+  "feature": "Battery/steps leading-zero and text units; component opacity and safe shared style-slider transactions",
+  "environment": {
+    "platform": "Windows",
+    "flutter": "3.47.9",
+    "dart": "3.13.7",
+    "flutterExecutable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+    "dartExecutable": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+    "pythonExecutable": "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+    "pubCache": "D:/WatchfaceTools/pub-cache"
+  },
+  "scope": {
+    "makerNonUiFiles": 33,
+    "relatedFiles": 8,
+    "nonUiInputs": [
+      "test/device/core/watchface_install_payload_test.dart",
+      "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+      "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+      "test/features/maker/asset_image_rasterizer_test.dart",
+      "test/features/maker/band9pro_candidate_research_test.dart",
+      "test/features/maker/band9pro_private_fixture_test.dart",
+      "test/features/maker/maker_alignment_bin_test.dart",
+      "test/features/maker/maker_alignment_test.dart",
+      "test/features/maker/maker_bin_compiler_test.dart",
+      "test/features/maker/maker_bin_export_service_test.dart",
+      "test/features/maker/maker_compiler_test.dart",
+      "test/features/maker/maker_crop_test.dart",
+      "test/features/maker/maker_diagnostics_test.dart",
+      "test/features/maker/maker_digit_spacing_test.dart",
+      "test/features/maker/maker_domain_test.dart",
+      "test/features/maker/maker_export_capability_test.dart",
+      "test/features/maker/maker_layer_operations_test.dart",
+      "test/features/maker/maker_layer_rendering_test.dart",
+      "test/features/maker/maker_letter_spacing_test.dart",
+      "test/features/maker/maker_number_options_test.dart",
+      "test/features/maker/maker_project_adaptation_test.dart",
+      "test/features/maker/maker_project_duplicate_test.dart",
+      "test/features/maker/maker_project_rasterizer_test.dart",
+      "test/features/maker/maker_project_restore_test.dart",
+      "test/features/maker/maker_render_consistency_test.dart",
+      "test/features/maker/maker_scene_geometry_test.dart",
+      "test/features/maker/maker_scene_rasterizer_test.dart",
+      "test/features/maker/maker_seconds_test.dart",
+      "test/features/maker/maker_templates_test.dart",
+      "test/features/maker/native_candidate_compiler_test.dart",
+      "test/features/maker/native_candidate_preflight_test.dart",
+      "test/features/maker/native_minimal_clock_test.dart",
+      "test/features/maker/native_scene_compiler_test.dart",
+      "test/features/maker/native_scene_renderer_test.dart",
+      "test/features/maker/smart_band_image_codec_test.dart",
+      "test/features/maker/smart_band_image_codec_vectors_test.dart",
+      "test/features/resources/services/research_watchface_install_guard_test.dart",
+      "test/features/resources/services/resource_payload_analyzer_test.dart",
+      "test/features/resources/services/watchface_queue_target_test.dart"
+    ],
+    "makerUiFiles": [
+      "test/features/maker/maker_adaptation_ui_test.dart",
+      "test/features/maker/maker_digit_spacing_ui_test.dart",
+      "test/features/maker/maker_letter_spacing_ui_test.dart",
+      "test/features/maker/maker_number_options_ui_test.dart",
+      "test/features/maker/maker_snap_interruption_ui_test.dart",
+      "test/features/maker/maker_snap_ui_test.dart",
+      "test/features/maker/maker_ui_test.dart"
+    ],
+    "wholeInheritedRepository": false,
+    "androidBuild": false,
+    "installation": false,
+    "publication": false
+  },
+  "flutter": {
+    "passed": 637,
+    "skipped": 4,
+    "failed": 0,
+    "groups": [
+      {
+        "name": "maker-and-install-resource-non-ui",
+        "passed": 463,
+        "skipped": 3,
+        "failed": 0,
+        "log": "nonui-regression-final.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-editor-ui-shard-0-corrected",
+        "passed": 28,
+        "skipped": 1,
+        "failed": 0,
+        "log": "ui-shard-0-corrected.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-editor-ui-shard-1",
+        "passed": 29,
+        "skipped": 0,
+        "failed": 0,
+        "log": "ui-shard-1-final.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "adaptation-ui",
+        "passed": 13,
+        "skipped": 0,
+        "failed": 0,
+        "log": "adaptation-ui-final.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "gesture-spacing-and-number-options-ui",
+        "passed": 104,
+        "skipped": 0,
+        "failed": 0,
+        "log": "style-interactions-final.utf8.log",
+        "exitCode": 0
+      }
+    ],
+    "newCoverage": {
+      "modelRepositoryRasterBinCases": 31,
+      "uiCases": 28,
+      "includedInTotals": true,
+      "modelTest": "test/features/maker/maker_number_options_test.dart",
+      "uiTest": "test/features/maker/maker_number_options_ui_test.dart"
+    },
+    "skippedReasons": [
+      {
+        "tests": 2,
+        "reason": "Private historical Studio controls not configured",
+        "log": "nonui-regression-final.utf8.log",
+        "lines": [
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "tests": 1,
+        "reason": "Private Band9Pro fixture not configured",
+        "log": "nonui-regression-final.utf8.log",
+        "lines": [
+          61,
+          62
+        ]
+      },
+      {
+        "tests": 1,
+        "reason": "Optional legacy layout screenshots; MAKER_LAYOUT_EVIDENCE_DIR not configured",
+        "test": "test/features/maker/maker_ui_test.dart",
+        "line": 691
+      }
+    ],
+    "earlierAttempts": [
+      {
+        "checkResults": "check-results-final.json",
+        "aggregateExitCode": 1,
+        "failedGroup": "ui-shard-0",
+        "log": "ui-shard-0-final.utf8.log",
+        "reason": "The legacy format test tapped an off-screen ChoiceChip after controls grew. Fixture now scrolls both format chips into view and asserts hitTestable; format/undo/save expectations remain.",
+        "correction": "check-results-corrected.json",
+        "replacementLog": "ui-shard-0-corrected.utf8.log",
+        "replacementExitCode": 0
+      }
+    ]
+  },
+  "python": {
+    "passed": 45,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "python-tests-final.utf8.log"
+  },
+  "analysis": {
+    "exitCode": 0,
+    "result": "No issues found!",
+    "log": "analyze-corrected.utf8.log",
+    "paths": [
+      "lib/src/features/maker",
+      "test/features/maker"
+    ]
+  },
+  "format": {
+    "exitCode": 0,
+    "files": 82,
+    "changed": 0,
+    "log": "format-corrected.utf8.log",
+    "paths": [
+      "lib/src/features/maker",
+      "test/features/maker"
+    ]
+  },
+  "evidence": {
+    "manifest": "docs/evidence/editor-0.9.13/number-options-samples/0.9.13+28-number-options-2026-12-03T17-56-48.145149Z/manifest.json",
+    "manifestSha256": "bd7f53530f47106942f7a6585312e5a311ae883af514c150342be7830290ab5d",
+    "sampleFiles": 43,
+    "candidateBins": 3,
+    "pngs": 30,
+    "targets": [
+      "band8pro",
+      "band9pro",
+      "band10"
+    ],
+    "candidateOnly": true,
+    "deviceValidated": false,
+    "archive": {
+      "path": "docs/evidence/editor-0.9.13/watchface-maker-0.9.13-number-options-candidates.zip",
+      "bytes": 263717,
+      "sha256": "0a6d99cb271102e615f12d23ced720f8241c0ec64f181abdfae92e4db2ca0a28",
+      "entries": 43
+    },
+    "checks": {
+      "artifactSha256": true,
+      "pngCrcDecodeDimensions": true,
+      "oraclePixels": true,
+      "projectReportMetadata": true,
+      "exactArtifactSet": true,
+      "noLocalHistory": true,
+      "zipCrc": true,
+      "zipByteReadback": true
+    },
+    "generationGate": {
+      "environmentVariable": "MAKER_NUMBER_OPTIONS_EVIDENCE_DIR",
+      "testsPassed": 31,
+      "log": "number-options-model-initial.utf8.log"
+    },
+    "verifier": "verify_number_options_samples.py",
+    "archiveSummary": "number-options-archive-summary.json",
+    "note": "Actual BIN format and native fields were compiled/inspected in Flutter. Python validates artifact/PNG/report/archive integrity and does not parse BIN."
+  },
+  "reviews": [
+    {
+      "agent": "number-options-audit",
+      "scope": "Schema defaults, fixed digits, native leading-zero and unit resources, alpha and zero-width-unit alignment",
+      "result": "No remaining blocking findings after the shared minimum marker width fix",
+      "readOnly": true
+    },
+    {
+      "agent": "remaining-scope-audit",
+      "scope": "Slider ownership, stale callbacks, history and autosave with pending IO/lifecycle interrupts",
+      "result": "Reported premature commit and pending-save variants fixed; final read-only review found no remaining blocker",
+      "readOnly": true
+    }
+  ],
+  "limits": {
+    "androidBuild": false,
+    "apk": false,
+    "installation": false,
+    "publication": false,
+    "hardwareValidated": false,
+    "candidateTargets": [
+      "band8pro",
+      "band9pro",
+      "band10"
+    ],
+    "diagnosticOnlyTargets": [
+      "band8"
+    ],
+    "disabledTargets": [
+      "band9",
+      "band11"
+    ],
+    "arbitraryDigitCounts": false,
+    "hiddenZeroValue": false,
+    "unitImages": false,
+    "numericUnitConversion": false,
+    "platformFontFallback": true,
+    "notes": [
+      "Unit strings change the displayed suffix only; battery remains a percentage and steps remain a count.",
+      "Unicode/emoji fixture glyphs depend on desktop font fallback; placeholder glyphs are not Android font acceptance.",
+      "Heart rate/weather, TTF import, rotation, custom digit images, AOD, animation, click regions, Lua, cloud and batch remain incomplete."
+    ]
+  }
+}

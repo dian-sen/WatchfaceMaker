@@ -1,0 +1,171 @@
+{
+  "schema": "watchfacemaker.bin-candidate.v1",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "target": {
+    "id": "band8pro",
+    "name": "小米手环 8 Pro",
+    "canvas": {
+      "width": 336,
+      "height": 480
+    },
+    "embeddedPreview": {
+      "width": 230,
+      "height": 328
+    },
+    "formatParameters": {
+      "deviceType": 11,
+      "headerFlag": 2048,
+      "styleCount": 1,
+      "compressedImages": true,
+      "listLengthExcludesTable": false
+    }
+  },
+  "candidate": {
+    "fileName": "505886034.band8pro.candidate.bin",
+    "sha256": "19d5bcd39536568f93a0d68736f27bc49b4661236184f4572c83c96d4af1cbd9",
+    "bytes": 323924,
+    "decodedResourceBytes": 1152040,
+    "resourceSigns": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "faceId": "505886034",
+    "faceName": "Letter spacing",
+    "validation": "小米手环 8 Pro：文件头、固定画布/预览尺寸、定义表、资源偏移与长度、图片解码、数字数据源及边界校验通过；323924 字节；实验性候选，未真机验证。"
+  },
+  "numericWidgets": [
+    {
+      "source": "hour",
+      "x": 12,
+      "y": 228,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "minute",
+      "x": 34,
+      "y": 228,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "second",
+      "x": 56,
+      "y": 228,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "year",
+      "x": 12,
+      "y": 268,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 4,
+      "unitWidth": 0
+    },
+    {
+      "source": "month",
+      "x": 53,
+      "y": 268,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "day",
+      "x": 76,
+      "y": 268,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 2,
+      "unitWidth": 0
+    },
+    {
+      "source": "battery",
+      "x": 12,
+      "y": 308,
+      "align": "left",
+      "leadingZero": false,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 3,
+      "unitWidth": 12
+    },
+    {
+      "source": "steps",
+      "x": 12,
+      "y": 348,
+      "align": "left",
+      "leadingZero": false,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 6,
+      "unitWidth": 0
+    },
+    {
+      "source": "second",
+      "x": 12,
+      "y": 388,
+      "align": "left",
+      "leadingZero": true,
+      "spacing": 0,
+      "digitWidth": 9,
+      "digits": 2,
+      "unitWidth": 0
+    }
+  ],
+  "previewSample": {
+    "hour": 9,
+    "minute": 8,
+    "second": 7,
+    "year": 2026,
+    "month": 12,
+    "day": 31,
+    "battery": 86,
+    "steps": 6280
+  },
+  "limitations": "实验性静态 BIN；仅图片及时间（含秒）、日期、电量、步数数字控件；不含 AOD、Lua、动画和应用跳转。尚未真机验证。3.5MiB 是本软件安全预算，不是设备容量上限。",
+  "safetyBudgets": {
+    "encodedBytes": 3670016,
+    "decodedResourceBytes": 8388608,
+    "areFirmwareLimits": false
+  },
+  "installation": "Do not install. Validate on the named physical device first."
+}

@@ -1,0 +1,28 @@
+﻿{
+  "schema": "watchfacemaker.number-options-archive-summary.v1",
+  "version": "0.9.13+28",
+  "sampleDirectory": "docs/evidence/editor-0.9.13/number-options-samples/0.9.13+28-number-options-2026-12-03T17-56-48.145149Z",
+  "manifestSha256": "bd7f53530f47106942f7a6585312e5a311ae883af514c150342be7830290ab5d",
+  "files": 43,
+  "candidateBins": 3,
+  "pngs": 30,
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "checks": {
+    "artifactSha256": true,
+    "pngCrcDecodeDimensions": true,
+    "oraclePixels": true,
+    "projectReportMetadata": true,
+    "exactArtifactSet": true,
+    "noLocalHistory": true,
+    "zipCrc": true,
+    "zipByteReadback": true
+  },
+  "binaryFormatEvidence": "31-case Flutter suite with actual BIN inspection; this script does not parse BIN",
+  "archive": {
+    "path": "docs/evidence/editor-0.9.13/watchface-maker-0.9.13-number-options-candidates.zip",
+    "bytes": 263717,
+    "sha256": "0a6d99cb271102e615f12d23ced720f8241c0ec64f181abdfae92e4db2ca0a28",
+    "entries": 43
+  }
+}

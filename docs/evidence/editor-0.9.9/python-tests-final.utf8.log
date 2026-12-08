@@ -1,0 +1,95 @@
+﻿python.exe : test_duplicate_definitions_and_out_of_range_table_rejected (audit_n67_runtime_test.AuditN67RuntimeTests.te
+st_duplicate_definitions_and_out_of_range_table_rejected) ... ok
+At line:1 char:129
++ ... ew($false); & 'C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-r ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_duplicate_...ejected) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_invalid_header_face_budget_and_truncated_tables_rejected (audit_n67_runtime_test.AuditN67RuntimeTests.test_invalid
+_header_face_budget_and_truncated_tables_rejected) ... ok
+test_partial_name_sentinel_must_not_dereference_arbitrary_pointer (audit_n67_runtime_test.AuditN67RuntimeTests.test_par
+tial_name_sentinel_must_not_dereference_arbitrary_pointer) ... ok
+test_restricted_fixture_id_is_reported_without_install_certification (audit_n67_runtime_test.AuditN67RuntimeTests.test_
+restricted_fixture_id_is_reported_without_install_certification) ... ok
+test_twelve_digit_id_version_and_name_record_extent_are_reported (audit_n67_runtime_test.AuditN67RuntimeTests.test_twel
+ve_digit_id_version_and_name_record_extent_are_reported) ... ok
+test_duplicate_ids_rejected (audit_native_clock_test.ClockAuditTest.test_duplicate_ids_rejected) ... ok
+test_invalid_magic_and_face_count_rejected (audit_native_clock_test.ClockAuditTest.test_invalid_magic_and_face_count_re
+jected) ... ok
+test_out_of_bounds_definition_rejected (audit_native_clock_test.ClockAuditTest.test_out_of_bounds_definition_rejected) 
+... ok
+test_sparse_definition_ids_are_not_slots (audit_native_clock_test.ClockAuditTest.test_sparse_definition_ids_are_not_slo
+ts) ... ok
+test_does_not_overwrite_archive_or_manifest (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_doe
+s_not_overwrite_archive_or_manifest) ... ok
+test_rejects_alias_project_id (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_alias_pro
+ject_id) ... ok
+test_rejects_candidate_tampering (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_candid
+ate_tampering) ... ok
+test_rejects_disabled_or_wrong_target (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_d
+isabled_or_wrong_target) ... ok
+test_rejects_embedded_asset_tampering (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_e
+mbedded_asset_tampering) ... ok
+test_rejects_engineering_zip_asset_tampering (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_re
+jects_engineering_zip_asset_tampering) ... ok
+test_rejects_engineering_zip_traversal (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_
+engineering_zip_traversal) ... ok
+test_rejects_geometry_change_and_strict_negative_boundary (package_maker_adaptation_samples_test.AdaptationSamplePackag
+eTest.test_rejects_geometry_change_and_strict_negative_boundary) ... ok
+test_rejects_hardware_validation_claim (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_
+hardware_validation_claim) ... ok
+test_rejects_local_history (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_local_histor
+y) ... ok
+test_rejects_missing_numeric_source (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_mis
+sing_numeric_source) ... ok
+test_rejects_missing_target (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_missing_tar
+get) ... ok
+test_rejects_non_candidate_claim (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_non_ca
+ndidate_claim) ... ok
+test_rejects_png_crc_corruption (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_png_crc
+_corruption) ... ok
+test_rejects_preview_dimensions (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_preview
+_dimensions) ... ok
+test_rejects_raw_asset_tampering (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_raw_as
+set_tampering) ... ok
+test_rejects_raw_portable_mismatch (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_raw_
+portable_mismatch) ... ok
+test_rejects_truncated_png (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_truncated_pn
+g) ... ok
+test_rejects_unexpected_raw_empty_directory (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rej
+ects_unexpected_raw_empty_directory) ... ok
+test_rejects_unexpected_target_file (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_une
+xpected_target_file) ... ok
+test_rejects_unsafe_candidate_filename (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_
+unsafe_candidate_filename) ... ok
+test_rejects_unused_image_font_scaling (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_rejects_
+unused_image_font_scaling) ... ok
+test_verified_archive_round_trip (package_maker_adaptation_samples_test.AdaptationSamplePackageTest.test_verified_archi
+ve_round_trip) ... ok
+test_extra_abi_is_rejected_even_if_flutter_is_arm64 (verify_apk_abi_test.ApkAbiTest.test_extra_abi_is_rejected_even_if_
+flutter_is_arm64) ... ok
+test_jit_debug_and_aot_release_have_distinct_requirements (verify_apk_abi_test.ApkAbiTest.test_jit_debug_and_aot_releas
+e_have_distinct_requirements) ... ok
+test_wrong_elf_under_correct_directory_is_rejected (verify_apk_abi_test.ApkAbiTest.test_wrong_elf_under_correct_directo
+ry_is_rejected) ... ok
+test_accepts_expected_identity (verify_maker_identity_test.MakerIdentityTest.test_accepts_expected_identity) ... ok
+test_rejects_previous_release (verify_maker_identity_test.MakerIdentityTest.test_rejects_previous_release) ... ok
+test_rejects_unexpected_version_code (verify_maker_identity_test.MakerIdentityTest.test_rejects_unexpected_version_code
+) ... ok
+test_rejects_unexpected_version_name (verify_maker_identity_test.MakerIdentityTest.test_rejects_unexpected_version_name
+) ... ok
+test_rejects_watchface_studio_identity (verify_maker_identity_test.MakerIdentityTest.test_rejects_watchface_studio_iden
+tity) ... ok
+test_accepts_pinned_v2 (verify_maker_test_signature_test.MakerSignatureTest.test_accepts_pinned_v2) ... ok
+test_rejects_changed_certificate (verify_maker_test_signature_test.MakerSignatureTest.test_rejects_changed_certificate)
+ ... ok
+test_rejects_invalid_pin (verify_maker_test_signature_test.MakerSignatureTest.test_rejects_invalid_pin) ... ok
+test_rejects_missing_v2 (verify_maker_test_signature_test.MakerSignatureTest.test_rejects_missing_v2) ... ok
+test_rejects_multiple_signers (verify_maker_test_signature_test.MakerSignatureTest.test_rejects_multiple_signers) ... o
+k
+
+----------------------------------------------------------------------
+Ran 45 tests in 5.683s
+
+OK

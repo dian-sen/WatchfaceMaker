@@ -1,0 +1,404 @@
+{
+  "schema": "watchfacemaker.release-audit.v1",
+  "version": "0.9.14+29",
+  "documents": [
+    "README.md",
+    "docs/editor-0.9.14.md",
+    "docs/maker-feature-status.md",
+    "docs/android-maker-implementation.md",
+    "docs/watchface-maker-product-plan.md",
+    "docs/editor-comparison-and-repairs.md",
+    "docs/maker-reference-feature-matrix.md",
+    "docs/evidence/editor-0.9.14/README.md"
+  ],
+  "localLinks": 219,
+  "anchors": 10,
+  "brokenLinks": [],
+  "preservedFiles": {
+    "pubspec.lock": {
+      "bytes": 57505,
+      "sha256": "8a2c7a961e2f91b8dc08195f6faca8f5846361ded9e033b9175d54465975ccd0"
+    },
+    "docs/evidence/editor-0.9.13/watchface-maker-0.9.13-number-options-candidates.zip": {
+      "bytes": 263717,
+      "sha256": "0a6d99cb271102e615f12d23ced720f8241c0ec64f181abdfae92e4db2ca0a28"
+    },
+    "docs/evidence/editor-0.9.13/number-options-samples/0.9.13+28-number-options-2026-12-03T17-56-48.145149Z/manifest.json": {
+      "bytes": 16683,
+      "sha256": "bd7f53530f47106942f7a6585312e5a311ae883af514c150342be7830290ab5d"
+    }
+  },
+  "dartSdkVersionFile": {
+    "path": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/version",
+    "bytes": 8,
+    "sha256": "5b66c9e6b5551aec6443a157a44417f1ff5136114c8a1fc608a44a568a0ee0f3"
+  },
+  "sourceAndTestFiles": 84,
+  "sourceSha256": {
+    "lib/src/features/maker/compiler/asset_image_rasterizer.dart": {
+      "bytes": 10399,
+      "sha256": "69c2e8f14ae9fa296c8714686d5cd42a4b6a480268b1ee7386e3d51e2c5b3e6a"
+    },
+    "lib/src/features/maker/compiler/maker_bin_compiler.dart": {
+      "bytes": 24220,
+      "sha256": "ba1d086883e9078ead1fc189a7dda574b2207442e69606a02e86e0c8e1f4694f"
+    },
+    "lib/src/features/maker/compiler/maker_bin_export_service.dart": {
+      "bytes": 5373,
+      "sha256": "0f7a5c8e263e383b2d7ee66d7f906fd5338987ff613aa838b3a8c9705c5eec5c"
+    },
+    "lib/src/features/maker/compiler/maker_bin_target.dart": {
+      "bytes": 4804,
+      "sha256": "9f9b6d0b74b78181a645b6254ccbd0d6ec014526e770e49b42ea872061450963"
+    },
+    "lib/src/features/maker/compiler/maker_export_capability.dart": {
+      "bytes": 1557,
+      "sha256": "19d6ff9541413e7a17e8aadd91b568094293062a6c0dd14c7a2f0e89204e255a"
+    },
+    "lib/src/features/maker/compiler/maker_native_compiler.dart": {
+      "bytes": 4414,
+      "sha256": "6316ccf4e93203615d078c30abc1068fa739b29ca24e7bbbb2596f81f27506fb"
+    },
+    "lib/src/features/maker/compiler/maker_project_rasterizer.dart": {
+      "bytes": 6908,
+      "sha256": "d32c1caa922c1076d28d4c9b0871bcc9dda1660fad17f5e3dc7f45984cd35124"
+    },
+    "lib/src/features/maker/compiler/maker_project_scene_adapter.dart": {
+      "bytes": 11205,
+      "sha256": "4a672eaa7168c12df77c0da50de36e6b7b918e2aa15390ea7167f1c3a8cae986"
+    },
+    "lib/src/features/maker/compiler/maker_scene_rasterizer.dart": {
+      "bytes": 6851,
+      "sha256": "089a88ec3201641e1250f439880f61eb34ae1473e5cfc912de15f082c2b15863"
+    },
+    "lib/src/features/maker/compiler/native_candidate_compiler.dart": {
+      "bytes": 7523,
+      "sha256": "053a892f193b496bdc3ea6b601f59d3769380b51c64d7ef08b9cd430e78c5aba"
+    },
+    "lib/src/features/maker/compiler/native_candidate_inspector.dart": {
+      "bytes": 15252,
+      "sha256": "56752d534c0659c726ed32ff506dbf6f30afcc953faa75f2eb6c6103d039f865"
+    },
+    "lib/src/features/maker/compiler/native_candidate_preflight.dart": {
+      "bytes": 2644,
+      "sha256": "dfcf9f724965a2aedfa120d9667fa94303b3b8a2fe660e0f8396a77e22695579"
+    },
+    "lib/src/features/maker/compiler/native_face_input.dart": {
+      "bytes": 6494,
+      "sha256": "7cab6ea28a3b87404b5dc3355ac12388d73670bf6c6c09085800abf49851af08"
+    },
+    "lib/src/features/maker/compiler/native_face_inspector.dart": {
+      "bytes": 10535,
+      "sha256": "c1e655c48da91e6a81df342c57cdd5f4478b29e1b30a8e62bb8d7b0393a4dc4d"
+    },
+    "lib/src/features/maker/compiler/native_scene_compiler.dart": {
+      "bytes": 5468,
+      "sha256": "0e7f6968e5bc284b7dee363e7e3b1f8dbadc0955ce27b9474c64e4a82c601f73"
+    },
+    "lib/src/features/maker/compiler/native_scene_input.dart": {
+      "bytes": 5848,
+      "sha256": "879b19e8f21f750545f8706364d351fab5f9f57df6beb86eb3e29291792a7f52"
+    },
+    "lib/src/features/maker/compiler/native_scene_inspector.dart": {
+      "bytes": 13182,
+      "sha256": "92f4b55330438758da53fa239501895d24c222811f8ff572ec0ded87010ffe3c"
+    },
+    "lib/src/features/maker/compiler/native_scene_renderer.dart": {
+      "bytes": 6032,
+      "sha256": "19a3b6f58125b08706366d6036ce1b97081e6be07c21fb3e6bb1db2002387400"
+    },
+    "lib/src/features/maker/compiler/smart_band_image_codec.dart": {
+      "bytes": 16520,
+      "sha256": "99529ac268d8b96533d7d564de9d568474f485370e5e0ea10c06afc5a8484d12"
+    },
+    "lib/src/features/maker/data/maker_project_codec.dart": {
+      "bytes": 18292,
+      "sha256": "0c8e9c465249ce383b66ea32f45361a075b6682911e8645910dea93ed4ab30a2"
+    },
+    "lib/src/features/maker/data/maker_project_history.dart": {
+      "bytes": 3835,
+      "sha256": "56d8fee1b380f7721c9d080307d4953e60427463cfa1b9e44ce02d013b869d82"
+    },
+    "lib/src/features/maker/data/maker_project_repository.dart": {
+      "bytes": 19656,
+      "sha256": "e7769f4b44c01fb6f086b4979e3c44ac53f2171e303e34c4b133868acfa1c410"
+    },
+    "lib/src/features/maker/domain/maker_diagnostics.dart": {
+      "bytes": 3895,
+      "sha256": "ef374059889c8d1ebcfa3bd30a1303190b15bd3e0bad654aef30334abf940dce"
+    },
+    "lib/src/features/maker/domain/maker_domain.dart": {
+      "bytes": 2334,
+      "sha256": "36c1faae306152ff4e0e57f8651f6277b68562d73cbedc33b4b5b740d796e768"
+    },
+    "lib/src/features/maker/domain/maker_image_crop.dart": {
+      "bytes": 1747,
+      "sha256": "a8d55f0b43dc037dccd6d4b034cd50c32eba2dd409b55e3e2d01e2d1138d82d9"
+    },
+    "lib/src/features/maker/domain/maker_models.dart": {
+      "bytes": 19567,
+      "sha256": "fa8b5e639182461d7adab75b1cbbc8e1df899a95675749ec70b4959fde6c7222"
+    },
+    "lib/src/features/maker/domain/project_history.dart": {
+      "bytes": 1566,
+      "sha256": "a77ec1f9cb893572eb93fe3f10c7f2959de9702172fa0a330ab6babb937de9b6"
+    },
+    "lib/src/features/maker/domain/watchface_project.dart": {
+      "bytes": 19108,
+      "sha256": "eed418501dccbca2a06240139177cbe24db1b30e3074612262f18a36abd0ba94"
+    },
+    "lib/src/features/maker/presentation/maker_adapt_project_sheet.dart": {
+      "bytes": 10413,
+      "sha256": "c2a04500c992eb7a7499ef82ac66a19b7622ade069a3dddfc47e1bd4d21847f5"
+    },
+    "lib/src/features/maker/presentation/maker_bin_export_page.dart": {
+      "bytes": 7509,
+      "sha256": "610cffe38d978d91ff50d1981aa904e59b1e8059baeabcd5cc3bc05d329a51cd"
+    },
+    "lib/src/features/maker/presentation/maker_canvas.dart": {
+      "bytes": 18084,
+      "sha256": "2b6bc0f50ffde931473315a9c5e7b79ed49e0b97d6a0e8fe7cacb2c4c076b2c8"
+    },
+    "lib/src/features/maker/presentation/maker_crop_page.dart": {
+      "bytes": 5153,
+      "sha256": "ab5cae3ecca918e7952e13f0d15dca6ff93919b7d4797e36196b2601b1863e18"
+    },
+    "lib/src/features/maker/presentation/maker_editor_diagnostics.dart": {
+      "bytes": 5618,
+      "sha256": "e36206eb899f44b6aebb08973a3ae0bcf6f124b228e069e14d30f150392b960f"
+    },
+    "lib/src/features/maker/presentation/maker_editor_page.dart": {
+      "bytes": 77469,
+      "sha256": "4a347c275753ed91805dc8e87b81035414ac4b8b121bf63c5d8079f3f14a8548"
+    },
+    "lib/src/features/maker/presentation/maker_fonts.dart": {
+      "bytes": 730,
+      "sha256": "6960d2b22a1daa29d85bc19786b0010708129940872012a95c1cfdd18d38dc16"
+    },
+    "lib/src/features/maker/presentation/maker_home_page.dart": {
+      "bytes": 23077,
+      "sha256": "dafa58163f94e05d851e9ade1637710f42bbbf69d0310207ce49914232b3c5b9"
+    },
+    "lib/src/features/maker/presentation/maker_image_painter.dart": {
+      "bytes": 900,
+      "sha256": "831e1ea696c732c610c863ad0ea07ffb70532416794f45a82f13c2b447a25b22"
+    },
+    "lib/src/features/maker/presentation/maker_layout_dialog.dart": {
+      "bytes": 4476,
+      "sha256": "a3b477cef40f1348097d13abdb2b83e88040ea3083898dea7a1c47d00adfafd7"
+    },
+    "lib/src/features/maker/presentation/maker_preview_controls.dart": {
+      "bytes": 2232,
+      "sha256": "cd82bf02f9bc55b354bfdab155c6f4a8dc1f902a0be96c2cdef52d1349a19ba7"
+    },
+    "lib/src/features/maker/presentation/maker_preview_data.dart": {
+      "bytes": 1853,
+      "sha256": "d25237ae91cac469a36b3a4ae4e5cd942773542b3f1e9fb79ffde6ddc3c2a555"
+    },
+    "lib/src/features/maker/presentation/maker_research_preview_page.dart": {
+      "bytes": 4520,
+      "sha256": "fbd49875173a970a1c9c0bc7e3e21f76395ce38dfef47355daea3d971b8370ea"
+    },
+    "lib/src/features/maker/presentation/maker_text_metrics.dart": {
+      "bytes": 9085,
+      "sha256": "50d108d1279c944431cf5862eacd19760c4f8950b0f4fa0a43ec907199de3e56"
+    },
+    "test/features/maker/asset_image_rasterizer_test.dart": {
+      "bytes": 3706,
+      "sha256": "b1391ce3f79fff055a2090fcb4ac387f71c636588522141fc86db0933d1bfa7d"
+    },
+    "test/features/maker/band9pro_candidate_research_test.dart": {
+      "bytes": 6075,
+      "sha256": "38fa230342605200e05865ba02aa411dd9b6d94d06271544c5a6cdcb13bdc458"
+    },
+    "test/features/maker/band9pro_private_fixture_test.dart": {
+      "bytes": 4341,
+      "sha256": "249410103c3638629873c4e3f312ad514a298f187171693d36484ee2a412ea72"
+    },
+    "test/features/maker/maker_adaptation_ui_test.dart": {
+      "bytes": 28979,
+      "sha256": "05b6faf497556a28d4c4b6ebadc8d7a0eea90ac14ea1ed01997a5b54b07d95f8"
+    },
+    "test/features/maker/maker_alignment_bin_test.dart": {
+      "bytes": 11607,
+      "sha256": "1fcef22eca536e95cdbbec765fe5ec9b62c148479580d4e591ca8591972dc84b"
+    },
+    "test/features/maker/maker_alignment_test.dart": {
+      "bytes": 10330,
+      "sha256": "d9545f636c6df7250b5859cab6e7878878638ed3bf0306199fb557d26ba1b31f"
+    },
+    "test/features/maker/maker_bin_compiler_test.dart": {
+      "bytes": 25631,
+      "sha256": "47898e4ae7d22d0b56a6978916d53f24b1e8fdf98bec7a14b609a5cac60f2044"
+    },
+    "test/features/maker/maker_bin_export_service_test.dart": {
+      "bytes": 6227,
+      "sha256": "154037bf0158bbebf6b274a8908230ce79154735cd11d4fe84b14b33e739e1af"
+    },
+    "test/features/maker/maker_compiler_test.dart": {
+      "bytes": 3238,
+      "sha256": "d3c779c8af0928645eee08044c2c7e217a4822fa5d7d0946f855484e8440b785"
+    },
+    "test/features/maker/maker_crop_test.dart": {
+      "bytes": 3633,
+      "sha256": "7c834367eef9a0645285e8f8fd581ebf9c7f9ca0974a7a114fb56a2cbfb1c015"
+    },
+    "test/features/maker/maker_diagnostics_test.dart": {
+      "bytes": 13264,
+      "sha256": "3c40bd5c187a185ab36a072db86e938f1c3561b9fab41a80e51e30bf3af0956e"
+    },
+    "test/features/maker/maker_digit_spacing_test.dart": {
+      "bytes": 50354,
+      "sha256": "48be0a7b41ff62b53d1dbdbad15553e23c064c35cadaf37fd078084bbffe66c0"
+    },
+    "test/features/maker/maker_digit_spacing_ui_test.dart": {
+      "bytes": 29860,
+      "sha256": "4cdabb5e2de3b63227a3e891ab180aec8652a909a2f0b57facc20a433200f006"
+    },
+    "test/features/maker/maker_domain_test.dart": {
+      "bytes": 21175,
+      "sha256": "a2503c135d1add4c8268e8e60f2dc27eafc04979b0d260665745a7b894edfa59"
+    },
+    "test/features/maker/maker_export_capability_test.dart": {
+      "bytes": 3051,
+      "sha256": "023397c2935706a885a57ee9a4a5389d711280b966afc97f547a513afa79fb5b"
+    },
+    "test/features/maker/maker_layer_operations_test.dart": {
+      "bytes": 9716,
+      "sha256": "88341788d9ae535b2d808afb28f6b98889baa34e6ded351f27c09ae69e29a724"
+    },
+    "test/features/maker/maker_layer_rendering_test.dart": {
+      "bytes": 14273,
+      "sha256": "b4ed23f07aca174216b2bdee7c231af1297e754108490b31b84877200159b594"
+    },
+    "test/features/maker/maker_letter_spacing_test.dart": {
+      "bytes": 42627,
+      "sha256": "bde20031207cade69d9478c9a95ee2e38c0f64c8a52c2e6566c0e4f8455743a0"
+    },
+    "test/features/maker/maker_letter_spacing_ui_test.dart": {
+      "bytes": 29035,
+      "sha256": "4cf2dbc6a97b39fc57e803d30c9a51c8e3a95d391edf06ddb4e09eb51d9897e0"
+    },
+    "test/features/maker/maker_number_options_test.dart": {
+      "bytes": 68423,
+      "sha256": "a59070309c768a4788ff9389f56bb6c0e20b9795222c62045ae542a227a9df04"
+    },
+    "test/features/maker/maker_number_options_ui_test.dart": {
+      "bytes": 54557,
+      "sha256": "048837d96e5b9e485aa79b69ad70ca6eb08f41d990e3195fbdf861794cfac12e"
+    },
+    "test/features/maker/maker_project_adaptation_test.dart": {
+      "bytes": 68489,
+      "sha256": "a2b7a7afdd38ad5e5a59a9cda647d89a6d032f4e1b9639ea4d36c43a2c557732"
+    },
+    "test/features/maker/maker_project_duplicate_test.dart": {
+      "bytes": 18707,
+      "sha256": "0e14f15fb23dc43031bce8ae4a3a2fcec2b33b84b3a8e813324f2867586a7095"
+    },
+    "test/features/maker/maker_project_rasterizer_test.dart": {
+      "bytes": 2472,
+      "sha256": "81ae7d578d2b4255cf7db3c613dc67c00196673f9dfd6c42b9eeb5a1c4464f7c"
+    },
+    "test/features/maker/maker_project_restore_test.dart": {
+      "bytes": 34988,
+      "sha256": "03d8291a0f3c64031d10aabf607311e9b6c88a99b59c95c873fa99d2054cbfa8"
+    },
+    "test/features/maker/maker_render_consistency_test.dart": {
+      "bytes": 29831,
+      "sha256": "8a8cbd8614002d82597406bb00cc87e6229af7e48789d94502e8e91328a59cef"
+    },
+    "test/features/maker/maker_scene_geometry_test.dart": {
+      "bytes": 9362,
+      "sha256": "a23a2005eb0e2b94c6ba904ec3e2968b5c347a451bfaf902ccb8e4d3ef0a15bd"
+    },
+    "test/features/maker/maker_scene_rasterizer_test.dart": {
+      "bytes": 9433,
+      "sha256": "1c5c982496b1df0fc975b05c5eba470f22dab7cd47c8902275b10dda8085ed37"
+    },
+    "test/features/maker/maker_seconds_test.dart": {
+      "bytes": 10695,
+      "sha256": "3bd42166482510c6ba76d5ed40b69edd97852df07b979847695a6cb0e4712524"
+    },
+    "test/features/maker/maker_snap_interruption_ui_test.dart": {
+      "bytes": 15564,
+      "sha256": "a68eba16cb304f03f9a7b8c1354a580787cd35e00b1e9e1bffab9229af36ef33"
+    },
+    "test/features/maker/maker_snap_ui_test.dart": {
+      "bytes": 29201,
+      "sha256": "309428fabd58709d109d3255147dc58562f9a092308b63894a804423f98bb7d8"
+    },
+    "test/features/maker/maker_templates_test.dart": {
+      "bytes": 8936,
+      "sha256": "4823d711fa797d0685813a200eaa659ee3e164cb14cb9087fb8bbf5a6d9f9d7f"
+    },
+    "test/features/maker/maker_text_rotation_test.dart": {
+      "bytes": 63251,
+      "sha256": "452bf745f161248ba363b415d3fb4062a228d73a59a135736d0f05b5f8473b41"
+    },
+    "test/features/maker/maker_text_rotation_ui_test.dart": {
+      "bytes": 28154,
+      "sha256": "4aeeb2daaca0b3c911c66fbc6720d5419cd21e3e085d64c41f7308abe1e3e56a"
+    },
+    "test/features/maker/maker_ui_test.dart": {
+      "bytes": 130201,
+      "sha256": "7c3036e50df6901487dc8859ce77f7b580953c813d4ce415d6d3d754af223828"
+    },
+    "test/features/maker/native_candidate_compiler_test.dart": {
+      "bytes": 21638,
+      "sha256": "5df7aa76333760c9e438ff955c5a1d9463fe0438305f3158367b0e31e7f7b489"
+    },
+    "test/features/maker/native_candidate_preflight_test.dart": {
+      "bytes": 3808,
+      "sha256": "b1cad8b6a26083452f7dc4d4b49c1a758caf79479954e5dd9687d45663f0fe1c"
+    },
+    "test/features/maker/native_minimal_clock_test.dart": {
+      "bytes": 3678,
+      "sha256": "131ab16eac7e989b8b799266f53c674a79fd939fda7ddb67faa28ccd7094d726"
+    },
+    "test/features/maker/native_scene_compiler_test.dart": {
+      "bytes": 5361,
+      "sha256": "52d96acf31c38c0703bc7a689eb4c6f7ed9d3a877c2ff4a55a83bce3895a2299"
+    },
+    "test/features/maker/native_scene_renderer_test.dart": {
+      "bytes": 3153,
+      "sha256": "0463d1c6b2f3eeeacbae890e6503a464b67959af9d57e35fea40e98da86f8f11"
+    },
+    "test/features/maker/smart_band_image_codec_test.dart": {
+      "bytes": 2657,
+      "sha256": "144f73e3855be5ec9c765c1ea82cf91c0ef85dafe51f5249293e922b6ad08336"
+    },
+    "test/features/maker/smart_band_image_codec_vectors_test.dart": {
+      "bytes": 5345,
+      "sha256": "d70646b99cf572c31bebd7c868876e0a08c7f7dc3027ed1c115e0723ba6ce729"
+    }
+  },
+  "utf8Logs": [
+    "docs\\evidence\\editor-0.9.14\\nonui-regression-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\legacy-ui-shard-0-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\legacy-ui-shard-1-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\adaptation-ui-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\style-gesture-ui-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\text-rotation-ui-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\python-tool-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\analyze-corrected-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\format-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\format-after-lint-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\analyze-corrected-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\rotation-targeted-corrected-current.utf8.log",
+    "docs\\evidence\\editor-0.9.14\\format-current.utf8.log"
+  ],
+  "archive": {
+    "path": "docs/evidence/editor-0.9.14/watchface-maker-0.9.14-text-rotation-candidates.zip",
+    "bytes": 304283,
+    "sha256": "9b0bb34aac1964ef3dada3e2109e85a068eacc6c674bdfcb989d934a3b60fc80",
+    "entries": 77
+  },
+  "checks": {
+    "localLinksAndAnchors": true,
+    "preservedHashes": true,
+    "sdkAndLockUnchanged": true,
+    "allStagesExitZero": true,
+    "utf8LogsReadable": true,
+    "candidateArchiveHash": true
+  }
+}

@@ -1,0 +1,160 @@
+﻿[
+    {
+        "name":  "baseline-nonui-regression-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/device/core/watchface_install_payload_test.dart",
+                          "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+                          "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+                          "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+                          "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+                          "test/features/maker/asset_image_rasterizer_test.dart",
+                          "test/features/maker/band9pro_candidate_research_test.dart",
+                          "test/features/maker/band9pro_private_fixture_test.dart",
+                          "test/features/maker/maker_alignment_bin_test.dart",
+                          "test/features/maker/maker_alignment_test.dart",
+                          "test/features/maker/maker_bin_compiler_test.dart",
+                          "test/features/maker/maker_bin_export_service_test.dart",
+                          "test/features/maker/maker_compiler_test.dart",
+                          "test/features/maker/maker_crop_test.dart",
+                          "test/features/maker/maker_diagnostics_test.dart",
+                          "test/features/maker/maker_digit_spacing_test.dart",
+                          "test/features/maker/maker_domain_test.dart",
+                          "test/features/maker/maker_export_capability_test.dart",
+                          "test/features/maker/maker_layer_operations_test.dart",
+                          "test/features/maker/maker_layer_rendering_test.dart",
+                          "test/features/maker/maker_letter_spacing_test.dart",
+                          "test/features/maker/maker_number_options_test.dart",
+                          "test/features/maker/maker_project_adaptation_test.dart",
+                          "test/features/maker/maker_project_duplicate_test.dart",
+                          "test/features/maker/maker_project_rasterizer_test.dart",
+                          "test/features/maker/maker_project_restore_test.dart",
+                          "test/features/maker/maker_render_consistency_test.dart",
+                          "test/features/maker/maker_scene_geometry_test.dart",
+                          "test/features/maker/maker_scene_rasterizer_test.dart",
+                          "test/features/maker/maker_seconds_test.dart",
+                          "test/features/maker/maker_templates_test.dart",
+                          "test/features/maker/maker_text_rotation_test.dart",
+                          "test/features/maker/native_candidate_compiler_test.dart",
+                          "test/features/maker/native_candidate_preflight_test.dart",
+                          "test/features/maker/native_minimal_clock_test.dart",
+                          "test/features/maker/native_scene_compiler_test.dart",
+                          "test/features/maker/native_scene_renderer_test.dart",
+                          "test/features/maker/smart_band_image_codec_test.dart",
+                          "test/features/maker/smart_band_image_codec_vectors_test.dart",
+                          "test/features/resources/services/research_watchface_install_guard_test.dart",
+                          "test/features/resources/services/resource_payload_analyzer_test.dart",
+                          "test/features/resources/services/watchface_queue_target_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-nonui-regression-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:08:31.0724493Z",
+        "finishedAtUtc":  "2026-12-04T16:17:23.8726874Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "baseline-legacy-ui-shard-0-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "--total-shards=2",
+                          "--shard-index=0",
+                          "test/features/maker/maker_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-legacy-ui-shard-0-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:17:55.2594357Z",
+        "finishedAtUtc":  "2026-12-04T16:24:44.2734409Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "baseline-legacy-ui-shard-1-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "--total-shards=2",
+                          "--shard-index=1",
+                          "test/features/maker/maker_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-legacy-ui-shard-1-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:24:49.9795001Z",
+        "finishedAtUtc":  "2026-12-04T16:31:08.3811094Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "baseline-adaptation-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_adaptation_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-adaptation-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:31:08.6524016Z",
+        "finishedAtUtc":  "2026-12-04T16:35:59.0335396Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "baseline-style-gesture-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_snap_ui_test.dart",
+                          "test/features/maker/maker_snap_interruption_ui_test.dart",
+                          "test/features/maker/maker_letter_spacing_ui_test.dart",
+                          "test/features/maker/maker_digit_spacing_ui_test.dart",
+                          "test/features/maker/maker_number_options_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-style-gesture-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:35:59.6700196Z",
+        "finishedAtUtc":  "2026-12-04T16:43:21.6237282Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "baseline-text-rotation-ui-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_text_rotation_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-text-rotation-ui-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:43:23.1397771Z",
+        "finishedAtUtc":  "2026-12-04T16:47:04.1886936Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "baseline-python-tool-current",
+        "executable":  "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+        "arguments":  [
+                          "-B",
+                          "-m",
+                          "unittest",
+                          "discover",
+                          "-s",
+                          "test/tool",
+                          "-p",
+                          "*_test.py",
+                          "-v"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.15\\baseline-python-tool-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T16:47:04.9818804Z",
+        "finishedAtUtc":  "2026-12-04T16:49:28.9017390Z",
+        "exitCode":  0
+    }
+]

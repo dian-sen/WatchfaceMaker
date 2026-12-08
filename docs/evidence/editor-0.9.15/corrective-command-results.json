@@ -1,0 +1,26 @@
+﻿[
+    {
+        "stage":  "new-tests-format-corrected",
+        "exitCode":  0,
+        "log":  "docs\\evidence\\editor-0.9.15\\new-tests-format-corrected.utf8.log",
+        "command":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe format test/features/maker/maker_digit_images_test.dart"
+    },
+    {
+        "stage":  "digit-images-targeted-corrected",
+        "exitCode":  0,
+        "log":  "docs\\evidence\\editor-0.9.15\\digit-images-targeted-corrected.utf8.log",
+        "command":  "D:/WatchfaceTools/flutter/bin/flutter.bat test --no-pub --concurrency=1 --reporter=expanded test/features/maker/maker_digit_images_test.dart test/features/maker/maker_digit_images_ui_test.dart"
+    },
+    {
+        "stage":  "analyze-clean-final",
+        "exitCode":  0,
+        "log":  "docs\\evidence\\editor-0.9.15\\analyze-clean-final.utf8.log",
+        "command":  "D:/WatchfaceTools/flutter/bin/flutter.bat analyze --no-pub lib/src/features/maker test/features/maker"
+    },
+    {
+        "stage":  "format-final",
+        "exitCode":  0,
+        "log":  "docs\\evidence\\editor-0.9.15\\format-final.utf8.log",
+        "command":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe format --output=none --set-exit-if-changed lib/src/features/maker test/features/maker"
+    }
+]

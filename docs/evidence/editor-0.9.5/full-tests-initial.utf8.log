@@ -1,0 +1,363 @@
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/asset_image_rasterizer_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/asset_image_rasterizer_test.dart: PNG center cover crops horizontally and matches golden pixels
+00:00 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/asset_image_rasterizer_test.dart: JPEG center cover matches lossy golden within tolerance
+00:00 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/asset_image_rasterizer_test.dart: center cover uses the center of a portrait source
+00:00 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/asset_image_rasterizer_test.dart: rejects bad bytes and hard input/output limits
+00:00 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/asset_image_rasterizer_test.dart: rejects animated PNG and truncated PNG/JPEG
+00:19 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/band9pro_candidate_research_test.dart: (setUpAll)
+00:19 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/band9pro_candidate_research_test.dart: compile an isolated compressed n67 two-number research candidate
+00:21 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/band9pro_private_fixture_test.dart: both private Band9Pro BINs: every image/frame matches reference RGBA hash
+  Skip: private fixture not configured
+00:21 +5 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/band9pro_candidate_research_test.dart: compile an isolated compressed n67 two-number research candidate
+00:21 +6 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/band9pro_candidate_research_test.dart: (tearDownAll)
+00:25 +6 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets export, serialization and recognition capabilities are explicit
+00:26 +7 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band8 emits exact header, raw preview, sources and lossless pixels
+00:27 +8 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band8pro emits exact header, raw preview, sources and lossless pixels
+00:28 +9 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_export_service_test.dart: band8pro build reads the actual BIN and sizes its preview
+00:29 +10 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band9pro emits exact header, raw preview, sources and lossless pixels
+00:30 +11 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_export_service_test.dart: band9pro build reads the actual BIN and sizes its preview
+00:30 +12 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band10 emits exact header, raw preview, sources and lossless pixels
+00:30 +13 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band10 emits exact header, raw preview, sources and lossless pixels
+00:30 +14 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band10 emits exact header, raw preview, sources and lossless pixels
+00:31 +15 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets band10 emits exact header, raw preview, sources and lossless pixels
+00:31 +16 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets palette and >256-color BGRA RLE branches preserve every channel
+00:31 +17 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets raw BGRA starting with RLE magic stays raw for Band8 and all previews
+00:33 +18 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets 9 Pro uses its own digit-list length convention
+00:33 +19 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_compiler_test.dart: two canvas candidates bind real dynamic hour and minute
+00:33 +20 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets static-only faces are valid in this subset
+00:33 +21 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets static-only faces are valid in this subset
+00:33 +22 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets static-only faces are valid in this subset
+00:33 +23 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets static-only faces are valid in this subset
+00:33 +24 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets static-only faces are valid in this subset
+00:34 +25 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets decoded scene reads actual BIN pixels widgets metadata and painter order
+00:34 +26 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets wrong canvas and preview are rejected rather than silently resized
+00:34 +27 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: bounded maker BIN targets encoded safety budget is an application guard, including raw Band8
+00:34 +28 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization (setUpAll)
+00:34 +28 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization header magic flags face/style count and every reserved metadata region
+00:35 +29 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization unknown sections, excessive counts and shifted section tables
+00:35 +30 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization all supported definition tables require exact index type and reserved fields
+00:35 +31 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization property definitions must be exact ordered nonoverlapping spans
+00:36 +32 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization type0 painter order references unsupported types and reserved bytes
+00:36 +33 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization every widget validates source digit count flags list order and reserved bytes
+00:37 +34 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization resource offsets sizes gaps duplicate definitions and trailing bytes
+00:37 +35 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization preview has exact raw encoding fixed dimensions and length
+00:37 +36 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization compressed image sign mode reserved BPP dimensions and RLE packets
+00:37 +37 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_bin_compiler_test.dart: reject original malformed structures before or after normalization digit lists require ten frames exact lengths and all RLE frame headers
+00:38 +38 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_crop_test.dart: v1 projects migrate centered crop and v2 keeps crop in history and ZIP
+00:38 +39 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_crop_test.dart: v1 projects migrate centered crop and v2 keeps crop in history and ZIP
+00:38 +40 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_crop_test.dart: v1 projects migrate centered crop and v2 keeps crop in history and ZIP
+00:38 +41 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_crop_test.dart: v1 projects migrate centered crop and v2 keeps crop in history and ZIP
+00:38 +42 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_crop_test.dart: PNG export uses saved off-center crop without changing source pixels
+00:41 +43 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: (setUpAll)
+00:41 +43 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: overflow has component identity and repair makes actual text fit
+00:41 +44 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: time HH:mm diagnostics match raster cells at their bounds
+00:42 +45 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: time HH:mm:ss diagnostics match raster cells at their bounds
+00:42 +46 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: seconds  diagnostics match raster cells at their bounds
+00:42 +47 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: date MM/dd diagnostics match raster cells at their bounds
+00:42 +48 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: date dd/MM diagnostics match raster cells at their bounds
+00:43 +49 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: date yyyy-MM-dd diagnostics match raster cells at their bounds
+00:43 +50 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: battery  diagnostics match raster cells at their bounds
+00:43 +51 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: steps  diagnostics match raster cells at their bounds
+00:43 +52 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: known profiles are canonical and BIN capabilities stay conservative
+00:43 +53 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: numeric repair reaches the readable minimum without a false fit
+00:43 +54 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: all templates roundtrip, have immutable collections and fit known canvases
+00:43 +55 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: static text reports subpixel width and height overflow before rasterizing
+00:43 +56 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: photo template leaves the subject area free and persists on both profiles
+00:44 +57 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: photo template leaves the subject area free and persists on both profiles
+00:44 +58 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: photo template leaves the subject area free and persists on both profiles
+00:44 +59 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: photo template leaves the subject area free and persists on both profiles
+00:44 +60 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: image crop roundtrips, clamps source geometry and rejects invalid values
+00:44 +61 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: strict parser rejects future versions, unsafe IDs, bad numbers and duplicate IDs
+00:44 +62 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: history ignores timestamps, tracks saved state and discards redo branches
+00:44 +63 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: missing photo empty text hidden text and zoom quality are distinct
+00:44 +64 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: missing photo empty text hidden text and zoom quality are distinct
+00:44 +65 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_diagnostics_test.dart: missing photo empty text hidden text and zoom quality are distinct
+00:44 +66 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: save atomically replaces JSON and recovers the previous valid version
+00:44 +67 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: unrecoverable files fail closed and invalid IDs never leave the root
+00:44 +68 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: PNG/JPEG assets are copied, hashed, deduplicated and preserved in ZIP roundtrip
+00:45 +69 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: embedded JSON roundtrips photo bytes; legacy manifest-only JSON fails with repair guidance
+00:45 +70 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: embedded JSON rejects tampered hashes, extra assets, wrong types and oversized manifest without partial writes
+00:45 +71 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: plain JSON import gets a fresh ID and rejects missing embedded assets
+00:45 +72 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: deflate project ZIP imports without depending on unbounded ZIP extraction
+00:45 +73 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: ZIP rejects traversal, absolute paths, scripts and unlisted image entries
+00:46 +74 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: ZIP rejects duplicate paths, symlinks, encrypted flags and header mismatches
+00:46 +75 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: limits reject input, JSON depth, expanded size, image pixels and excess files
+00:46 +76 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_domain_test.dart: private storage rejects symbolic links without changing their destination
+00:48 +77 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_export_capability_test.dart: background photos are checked by asset id while undo-only resources do not block
+00:48 +78 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_export_capability_test.dart: basic known project is eligible for experimental research export
+00:48 +79 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_export_capability_test.dart: static text is supported; hidden components and missing photos block
+00:49 +80 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_operations_test.dart: duplicate is adjacent above its source even with tied maximum layers
+00:49 +81 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_operations_test.dart: duplicate near the lower right edge stays within every known canvas
+00:49 +82 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_operations_test.dart: reorder keeps hidden and locked neighbors stable and background below
+00:49 +83 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_operations_test.dart: protected components, invalid IDs and invalid positions cannot mutate a project
+00:49 +84 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_operations_test.dart: duplicate and reorder each occupy one undo step and preserve redo branches
+00:49 +85 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_operations_test.dart: copied photos survive save and portable import with one shared original asset
+00:52 +86 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band8pro copy and foreground order survive actual BIN rendering
+00:54 +87 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band8pro copy and foreground order survive actual BIN rendering
+00:54 +88 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band8pro copy and foreground order survive actual BIN rendering
+00:54 +89 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band8pro copy and foreground order survive actual BIN rendering
+00:54 +90 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band8pro precise edge bounds and clamped copy agree across render paths
+00:54 +91 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band9pro copy and foreground order survive actual BIN rendering
+00:56 +92 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band9pro precise edge bounds and clamped copy agree across render paths
+00:56 +93 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band10 copy and foreground order survive actual BIN rendering
+00:57 +94 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart: band10 precise edge bounds and clamped copy agree across render paths
+00:59 +95 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: (setUpAll)
+00:59 +95 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 editor, rasterizer and actual BIN agree for one complete project
+01:00 +95 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_scene_geometry_test.dart: (setUpAll)
+01:00 +95 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 editor, rasterizer and actual BIN agree for one complete project [E]
+  Expected: {
+              'hour': 9,
+              'minute': 9,
+              'year': 2024,
+              'month': 2,
+              'day': 28,
+              'battery': 9,
+              'steps': 9
+            }
+    Actual: {
+              'hour': 9,
+              'minute': 9,
+              'second': 0,
+              'year': 2024,
+              'month': 2,
+              'day': 28,
+              'battery': 9,
+              'steps': 9
+            }
+     Which: has different length and has extra map key 'second'
+  
+  package:matcher                                                expect
+  package:flutter_test/src/widget_tester.dart 473:18             expect
+  test\features\maker\maker_render_consistency_test.dart 121:11  main.<fn>.<fn>
+  
+01:00 +95 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:02 +96 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:02 +97 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:02 +98 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:02 +99 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:03 +100 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:03 +101 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:04 +102 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:04 +103 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:04 +104 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 each simulated source and its boundaries redraw without mutating BIN
+01:04 +105 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 photo, text and numeric edits agree and leave the prior export frozen
+01:06 +106 ~1 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro editor, rasterizer and actual BIN agree for one complete project
+01:06 +106 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_scene_rasterizer_test.dart: (setUpAll)
+01:06 +106 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro editor, rasterizer and actual BIN agree for one complete project [E]
+  Expected: {
+              'hour': 9,
+              'minute': 9,
+              'year': 2024,
+              'month': 2,
+              'day': 28,
+              'battery': 9,
+              'steps': 9
+            }
+    Actual: {
+              'hour': 9,
+              'minute': 9,
+              'second': 0,
+              'year': 2024,
+              'month': 2,
+              'day': 28,
+              'battery': 9,
+              'steps': 9
+            }
+     Which: has different length and has extra map key 'second'
+  
+  package:matcher                                                expect
+  package:flutter_test/src/widget_tester.dart 473:18             expect
+  test\features\maker\maker_render_consistency_test.dart 121:11  main.<fn>.<fn>
+  
+01:06 +106 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro each simulated source and its boundaries redraw without mutating BIN
+01:09 +107 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro each simulated source and its boundaries redraw without mutating BIN
+01:09 +108 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro each simulated source and its boundaries redraw without mutating BIN
+01:09 +109 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro each simulated source and its boundaries redraw without mutating BIN
+01:09 +110 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro each simulated source and its boundaries redraw without mutating BIN
+01:10 +111 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro photo, text and numeric edits agree and leave the prior export frozen
+01:11 +112 ~1 -2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro editor, rasterizer and actual BIN agree for one complete project
+01:11 +112 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: (setUpAll)
+01:11 +112 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro editor, rasterizer and actual BIN agree for one complete project [E]
+  Expected: {
+              'hour': 9,
+              'minute': 9,
+              'year': 2024,
+              'month': 2,
+              'day': 28,
+              'battery': 9,
+              'steps': 9
+            }
+    Actual: {
+              'hour': 9,
+              'minute': 9,
+              'second': 0,
+              'year': 2024,
+              'month': 2,
+              'day': 28,
+              'battery': 9,
+              'steps': 9
+            }
+     Which: has different length and has extra map key 'second'
+  
+  package:matcher                                                expect
+  package:flutter_test/src/widget_tester.dart 473:18             expect
+  test\features\maker\maker_render_consistency_test.dart 121:11  main.<fn>.<fn>
+  
+01:11 +112 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro each simulated source and its boundaries redraw without mutating BIN
+01:12 +113 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro each simulated source and its boundaries redraw without mutating BIN
+01:12 +114 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro each simulated source and its boundaries redraw without mutating BIN
+01:12 +115 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro each simulated source and its boundaries redraw without mutating BIN
+01:14 +116 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro each simulated source and its boundaries redraw without mutating BIN
+01:15 +117 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+01:16 +118 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band9pro BIN retains two dynamic second widgets and exact decoded pixels
+01:16 +119 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: band10 BIN retains two dynamic second widgets and exact decoded pixels
+01:17 +120 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_seconds_test.dart: (tearDownAll)
+01:20 +120 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: (setUpAll)
+01:20 +120 ~1 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 可选导出真实360px Maker布局与图层操作界面截图
+01:20 +120 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:22 +121 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:22 +122 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:22 +123 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:22 +124 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:22 +125 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:23 +126 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:23 +127 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:23 +128 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:23 +129 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:24 +130 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:24 +131 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:24 +132 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:24 +133 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:27 +134 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:27 +135 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:27 +136 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:27 +137 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+01:30 +138 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/native_minimal_clock_test.dart: minimum clock keeps dynamic hour minute references and image bytes
+01:31 +139 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 复制照片保留资源取景与样式，副本可独立精调并撤销重做保存
+01:34 +140 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/native_scene_compiler_test.dart: date battery and steps retain independent dynamic sources and settings
+01:34 +141 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图层置顶置底复用排序，边界与锁定禁用且窄屏可操作
+01:34 +142 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图层置顶置底复用排序，边界与锁定禁用且窄屏可操作
+01:34 +143 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图层置顶置底复用排序，边界与锁定禁用且窄屏可操作
+01:34 +144 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图层置顶置底复用排序，边界与锁定禁用且窄屏可操作
+01:34 +145 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图层置顶置底复用排序，边界与锁定禁用且窄屏可操作
+01:36 +146 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片起点只选图一次，取消后保留模板并可继续编辑
+01:37 +147 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片起点只选图一次，取消后保留模板并可继续编辑
+01:37 +148 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片起点只选图一次，取消后保留模板并可继续编辑
+01:38 +149 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+01:39 +150 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+01:39 +151 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+01:39 +152 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+01:39 +153 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+01:39 +154 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+01:40 +155 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 工程选择器不过滤未知MIME并将wfproject完整交给导入器
+01:40 +156 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: experimental face opens a labeled read-only decoded preview
+01:42 +157 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +158 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +159 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +160 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +161 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +162 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +163 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+01:42 +164 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 取消照片取景不会修改工程或写入资产
+01:44 +165 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+01:46 +166 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+01:46 +167 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+01:46 +168 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+01:46 +169 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+01:46 +170 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+01:48 +171 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 字号无法装下时不保存不完整实验包
+01:51 +172 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band8pro 编辑器候选BIN、实际解码PNG和报告保持一致
+01:55 +173 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band9pro 编辑器候选BIN、实际解码PNG和报告保持一致
+01:58 +174 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band10 编辑器候选BIN、实际解码PNG和报告保持一致
+02:01 +175 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 秒数组件与含秒格式支持真实添加、复制、撤销和保存
+02:03 +176 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 模拟预览秒滑块保留其他值并刷新实际画布到最新秒值
+02:08 +177 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +178 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +179 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +180 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +181 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +182 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +183 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +184 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +185 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +186 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +187 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +188 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +188 ~2 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/device/xiaomi/xiaomi_watchface_install_system_test.dart: private Studio historical sample 1 replays without radio or file rewrite
+  Skip: private Studio control not configured
+02:16 +188 ~3 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +188 ~3 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/device/xiaomi/xiaomi_watchface_install_system_test.dart: private Studio historical sample 2 replays without radio or file rewrite
+  Skip: private Studio control not configured
+02:16 +188 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:16 +189 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+02:17 +190 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +191 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +192 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +193 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +194 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +195 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +196 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +197 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +198 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:20 +199 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+02:21 +200 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 已开放机型的空图片组件仍禁用候选BIN入口
+02:21 +201 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片未加载或资源缺失时不开放候选BIN保存
+02:21 +202 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:23 +203 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:23 +204 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:24 +205 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:24 +206 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:24 +207 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:24 +208 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+02:25 +209 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +210 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +211 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +212 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +213 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +214 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +215 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +216 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +217 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+02:27 +218 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 检查问题可定位越界组件并修正且支持撤销
+02:28 +219 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图片组件可选图、调整取景并保存缩放位置
+02:29 +220 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 新建选择设备模板，保留小白四入口并自动保存新工程
+02:30 +221 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 打开已有作品，添加组件、撤销重做并手动保存
+02:31 +222 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 连续编辑防抖，保存中新增编辑不会被旧快照覆盖
+02:32 +223 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片组件宽高滑块缩小再放大后立即刷新画布分辨率
+02:33 +224 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 三张大照片先缩小A再放大C可在缓存预算内恢复清晰度
+02:37 +225 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 第三张照片超出8M缓存预算时预检拒绝且不追加解码
+02:40 +226 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 放大照片取景会重读原图，实际BIN保留原生像素细节
+02:47 +227 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 锁定背景阻止旧照片和改色回调，解锁后恢复编辑
+02:48 +228 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片不透明度可撤销重做和保存，隐藏文字样式控件
+02:48 +229 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 文字组件显示编辑入口并能修改内容
+02:49 +230 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band9 保留禁用设备BIN，不因尺寸相同而放行
+02:49 +231 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band11 保留禁用设备BIN，不因尺寸相同而放行
+02:50 +232 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: custom-same-size-as-band8 保留禁用设备BIN，不因尺寸相同而放行
+02:50 +233 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 退到后台立即保存，失败保留未保存状态并允许重试
+02:51 +234 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片背景改色后撤销重做会重新加载引用图片
+02:51 +235 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 导出能力真实展示，设备 BIN 禁用，PNG 等图片加载再输出
+03:05 +236 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 含图工程JSON导出由仓库读取照片字节
+03:05 +237 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: (tearDownAll)
+03:10 +237 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: (setUpAll)
+03:11 +238 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: (setUpAll)
+03:11 +239 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: (setUpAll)
+03:12 +239 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/watchface_queue_target_test.dart: confirmed watchface captures same target before await
+03:12 +240 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: filename and actual research profiles reject renamed binaries
+03:13 +241 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: Studio confirmed random-ID preparation does not authorize Maker research bytes
+03:14 +242 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: Studio confirmed random-ID preparation does not authorize Maker research bytes
+03:14 +243 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: Studio confirmed random-ID preparation does not authorize Maker research bytes
+03:14 +244 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: Studio confirmed random-ID preparation does not authorize Maker research bytes
+03:18 +245 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: actual extracted MWZ bytes receive the same policy
+03:21 +246 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: ordinary Vela metadata is not classified as an exact Maker profile
+03:21 +247 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: ordinary MWZ preserves a non-Maker resource without research classification
+03:21 +248 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: ordinary RPK assets are not recursively mistaken for a root MWZ
+03:21 +249 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: incomplete and malformed ZIPs remain unknown to this negative policy
+03:21 +250 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: non-byte List values are not coerced into a recognized Maker binary
+03:21 +251 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: force type and manually analyzed payload cannot bypass final service
+03:25 +252 ~4 -3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/resources/services/research_watchface_install_guard_test.dart: (tearDownAll)
+03:25 +252 ~4 -3: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band10 editor, rasterizer and actual BIN agree for one complete project
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band8pro editor, rasterizer and actual BIN agree for one complete project
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_render_consistency_test.dart: band9pro editor, rasterizer and actual BIN agree for one complete project

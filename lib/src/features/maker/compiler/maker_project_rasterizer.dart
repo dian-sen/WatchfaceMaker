@@ -27,6 +27,12 @@ abstract final class MakerProjectRasterizer {
       throw const FormatException('基础编译只支持一个时间组件和背景；请移除其他可见组件');
     }
     final time = times.single;
+    if (visible.any((c) => c.unitImage != null)) {
+      throw const FormatException('基础 IR 不支持图片单位，请使用候选 BIN 编译');
+    }
+    if (visible.any((c) => c.digitImages != null)) {
+      throw const FormatException('基础 IR 不支持自定义数字图片，请使用候选 BIN 编译');
+    }
     if (!const ['', 'HH:mm'].contains(time.format) ||
         time.style.opacity != 1 ||
         time.style.backgroundColor != 0 ||

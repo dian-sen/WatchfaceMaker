@@ -1,0 +1,33 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: project copy menu disables actions while saving and leaves both projects available
+00:07 +1: project copy failure keeps source and permits retry
+00:08 +2: slow project load accepts only one open and blocks stale home actions
+00:09 +3: project open failure releases busy state and allows retry
+00:10 +4: project open missing releases busy state and allows retry
+00:10 +5: pending deletion excludes opens and copying until storage completes
+00:12 +6: restore history at 360px cancels, confirms and opens restored content
+00:13 +7: restore history pending lookup excludes stale actions and empty result unlocks
+00:14 +8: restore history lookup failure unlocks and retries
+00:14 +9: restore history expired point unlocks and retries
+00:15 +10: restore history unmount during lookup ignores completion safely
+00:16 +11: restore history unmount during write ignores completion safely
+00:16 +12: 新建选择设备模板，保留小白四入口并自动保存新工程
+00:17 +13: 打开已有作品，添加组件、撤销重做并手动保存
+00:19 +14: 连续编辑防抖，保存中新增编辑不会被旧快照覆盖
+00:21 +15: 照片组件宽高滑块缩小再放大后立即刷新画布分辨率
+00:24 +16: 三张大照片先缩小A再放大C可在缓存预算内恢复清晰度
+00:31 +17: 第三张照片超出8M缓存预算时预检拒绝且不追加解码
+00:35 +18: 放大照片取景会重读原图，实际BIN保留原生像素细节
+00:38 +19: 锁定背景阻止旧照片和改色回调，解锁后恢复编辑
+00:40 +20: 照片不透明度可撤销重做和保存，隐藏文字样式控件
+00:41 +21: 文字组件显示编辑入口并能修改内容
+00:42 +22: band9 保留禁用设备BIN，不因尺寸相同而放行
+00:43 +23: band11 保留禁用设备BIN，不因尺寸相同而放行
+00:43 +24: custom-same-size-as-band8 保留禁用设备BIN，不因尺寸相同而放行
+00:43 +25: 退到后台立即保存，失败保留未保存状态并允许重试
+00:44 +26: 照片背景改色后撤销重做会重新加载引用图片
+00:45 +27: 导出能力真实展示，设备 BIN 禁用，PNG 等图片加载再输出
+00:59 +28: 含图工程JSON导出由仓库读取照片字节
+01:00 +29: (tearDownAll)
+01:00 +29: All tests passed!

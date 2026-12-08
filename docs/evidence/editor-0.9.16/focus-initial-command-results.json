@@ -1,0 +1,63 @@
+﻿[
+    {
+        "name":  "format-focus-initial",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "lib/src/features/maker/presentation/maker_editor_page.dart",
+                          "lib/src/features/maker/presentation/maker_unit_image_dialog.dart",
+                          "test/features/maker/maker_unit_image_repository_test.dart",
+                          "test/features/maker/maker_unit_image_ui_test.dart",
+                          "docs/evidence/editor-0.9.16/jpeg_orientation_probe_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\format-focus-initial.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:02:34.8879180Z",
+        "finishedAtUtc":  "2026-12-04T21:02:36.2357220Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "jpeg-orientation-probe",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "docs/evidence/editor-0.9.16/jpeg_orientation_probe_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\jpeg-orientation-probe.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:02:36.3302056Z",
+        "finishedAtUtc":  "2026-12-04T21:03:19.5804159Z",
+        "exitCode":  1
+    },
+    {
+        "name":  "repository-second",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_repository_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\repository-second.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:03:19.5846760Z",
+        "finishedAtUtc":  "2026-12-04T21:03:46.8657913Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "unit-ui-initial",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_unit_image_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.16\\unit-ui-initial.utf8.log",
+        "startedAtUtc":  "2026-12-04T21:03:46.8702368Z",
+        "finishedAtUtc":  "2026-12-04T21:05:48.5721953Z",
+        "exitCode":  1
+    }
+]

@@ -1,0 +1,3104 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: legacy schema 1 and 2 omit digitImages and remain readable
+00:01 +1: table snapshots ordered slots and permits repeated assets
+00:01 +2: table accepts inclusive source dimension boundaries
+00:01 +3: table rejects missing and extra slots
+00:01 +4: table rejects malformed dimensions and unsafe asset identifiers
+00:01 +5: component rejects explicit null, malformed table and nonnumeric attachment
+00:01 +6: project validates every declared slot and both source dimensions
+00:01 +7: copy preserves and clear removes only the digit table
+00:01 +8: duplicating a component shares the immutable ordered table and assets
+00:01 +9: project rejects one slot above 1 MiB independently of generic image allowance
+00:01 +10: project charges repeated slots against the 8 MiB table allowance
+00:01 +11: project accepts exact per-image and whole-table byte boundaries
+00:01 +12: PNG table import preserves slot order and commits no manifest/history step
+00:08 +13: mixed PNG and JPEG slots are decoded from bytes and keep correct MIME
+00:08 +14: repeated slots deduplicate assets and reapplying identical table is a no-op
+00:09 +15: repository snapshots mutable bytes before awaiting the queue
+00:09 +16: replacement retains old assets for restore points and clear-to-font history
+00:10 +17: wrong file count leaves persisted bytes and project untouched
+00:11 +18: empty, truncated, spoofed and GIF slots fail before any write
+00:11 +19: mixed dimensions and sources above 512 are rejected without leftovers
+00:11 +20: input single-file and aggregate byte guards precede decoding/writes
+00:11 +21: project asset budget validates the entire result before writing
+00:11 +22: locked, nonnumeric and missing targets have no repository side effects
+00:12 +23: cancelling while queued returns the original project and creates no assets
+00:12 +24: cancelling after asset IO rolls back only new files and preserves old manifest
+00:12 +25: rejecting synchronous acceptance rolls back ten written assets and keeps saved bytes
+00:12 +26: accepted synchronous handoff remains committed after current state changes
+00:12 +27: embedded JSON round trip preserves all ten source files and order
+00:13 +28: JSON rejects digit byte budgets before creating an imported project
+00:13 +29: ZIP round trip preserves all ten source files and order
+00:14 +30: ZIP rejects digit byte budgets before creating an imported project
+00:14 +31: custom metrics use source aspect, ceil font size and marker height
+00:14 +32: source RGB and alpha survive style color; only opacity scales digit alpha
+00:16 +33: direct canvas fallback matches independent fractional-frame image layout
+00:16 +33 -1: direct canvas fallback matches independent fractional-frame image layout [E]
+  Expected: <0>
+    Actual: <63>
+  direct original-sprite fallback sample 0/0/0: max channel error 44, first byte 21217, tolerance 2
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test\features\maker\maker_digit_images_test.dart 456:3   _expectPixels
+  test\features\maker\maker_digit_images_test.dart 754:40  _renderRegressions.<fn>
+  
+00:16 +33 -1: candidate refuses a missing source slot and resized loaded source
+00:16 +34 -1: 12 hour custom clock previews midnight/noon but remains editing only
+00:16 +35 -1: clearing custom digits restores existing font resources byte for byte
+00:16 +36 -1: missing source in editing fallback stays blank instead of switching fonts
+00:17 +37 -1: oversized image digit layout refuses candidate rather than clipping
+00:17 +38 -1: band8pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:19 +38 -2: band8pro: actual BIN ordered groups, all RGBA cells and dynamic previews [E]
+  Expected: {
+              'format': 'watchface-maker',
+              'schemaVersion': 2,
+              'id': 'digits-project',
+              'name': 'Digit image regression',
+              'profile': {'id': 'band8pro', 'name': '小米手环 8 Pro', 'width': 336, 'height': 480},
+              'createdAt': '2026-12-04T00:00:00.000Z',
+              'updatedAt': '2026-12-04T17:01:05.245243Z',
+              'components': [
+                {
+                  'id': '3536a985b1cb9746b965a07b79d75280',
+                  'type': 'background',
+                  'rect': {'x': 0.0, 'y': 0.0, 'width': 336.0, 'height': 480.0},
+                  'style': {
+                    'color': 4280299584,
+                    'backgroundColor': 0,
+                    'fontSize': 32.0,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 0,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5}
+                },
+                {
+                  'id': 'row0',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 12.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 1,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row1',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 60.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 2,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm:ss',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row2',
+                  'type': 'seconds',
+                  'rect': {'x': 4.25, 'y': 108.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 3,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row3',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 156.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.01,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 4,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'yyyy-MM-dd',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row4',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 204.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': true,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 5,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'dd/MM',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row5',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 252.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.5,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 6,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': 'mAh',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row6',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 300.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 7,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': 'km',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row7',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 348.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 8,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row8',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 396.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 9,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                }
+              ],
+              'assets': [
+                {
+                  'id': 'digit0',
+                  'path': 'assets/2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit1',
+                  'path': 'assets/67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit2',
+                  'path': 'assets/83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit3',
+                  'path': 'assets/e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit4',
+                  'path': 'assets/f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': 'f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit5',
+                  'path': 'assets/071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit6',
+                  'path': 'assets/d1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'd1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit7',
+                  'path': 'assets/7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit8',
+                  'path': 'assets/9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit9',
+                  'path': 'assets/3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78',
+                  'width': 3,
+                  'height': 5
+                }
+              ]
+            }
+    Actual: {
+              'format': 'watchface-maker',
+              'schemaVersion': 2,
+              'id': 'digits-project',
+              'name': 'Digit image regression',
+              'profile': {'id': 'band8pro', 'name': '小米手环 8 Pro', 'width': 336, 'height': 480},
+              'createdAt': '2026-12-04T00:00:00.000Z',
+              'updatedAt': '2026-12-04T17:01:07.541433Z',
+              'components': [
+                {
+                  'id': '3536a985b1cb9746b965a07b79d75280',
+                  'type': 'background',
+                  'rect': {'x': 0.0, 'y': 0.0, 'width': 336.0, 'height': 480.0},
+                  'style': {
+                    'color': 4280299584,
+                    'backgroundColor': 0,
+                    'fontSize': 32.0,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 0,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5}
+                },
+                {
+                  'id': 'row0',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 12.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 1,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row1',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 60.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 2,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm:ss',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row2',
+                  'type': 'seconds',
+                  'rect': {'x': 4.25, 'y': 108.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 3,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row3',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 156.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.01,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 4,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'yyyy-MM-dd',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row4',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 204.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': true,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 5,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'dd/MM',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row5',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 252.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.5,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 6,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': 'mAh',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row6',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 300.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 7,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': 'km',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row7',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 348.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 8,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row8',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 396.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 9,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                }
+              ],
+              'assets': [
+                {
+                  'id': 'digit0',
+                  'path': 'assets/2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit1',
+                  'path': 'assets/67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit2',
+                  'path': 'assets/83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit3',
+                  'path': 'assets/e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit4',
+                  'path': 'assets/f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': 'f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit5',
+                  'path': 'assets/071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit6',
+                  'path': 'assets/d1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'd1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit7',
+                  'path': 'assets/7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit8',
+                  'path': 'assets/9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit9',
+                  'path': 'assets/3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78',
+                  'width': 3,
+                  'height': 5
+                }
+              ]
+            }
+     Which: at location ['updatedAt'] is '2026-12-04T17:01:07.541433Z' instead of '2026-12-04T17:01:05.245243Z'
+  embedded JSON restores the complete project
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test\features\maker\maker_digit_images_test.dart 873:7  _portableBundles.<fn>
+  
+00:19 +38 -2: band9pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:21 +38 -3: band9pro: actual BIN ordered groups, all RGBA cells and dynamic previews [E]
+  Expected: {
+              'format': 'watchface-maker',
+              'schemaVersion': 2,
+              'id': 'digits-project',
+              'name': 'Digit image regression',
+              'profile': {'id': 'band9pro', 'name': '小米手环 9 Pro', 'width': 336, 'height': 480},
+              'createdAt': '2026-12-04T00:00:00.000Z',
+              'updatedAt': '2026-12-04T17:01:07.771641Z',
+              'components': [
+                {
+                  'id': '05af00c2c8558eb29bc0b01793cd65e2',
+                  'type': 'background',
+                  'rect': {'x': 0.0, 'y': 0.0, 'width': 336.0, 'height': 480.0},
+                  'style': {
+                    'color': 4280299584,
+                    'backgroundColor': 0,
+                    'fontSize': 32.0,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 0,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5}
+                },
+                {
+                  'id': 'row0',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 12.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 1,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row1',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 60.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 2,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm:ss',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row2',
+                  'type': 'seconds',
+                  'rect': {'x': 4.25, 'y': 108.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 3,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row3',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 156.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.01,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 4,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'yyyy-MM-dd',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row4',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 204.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': true,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 5,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'dd/MM',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row5',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 252.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.5,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 6,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': 'mAh',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row6',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 300.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 7,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': 'km',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row7',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 348.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 8,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row8',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 396.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 9,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                }
+              ],
+              'assets': [
+                {
+                  'id': 'digit0',
+                  'path': 'assets/2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit1',
+                  'path': 'assets/67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit2',
+                  'path': 'assets/83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit3',
+                  'path': 'assets/e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit4',
+                  'path': 'assets/f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': 'f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit5',
+                  'path': 'assets/071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit6',
+                  'path': 'assets/d1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'd1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit7',
+                  'path': 'assets/7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit8',
+                  'path': 'assets/9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit9',
+                  'path': 'assets/3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78',
+                  'width': 3,
+                  'height': 5
+                }
+              ]
+            }
+    Actual: {
+              'format': 'watchface-maker',
+              'schemaVersion': 2,
+              'id': 'digits-project',
+              'name': 'Digit image regression',
+              'profile': {'id': 'band9pro', 'name': '小米手环 9 Pro', 'width': 336, 'height': 480},
+              'createdAt': '2026-12-04T00:00:00.000Z',
+              'updatedAt': '2026-12-04T17:01:09.355846Z',
+              'components': [
+                {
+                  'id': '05af00c2c8558eb29bc0b01793cd65e2',
+                  'type': 'background',
+                  'rect': {'x': 0.0, 'y': 0.0, 'width': 336.0, 'height': 480.0},
+                  'style': {
+                    'color': 4280299584,
+                    'backgroundColor': 0,
+                    'fontSize': 32.0,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 0,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5}
+                },
+                {
+                  'id': 'row0',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 12.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 1,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row1',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 60.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 2,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm:ss',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row2',
+                  'type': 'seconds',
+                  'rect': {'x': 4.25, 'y': 108.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 3,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row3',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 156.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.01,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 4,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'yyyy-MM-dd',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row4',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 204.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': true,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 5,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'dd/MM',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row5',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 252.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.5,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 6,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': 'mAh',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row6',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 300.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 7,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': 'km',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row7',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 348.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 8,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row8',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 396.25, 'width': 327.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 9,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                }
+              ],
+              'assets': [
+                {
+                  'id': 'digit0',
+                  'path': 'assets/2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit1',
+                  'path': 'assets/67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit2',
+                  'path': 'assets/83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit3',
+                  'path': 'assets/e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit4',
+                  'path': 'assets/f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': 'f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit5',
+                  'path': 'assets/071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit6',
+                  'path': 'assets/d1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'd1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit7',
+                  'path': 'assets/7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit8',
+                  'path': 'assets/9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit9',
+                  'path': 'assets/3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78',
+                  'width': 3,
+                  'height': 5
+                }
+              ]
+            }
+     Which: at location ['updatedAt'] is '2026-12-04T17:01:09.355846Z' instead of '2026-12-04T17:01:07.771641Z'
+  embedded JSON restores the complete project
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test\features\maker\maker_digit_images_test.dart 873:7  _portableBundles.<fn>
+  
+00:21 +38 -3: band10: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:22 +38 -4: band10: actual BIN ordered groups, all RGBA cells and dynamic previews [E]
+  Expected: {
+              'format': 'watchface-maker',
+              'schemaVersion': 2,
+              'id': 'digits-project',
+              'name': 'Digit image regression',
+              'profile': {'id': 'band10', 'name': '小米手环 10', 'width': 212, 'height': 520},
+              'createdAt': '2026-12-04T00:00:00.000Z',
+              'updatedAt': '2026-12-04T17:01:09.513246Z',
+              'components': [
+                {
+                  'id': 'd8bb536e574b0de3e33629073bca603b',
+                  'type': 'background',
+                  'rect': {'x': 0.0, 'y': 0.0, 'width': 212.0, 'height': 520.0},
+                  'style': {
+                    'color': 4280299584,
+                    'backgroundColor': 0,
+                    'fontSize': 32.0,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 0,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5}
+                },
+                {
+                  'id': 'row0',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 12.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 1,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row1',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 60.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 2,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm:ss',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row2',
+                  'type': 'seconds',
+                  'rect': {'x': 4.25, 'y': 108.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 3,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row3',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 156.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.01,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 4,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'yyyy-MM-dd',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row4',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 204.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': true,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 5,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'dd/MM',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row5',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 252.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.5,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 6,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': 'mAh',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row6',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 300.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 7,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': 'km',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row7',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 348.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 8,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row8',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 396.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 9,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                }
+              ],
+              'assets': [
+                {
+                  'id': 'digit0',
+                  'path': 'assets/2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit1',
+                  'path': 'assets/67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit2',
+                  'path': 'assets/83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit3',
+                  'path': 'assets/e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit4',
+                  'path': 'assets/f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': 'f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit5',
+                  'path': 'assets/071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit6',
+                  'path': 'assets/d1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'd1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit7',
+                  'path': 'assets/7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit8',
+                  'path': 'assets/9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit9',
+                  'path': 'assets/3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78',
+                  'width': 3,
+                  'height': 5
+                }
+              ]
+            }
+    Actual: {
+              'format': 'watchface-maker',
+              'schemaVersion': 2,
+              'id': 'digits-project',
+              'name': 'Digit image regression',
+              'profile': {'id': 'band10', 'name': '小米手环 10', 'width': 212, 'height': 520},
+              'createdAt': '2026-12-04T00:00:00.000Z',
+              'updatedAt': '2026-12-04T17:01:10.761086Z',
+              'components': [
+                {
+                  'id': 'd8bb536e574b0de3e33629073bca603b',
+                  'type': 'background',
+                  'rect': {'x': 0.0, 'y': 0.0, 'width': 212.0, 'height': 520.0},
+                  'style': {
+                    'color': 4280299584,
+                    'backgroundColor': 0,
+                    'fontSize': 32.0,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 0,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5}
+                },
+                {
+                  'id': 'row0',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 12.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 1,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row1',
+                  'type': 'time',
+                  'rect': {'x': 4.25, 'y': 60.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 2,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'HH:mm:ss',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row2',
+                  'type': 'seconds',
+                  'rect': {'x': 4.25, 'y': 108.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 3,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row3',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 156.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.01,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 4,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'yyyy-MM-dd',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row4',
+                  'type': 'date',
+                  'rect': {'x': 4.25, 'y': 204.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': true,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 5,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': 'dd/MM',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row5',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 252.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 0.5,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 6,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': 'mAh',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row6',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 300.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 0,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'right',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 7,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': 'km',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row7',
+                  'type': 'battery',
+                  'rect': {'x': 4.25, 'y': 348.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 4293079433,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 1,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'left',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 8,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                },
+                {
+                  'id': 'row8',
+                  'type': 'steps',
+                  'rect': {'x': 4.25, 'y': 396.25, 'width': 203.5, 'height': 36.5},
+                  'style': {
+                    'color': 538046020,
+                    'backgroundColor': 0,
+                    'fontSize': 12.3,
+                    'letterSpacing': 0.0,
+                    'digitSpacing': 2,
+                    'textRotation': 0,
+                    'fontFamily': 'sans',
+                    'bold': false,
+                    'opacity': 1.0,
+                    'alignment': 'center',
+                    'cornerRadius': 0.0
+                  },
+                  'layer': 9,
+                  'visible': true,
+                  'locked': false,
+                  'text': '',
+                  'assetId': null,
+                  'format': '',
+                  'crop': {'zoom': 1.0, 'x': 0.5, 'y': 0.5},
+                  'leadingZero': true,
+                  'unitText': '',
+                  'digitImages': {
+                    'assetIds': [
+                      'digit0',
+                      'digit1',
+                      'digit2',
+                      'digit3',
+                      'digit4',
+                      'digit5',
+                      'digit6',
+                      'digit7',
+                      'digit8',
+                      'digit9'
+                    ],
+                    'width': 3,
+                    'height': 5
+                  }
+                }
+              ],
+              'assets': [
+                {
+                  'id': 'digit0',
+                  'path': 'assets/2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '2660989a118695a4e3f24c8a3ec3c0926098a354b7f27253ac6f333446549fd9',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit1',
+                  'path': 'assets/67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '67a706eac7ae3812f1b14d535a23f1da68563cc42653e5c8f0f85741216f8f04',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit2',
+                  'path': 'assets/83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '83802a32a4388403d80d73a07a6d3a58267a271b8c1dec2c59fcd192f8686002',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit3',
+                  'path': 'assets/e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'e1647b562641217eb3fa49a3b942757772cc9a770353289db0419e33f6e17ed3',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit4',
+                  'path': 'assets/f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': 'f47a80fd6a7344fcb1d37a09ebd81578d530830fb8c5e2546fceef036fc8c602',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit5',
+                  'path': 'assets/071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '071723283d41efe5c7199814cfdb1875d3dd9fab99bd64be40c62f73ebb3d3c1',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit6',
+                  'path': 'assets/d1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': 'd1e3ea3144980429259185c801b30644cc111466856901b19ec7bb111aec5e00',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit7',
+                  'path': 'assets/7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596.png',
+                  'mimeType': 'image/png',
+                  'bytes': 106,
+                  'sha256': '7140eeb00311f4bd4d2f5ef10a4dd88e3202524eff07552a17ff51cdaf9f7596',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit8',
+                  'path': 'assets/9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c.png',
+                  'mimeType': 'image/png',
+                  'bytes': 107,
+                  'sha256': '9ab0015637c89723807831bf9c3e54068b7c0b339fe907be33caef108047c99c',
+                  'width': 3,
+                  'height': 5
+                },
+                {
+                  'id': 'digit9',
+                  'path': 'assets/3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78.png',
+                  'mimeType': 'image/png',
+                  'bytes': 104,
+                  'sha256': '3eb6061e5394a0eda2aa5bbece2890d2c9c0bfae7e0731999cf19953fd46df78',
+                  'width': 3,
+                  'height': 5
+                }
+              ]
+            }
+     Which: at location ['updatedAt'] is '2026-12-04T17:01:10.761086Z' instead of '2026-12-04T17:01:09.513246Z'
+  embedded JSON restores the complete project
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test\features\maker\maker_digit_images_test.dart 873:7  _portableBundles.<fn>
+  
+00:22 +38 -4: (tearDownAll)
+00:22 +38 -4: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: band10: actual BIN ordered groups, all RGBA cells and dynamic previews
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: band8pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: band9pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: direct canvas fallback matches independent fractional-frame image layout

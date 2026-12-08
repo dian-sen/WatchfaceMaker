@@ -1,0 +1,11 @@
+﻿Analyzing maker...                                              
+
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:729:7 - curly_braces_in_flow_control_structures
+
+flutter.bat : 1 issue found. (ran in 103.9s)
+At line:1 char:557
++ ... TEXITCODE}; & 'D:/WatchfaceTools/flutter/bin/flutter.bat' analyze --n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (1 issue found. (ran in 103.9s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -1,0 +1,148 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: (setUpAll)
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: battery 数字选项默认关闭补零、默认单位与零值提示正确
+00:19 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: steps 数字选项默认关闭补零、默认单位与零值提示正确
+00:20 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 其它类型、背景和锁定数字隐藏数字选项，背景锁定时也隐藏不透明度
+00:25 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 补零真实开关只改选中数字，每次编辑各有一次撤销重做
+00:30 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: battery 空串明确隐藏单位，恢复默认清除覆盖并可逐次撤销
+00:34 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: steps 空串明确隐藏单位，恢复默认清除覆盖并可逐次撤销
+00:37 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 自定义单位按 Unicode 标量接受12个字符并保留首尾空格
+00:40 +7: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 非法长度、换行和控制字符确认不关闭单位对话框也不更改历史
+00:42 +8: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 单位取消、相同值确定与已是默认的恢复默认均不增加历史
+00:45 +9: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 数字选项旧回调经过切选、锁定恢复和单位busy屏障后均失效
+00:47 +10: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: time 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:48 +11: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: seconds 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:50 +12: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: date 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:51 +13: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: battery 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:52 +14: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: steps 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:52 +15: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: text 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:53 +16: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: image 不透明度真实拖动覆盖0与1，每段一条历史及800ms保存
+00:59 +17: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 零变化不透明度手势不增加历史并恢复此前暂停的自动保存
+00:59 +18: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 不透明度切选、锁定、删除、撤销与切tab后旧指针回调不能串改
+01:12 +19: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 按住不透明度进入预览busy固定快照，真实返回后旧回调仍失效
+01:15 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 编辑器dispose后旧不透明度和数字选项回调不会setState或追加保存
+01:16 +21: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 双指交错间距、不透明度、字号与宽高时先开始的控件拥有事务
+01:26 +22: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 不透明度owner期间微调与旧画布end不能拆分事务或提前保存
+01:27 +23: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 较早deferred保存完成仍不能在新滑杆owner按住时恢复autosave
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: an object with length of <1>
+  Actual: [Instance of 'WatchfaceProject', Instance of 'WatchfaceProject']
+   Which: has length of <2>
+前一笔IO完成不能安排owner期间的保存
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart:1137:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart line 1137
+The test description was:
+  较早deferred保存完成仍不能在新滑杆owner按住时恢复autosave
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:29 +23 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 较早deferred保存完成仍不能在新滑杆owner按住时恢复autosave [E]
+  Test failed. See exception logs above.
+  The test description was: 较早deferred保存完成仍不能在新滑杆owner按住时恢复autosave
+  
+01:29 +23 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 生命周期保存提交pending滑杆时结束owner并废弃旧指针回调
+01:30 +24 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 数字选项与不透明度800ms自动保存真实JSON并由独立仓库重开
+01:33 +25 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 手动保存提交尚未释放的不透明度并重开，旧回调不能覆盖已保存选项
+01:35 +26 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: (tearDownAll)
+01:35 +26 -1: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart
+01:42 +26 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: (setUpAll)
+01:42 +26 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: inside both axes
+01:44 +27 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: at inclusive 5px limit
+01:44 +28 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: outside both axes
+01:44 +29 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: only x inside
+01:44 +30 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: only y inside
+01:44 +31 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: inside both axes
+01:45 +32 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: at inclusive 5px limit
+01:45 +33 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: outside both axes
+01:45 +34 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: only x inside
+01:45 +35 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: only y inside
+01:45 +36 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: inside both axes
+01:45 +37 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: at inclusive 5px limit
+01:45 +38 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: outside both axes
+01:45 +39 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: only x inside
+01:45 +40 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: only y inside
+01:45 +41 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: small updates escape snap without losing raw travel at 0.5 x
+01:45 +42 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: small updates escape snap without losing raw travel at 2.0 x
+01:46 +43 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: clamp at left/top reverses immediately
+01:46 +44 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: clamp at right/bottom reverses immediately
+01:46 +45 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: oversized x axis does not prevent other axis snapping
+01:46 +46 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: oversized y axis does not prevent other axis snapping
+01:46 +47 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: end clears guides and raw position before next gesture
+01:46 +48 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: cancel clears guides and raw position before next gesture
+01:46 +49 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: locked component cannot move or show guides
+01:46 +50 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: background component cannot move or show guides
+01:46 +51 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: hidden component cannot move or show guides
+01:46 +52 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: static selection and real down/up do not snap or show guides
+01:46 +53 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: read-only Canvas ignores real drag without guides or mutation
+01:47 +54 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: Editor multi-update snapped drag is one undo and precise redo
+01:49 +55 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: Editor stationary down/up leaves history empty; preview drag is read-only
+01:50 +56 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: active guides cannot enter actual PNG or compiled BIN bytes/pixels
+01:52 +57 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: (tearDownAll)
+01:52 +57 -1: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart
+01:54 +57 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: (setUpAll)
+01:54 +57 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: second pointer lock during snapped drag survives release and has ordered undo/redo
+01:58 +58 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: second pointer hide during snapped drag survives release and has ordered undo/redo
+02:00 +59 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: second pointer delete during snapped drag survives release and has ordered undo/redo
+02:01 +60 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: undo during pending drag commits then undoes drag without losing redo or earlier history
+02:02 +61 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: selecting B during A drag immediately clears guides and old pointer cannot move either layer
+02:03 +62 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: stationary clamped drag restores pending autosave on release
+02:03 +63 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: stationary clamped drag restores pending autosave on cancel
+02:04 +64 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: stationary clamped drag restores pending autosave on selection
+02:05 +65 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: redo with pending drag preserves the new edit and cannot resurrect the abandoned history branch
+02:06 +66 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: (tearDownAll)
+02:06 +66 -1: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart
+02:11 +66 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: (setUpAll)
+02:11 +66 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 静态文字样式只出现一组半像素字距控件，默认值为零
+02:17 +67 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: background 样式不暴露字距且切选不会污染其他类型
+02:19 +68 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: time 样式不暴露字距且切选不会污染其他类型
+02:22 +69 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: date 样式不暴露字距且切选不会污染其他类型
+02:24 +70 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: battery 样式不暴露字距且切选不会污染其他类型
+02:26 +71 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: steps 样式不暴露字距且切选不会污染其他类型
+02:28 +72 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: image 样式不暴露字距且切选不会污染其他类型
+02:29 +73 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: seconds 样式不暴露字距且切选不会污染其他类型
+02:30 +74 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 锁定静态文字不暴露字距控件或改变既有字距
+02:30 +75 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距真实拖动即时更新画布，release 仅提交一次并延迟800ms保存
+02:31 +76 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距真实拖动即时更新画布，cancel 仅提交一次并延迟800ms保存
+02:32 +77 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距重置为零可独立撤销重做，未选中文字和其他样式不变
+02:33 +78 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调
+02:34 +79 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 按住字距第二指预览，忙时释放后返回：提交一次并恢复自动保存
+02:35 +80 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 按住字距第二指预览，忙时释放后返回：零变化不产生空历史
+02:37 +81 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 切换面板会结束字距事务，返回样式后旧回调不能复活或新增history
+02:38 +82 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间lock 后旧回调与旧指针均失效且不追加history
+02:39 +83 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间delete 后旧回调与旧指针均失效且不追加history
+02:40 +84 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间undo 后旧回调与旧指针均失效且不追加history
+02:40 +85 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距800ms自动保存写入真实仓库，重新加载并重开编辑器保留值
+02:42 +86 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: (tearDownAll)
+02:42 +86 -1: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart
+02:44 +86 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: (setUpAll)
+02:44 +86 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: time 仅显示整数数字间距控件，默认零且未选中时隐藏
+02:49 +87 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: seconds 仅显示整数数字间距控件，默认零且未选中时隐藏
+02:50 +88 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: date 仅显示整数数字间距控件，默认零且未选中时隐藏
+02:51 +89 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: battery 仅显示整数数字间距控件，默认零且未选中时隐藏
+02:52 +90 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: steps 仅显示整数数字间距控件，默认零且未选中时隐藏
+02:53 +91 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 静态文字保留半像素字距，图片背景与锁定数字不显示数字间距
+02:55 +92 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 数字间距真实拖动以一像素步进更新文档，一次撤销且释放800ms后保存
+02:57 +93 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 重置数字间距只改目标样式并可独立撤销重做
+02:58 +94 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 零变化数字间距拖动不制造历史，并恢复此前被暂停的自动保存
+03:00 +95 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 数字A切选静态B再回A使旧回调失效，两种间距事务互不串改
+03:02 +96 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 数字间距拖动期间lock 后旧回调与旧指针不能追加历史
+03:03 +97 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 数字间距拖动期间delete 后旧回调与旧指针不能追加历史
+03:04 +98 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 数字间距拖动期间undo 后旧回调与旧指针不能追加历史
+03:04 +99 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 切换面板提交数字间距并拒绝旧回调，画布pan起始切选仍能继续移动
+03:05 +100 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 按住数字间距进入预览固定忙时快照，返回后提交一次并恢复保存
+03:11 +101 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: 数字间距800ms自动保存真实JSON，独立仓库加载并重开编辑器保留整数值
+03:13 +102 -1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_ui_test.dart: (tearDownAll)
+03:14 +102 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_ui_test.dart: 较早deferred保存完成仍不能在新滑杆owner按住时恢复autosave

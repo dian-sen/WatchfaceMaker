@@ -6,7 +6,7 @@ import sys
 
 def verify(text: str) -> None:
     assert re.search(
-        r"package: name='dev\.xiaom\.watchfacemaker' versionCode='18' versionName='0\.9\.3'",
+        r"package: name='dev\.xiaom\.watchfacemaker' versionCode='31' versionName='0\.9\.16'",
         text,
     ), 'Unexpected Maker identity/version'
     assert "application-label:'Watchface Maker'" in text, 'Unexpected Maker label'

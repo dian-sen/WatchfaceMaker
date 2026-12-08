@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:oronbox/src/commands/command_protocol.dart';
+import 'package:oronbox/src/core/storage/managed_temporary_files.dart';
 import 'package:oronbox/src/core/models/bt_models.dart';
 import 'package:oronbox/src/device/core/device_state.dart' as proto;
 import 'package:oronbox/src/features/devices/controllers/device_manager.dart';
@@ -33,11 +34,20 @@ class _Devices extends LocalDeviceManager {
 
 class _Host implements OronBoxCommandBus {
   final commands = <OronBoxCommand>[];
+  final stagedPaths = <String>[];
   @override
   Stream<CommandEvent> get events => const Stream.empty();
   @override
   Future<CommandResult> execute(OronBoxCommand c) async {
     commands.add(c);
+    if (c.method == 'task.enqueue') {
+      final command = c.params['command'];
+      if (command is Map) {
+        final params = command['params'];
+        final path = params is Map ? params['path'] : null;
+        if (path is String) stagedPaths.add(path);
+      }
+    }
     return CommandResult.success(
       c.method == 'queue.list' ? [] : 'synthetic-task',
     );
@@ -86,6 +96,11 @@ void main() {
   });
   tearDown(() async {
     container.dispose();
+    // The fake command bus accepts task.enqueue but has no worker to consume
+    // the staged install. Release the consumer leases before deleting the root.
+    for (final path in host.stagedPaths) {
+      await ManagedTemporaryFiles.release(path);
+    }
     binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('plugins.flutter.io/path_provider'),
       null,

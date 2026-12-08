@@ -1,0 +1,14 @@
+﻿
+Computing fixes in maker...
+Applying fixes...
+
+maker_text_rotation_test.dart
+  curly_braces_in_flow_control_structures - 3 fixes
+  prefer_interpolation_to_compose_strings - 29 fixes
+  unnecessary_import - 1 fix
+
+maker_text_rotation_ui_test.dart
+  curly_braces_in_flow_control_structures - 2 fixes
+  prefer_interpolation_to_compose_strings - 2 fixes
+
+37 fixes made in 2 files.

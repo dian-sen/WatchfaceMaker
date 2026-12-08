@@ -1,0 +1,6 @@
+﻿Analyzing maker, maker_ui_test.dart...
+
+   info - lib\src\features\maker\data\maker_project_history.dart:80:17 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - test\features\maker\maker_ui_test.dart:2568:62 - Unnecessary braces in a string interpolation. Try removing the braces. - unnecessary_brace_in_string_interps
+
+2 issues found.

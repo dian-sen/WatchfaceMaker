@@ -1,0 +1,98 @@
+﻿{
+  "schema": "watchfacemaker.unit-images-artifact-summary.v1",
+  "ok": false,
+  "phase": "target:band8pro",
+  "version": "0.9.16+31",
+  "sampleDirectory": "C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/docs/evidence/editor-0.9.16/unit-images-samples/unit-images-20261205T032718446614Z-9f9493a",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "archive": null,
+  "targets": [],
+  "pixelComparisons": [],
+  "maximumChannelError": 0,
+  "tolerance": 2,
+  "decodedImagePixels": 0,
+  "checks": {},
+  "rawRgbaHashEvidence": {
+    "decodedPngHashesComputed": 10,
+    "decodedPngHashesEqualDeclaredRawHashes": 10,
+    "independentDigitRawHashesWithoutExportedBytes": 10,
+    "mismatches": [],
+    "declaredRawComparisons": [
+      {
+        "comparison": "band8pro/group-0-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      }
+    ],
+    "maximumDeclaredRawStraightRgbaChannelError": 0,
+    "digestEqualityIsNotPixelTolerance": true,
+    "rawByteEquivalenceClaimedForMismatches": false
+  },
+  "files": 511,
+  "bytes": 2007444,
+  "pngs": 492,
+  "candidateBins": 3,
+  "manifestSha256": "041a4e9653959b8c5cb021ef85ab64c687e2d44bc5596956021108536b0686a4",
+  "testsPassed": 24,
+  "status": "failed",
+  "error": {
+    "type": "VerificationError",
+    "message": "band8pro: output digit height/builtin metric bounds"
+  }
+}

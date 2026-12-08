@@ -1,0 +1,474 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 静态文字样式只出现一组半像素字距控件，默认值为零
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:279:12)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  静态文字样式只出现一组半像素字距控件，默认值为零
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +0 -1: 静态文字样式只出现一组半像素字距控件，默认值为零 [E]
+  Test failed. See exception logs above.
+  The test description was: 静态文字样式只出现一组半像素字距控件，默认值为零
+  
+00:06 +0 -1: background 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  background 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +0 -2: background 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: background 样式不暴露字距且切选不会污染其他类型
+  
+00:08 +0 -2: time 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  time 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +0 -3: time 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: time 样式不暴露字距且切选不会污染其他类型
+  
+00:11 +0 -3: date 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  date 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:14 +0 -4: date 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: date 样式不暴露字距且切选不会污染其他类型
+  
+00:14 +0 -4: battery 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  battery 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:15 +0 -5: battery 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: battery 样式不暴露字距且切选不会污染其他类型
+  
+00:15 +0 -5: steps 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  steps 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:17 +0 -6: steps 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: steps 样式不暴露字距且切选不会污染其他类型
+  
+00:17 +0 -6: image 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  image 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:19 +0 -7: image 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: image 样式不暴露字距且切选不会污染其他类型
+  
+00:19 +0 -7: seconds 样式不暴露字距且切选不会污染其他类型
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:312:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  seconds 样式不暴露字距且切选不会污染其他类型
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:21 +0 -8: seconds 样式不暴露字距且切选不会污染其他类型 [E]
+  Test failed. See exception logs above.
+  The test description was: seconds 样式不暴露字距且切选不会污染其他类型
+  
+00:21 +0 -8: 锁定静态文字不暴露字距控件或改变既有字距
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:326:12)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  锁定静态文字不暴露字距控件或改变既有字距
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:22 +0 -9: 锁定静态文字不暴露字距控件或改变既有字距 [E]
+  Test failed. See exception logs above.
+  The test description was: 锁定静态文字不暴露字距控件或改变既有字距
+  
+00:22 +0 -9: 字距真实拖动即时更新画布，release 仅提交一次并延迟800ms保存
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:395:11)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  字距真实拖动即时更新画布，release 仅提交一次并延迟800ms保存
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:23 +0 -10: 字距真实拖动即时更新画布，release 仅提交一次并延迟800ms保存 [E]
+  Test failed. See exception logs above.
+  The test description was: 字距真实拖动即时更新画布，release 仅提交一次并延迟800ms保存
+  
+00:23 +0 -10: 字距真实拖动即时更新画布，cancel 仅提交一次并延迟800ms保存
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:395:11)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  字距真实拖动即时更新画布，cancel 仅提交一次并延迟800ms保存
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:25 +0 -11: 字距真实拖动即时更新画布，cancel 仅提交一次并延迟800ms保存 [E]
+  Test failed. See exception logs above.
+  The test description was: 字距真实拖动即时更新画布，cancel 仅提交一次并延迟800ms保存
+  
+00:25 +0 -11: 字距重置为零可独立撤销重做，未选中文字和其他样式不变
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:430:12)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  字距重置为零可独立撤销重做，未选中文字和其他样式不变
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:27 +0 -12: 字距重置为零可独立撤销重做，未选中文字和其他样式不变 [E]
+  Test failed. See exception logs above.
+  The test description was: 字距重置为零可独立撤销重做，未选中文字和其他样式不变
+  
+00:27 +0 -12: A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      _lateCallbacks (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:202:19)
+#3      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:452:11)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:28 +0 -13: A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调 [E]
+  Test failed. See exception logs above.
+  The test description was: A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调
+  
+00:28 +0 -13: 按住字距第二指预览，忙时释放后返回：提交一次并恢复自动保存
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:538:16)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  按住字距第二指预览，忙时释放后返回：提交一次并恢复自动保存
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:30 +0 -14: 按住字距第二指预览，忙时释放后返回：提交一次并恢复自动保存 [E]
+  Test failed. See exception logs above.
+  The test description was: 按住字距第二指预览，忙时释放后返回：提交一次并恢复自动保存
+  
+00:30 +0 -14: 按住字距第二指预览，忙时释放后返回：零变化不产生空历史
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:538:16)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  按住字距第二指预览，忙时释放后返回：零变化不产生空历史
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:31 +0 -15: 按住字距第二指预览，忙时释放后返回：零变化不产生空历史 [E]
+  Test failed. See exception logs above.
+  The test description was: 按住字距第二指预览，忙时释放后返回：零变化不产生空历史
+  
+00:31 +0 -15: 切换面板会结束字距事务，返回样式后旧回调不能复活或新增history
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      _lateCallbacks (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:202:19)
+#3      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:606:11)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  切换面板会结束字距事务，返回样式后旧回调不能复活或新增history
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:32 +0 -16: 切换面板会结束字距事务，返回样式后旧回调不能复活或新增history [E]
+  Test failed. See exception logs above.
+  The test description was: 切换面板会结束字距事务，返回样式后旧回调不能复活或新增history
+  
+00:32 +0 -16: A字距拖动期间lock 后旧回调与旧指针均失效且不追加history
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      _lateCallbacks (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:202:19)
+#3      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:657:13)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  A字距拖动期间lock 后旧回调与旧指针均失效且不追加history
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:33 +0 -17: A字距拖动期间lock 后旧回调与旧指针均失效且不追加history [E]
+  Test failed. See exception logs above.
+  The test description was: A字距拖动期间lock 后旧回调与旧指针均失效且不追加history
+  
+00:33 +0 -17: A字距拖动期间delete 后旧回调与旧指针均失效且不追加history
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _undoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:117:12)
+#2      _lateCallbacks (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:202:19)
+#3      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:657:13)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  A字距拖动期间delete 后旧回调与旧指针均失效且不追加history
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:34 +0 -18: A字距拖动期间delete 后旧回调与旧指针均失效且不追加history [E]
+  Test failed. See exception logs above.
+  The test description was: A字距拖动期间delete 后旧回调与旧指针均失效且不追加history
+  
+00:34 +0 -18: A字距拖动期间undo 后旧回调与旧指针均失效且不追加history
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      _redoEnabled (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:120:12)
+#2      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart:653:18)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  A字距拖动期间undo 后旧回调与旧指针均失效且不追加history
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:35 +0 -19: A字距拖动期间undo 后旧回调与旧指针均失效且不追加history [E]
+  Test failed. See exception logs above.
+  The test description was: A字距拖动期间undo 后旧回调与旧指针均失效且不追加history
+  
+00:35 +0 -19: 字距800ms自动保存写入真实仓库，重新加载并重开编辑器保留值
+10:35 +0 -20: 字距800ms自动保存写入真实仓库，重新加载并重开编辑器保留值 [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
+10:35 +0 -20: (tearDownAll)
+10:35 +0 -20: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间delete 后旧回调与旧指针均失效且不追加history
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间lock 后旧回调与旧指针均失效且不追加history
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间undo 后旧回调与旧指针均失效且不追加history
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调
+  ... and 16 more

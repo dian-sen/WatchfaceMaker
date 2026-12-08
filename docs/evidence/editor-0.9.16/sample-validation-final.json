@@ -1,0 +1,3369 @@
+﻿{
+  "schema": "watchfacemaker.unit-images-artifact-summary.v1",
+  "ok": true,
+  "phase": "complete",
+  "version": "0.9.16+31",
+  "sampleDirectory": "C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/docs/evidence/editor-0.9.16/unit-images-samples/unit-images-20261205T032718446614Z-9f9493a",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "archive": null,
+  "targets": [
+    {
+      "targetId": "band8pro",
+      "canvas": {
+        "width": 336,
+        "height": 480
+      },
+      "embeddedPreview": {
+        "width": 230,
+        "height": 328
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "binSha256": "79c1cb4f8426dec438e7cd52793b717d81d39754e568f8f1895ae69c6af543b9",
+      "binBytes": 349389,
+      "decodedResourceBytesDeclared": 1058608,
+      "decodedPixelBytesLowerBound": 1056792,
+      "files": 170,
+      "pngs": 164,
+      "candidateBins": 1,
+      "numericGroups": 12,
+      "digitImages": 120,
+      "unitImages": 12,
+      "independentUnitImages": 12,
+      "csvRows": 132,
+      "sourceAssets": [
+        {
+          "id": "unit-source",
+          "file": "assets/56cabb663cea36a23d7954497dac41bf950c8a79add40a14957fb64fa85b7784.png",
+          "bytes": 151,
+          "sha256": "56cabb663cea36a23d7954497dac41bf950c8a79add40a14957fb64fa85b7784",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 7,
+          "height": 11,
+          "frames": 1
+        },
+        {
+          "id": "digit0",
+          "file": "assets/f0a66aab6938a7b952d475aaea89fde1772716a3a8753e5d7ae3a4b6ecc71a46.png",
+          "bytes": 107,
+          "sha256": "f0a66aab6938a7b952d475aaea89fde1772716a3a8753e5d7ae3a4b6ecc71a46",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit1",
+          "file": "assets/7e36aca3c984a6832871e0fadd70c9f4c0c82ef636e32a1f55506424c86559ca.png",
+          "bytes": 110,
+          "sha256": "7e36aca3c984a6832871e0fadd70c9f4c0c82ef636e32a1f55506424c86559ca",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit2",
+          "file": "assets/38f3983e7c02c35c017b33096d59eb2883d9a5962c15d399ba564c121049285f.png",
+          "bytes": 109,
+          "sha256": "38f3983e7c02c35c017b33096d59eb2883d9a5962c15d399ba564c121049285f",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit3",
+          "file": "assets/9c94ddb5e297c4297b7a2a9f0db54c310c993c020b8fa7e59bde1633424cd64c.png",
+          "bytes": 107,
+          "sha256": "9c94ddb5e297c4297b7a2a9f0db54c310c993c020b8fa7e59bde1633424cd64c",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit4",
+          "file": "assets/5a4bd2361d89d03ddaacfbe8e8391eb5c3380ada357bbb37731d1973d4bc9b56.png",
+          "bytes": 109,
+          "sha256": "5a4bd2361d89d03ddaacfbe8e8391eb5c3380ada357bbb37731d1973d4bc9b56",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit5",
+          "file": "assets/c9f3cc82fbebb3c9be1f605b283efa9c0f638451e9fd7660a79d16fc99bac65c.png",
+          "bytes": 107,
+          "sha256": "c9f3cc82fbebb3c9be1f605b283efa9c0f638451e9fd7660a79d16fc99bac65c",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit6",
+          "file": "assets/0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd.png",
+          "bytes": 112,
+          "sha256": "0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit7",
+          "file": "assets/1a8958649f7a22120c68a90c708032e672de03426bec72e15906672856199857.png",
+          "bytes": 110,
+          "sha256": "1a8958649f7a22120c68a90c708032e672de03426bec72e15906672856199857",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit8",
+          "file": "assets/f7c02bf29f2a006374107cce63cc3784065f2b7d4ba7e0b07daef4929c24dd25.png",
+          "bytes": 114,
+          "sha256": "f7c02bf29f2a006374107cce63cc3784065f2b7d4ba7e0b07daef4929c24dd25",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit9",
+          "file": "assets/ec212e40d8aaddf4953ded0e7722b7d71d7d03edf0fab86e5208b2969b92ad47.png",
+          "bytes": 109,
+          "sha256": "ec212e40d8aaddf4953ded0e7722b7d71d7d03edf0fab86e5208b2969b92ad47",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        }
+      ],
+      "canonicalProjectSha256": "4146530964c91605140bc6b36f5f81dfb0a7e00c0be6d0ca19606c7a55ff799a",
+      "pixelComparisons": 17,
+      "maximumChannelError": 0,
+      "rawRgbaComparisonsDeclared": 132,
+      "maximumDeclaredRawStraightRgbaChannelError": 0,
+      "embeddedPreviewComparedAtSameSize": false
+    },
+    {
+      "targetId": "band9pro",
+      "canvas": {
+        "width": 336,
+        "height": 480
+      },
+      "embeddedPreview": {
+        "width": 230,
+        "height": 328
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "binSha256": "4cad8877497a3394f56a73a9b876f43d10cb658b42edd6f7f543c6c95116e345",
+      "binBytes": 349389,
+      "decodedResourceBytesDeclared": 1058608,
+      "decodedPixelBytesLowerBound": 1056792,
+      "files": 170,
+      "pngs": 164,
+      "candidateBins": 1,
+      "numericGroups": 12,
+      "digitImages": 120,
+      "unitImages": 12,
+      "independentUnitImages": 12,
+      "csvRows": 132,
+      "sourceAssets": [
+        {
+          "id": "unit-source",
+          "file": "assets/56cabb663cea36a23d7954497dac41bf950c8a79add40a14957fb64fa85b7784.png",
+          "bytes": 151,
+          "sha256": "56cabb663cea36a23d7954497dac41bf950c8a79add40a14957fb64fa85b7784",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 7,
+          "height": 11,
+          "frames": 1
+        },
+        {
+          "id": "digit0",
+          "file": "assets/f0a66aab6938a7b952d475aaea89fde1772716a3a8753e5d7ae3a4b6ecc71a46.png",
+          "bytes": 107,
+          "sha256": "f0a66aab6938a7b952d475aaea89fde1772716a3a8753e5d7ae3a4b6ecc71a46",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit1",
+          "file": "assets/7e36aca3c984a6832871e0fadd70c9f4c0c82ef636e32a1f55506424c86559ca.png",
+          "bytes": 110,
+          "sha256": "7e36aca3c984a6832871e0fadd70c9f4c0c82ef636e32a1f55506424c86559ca",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit2",
+          "file": "assets/38f3983e7c02c35c017b33096d59eb2883d9a5962c15d399ba564c121049285f.png",
+          "bytes": 109,
+          "sha256": "38f3983e7c02c35c017b33096d59eb2883d9a5962c15d399ba564c121049285f",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit3",
+          "file": "assets/9c94ddb5e297c4297b7a2a9f0db54c310c993c020b8fa7e59bde1633424cd64c.png",
+          "bytes": 107,
+          "sha256": "9c94ddb5e297c4297b7a2a9f0db54c310c993c020b8fa7e59bde1633424cd64c",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit4",
+          "file": "assets/5a4bd2361d89d03ddaacfbe8e8391eb5c3380ada357bbb37731d1973d4bc9b56.png",
+          "bytes": 109,
+          "sha256": "5a4bd2361d89d03ddaacfbe8e8391eb5c3380ada357bbb37731d1973d4bc9b56",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit5",
+          "file": "assets/c9f3cc82fbebb3c9be1f605b283efa9c0f638451e9fd7660a79d16fc99bac65c.png",
+          "bytes": 107,
+          "sha256": "c9f3cc82fbebb3c9be1f605b283efa9c0f638451e9fd7660a79d16fc99bac65c",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit6",
+          "file": "assets/0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd.png",
+          "bytes": 112,
+          "sha256": "0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit7",
+          "file": "assets/1a8958649f7a22120c68a90c708032e672de03426bec72e15906672856199857.png",
+          "bytes": 110,
+          "sha256": "1a8958649f7a22120c68a90c708032e672de03426bec72e15906672856199857",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit8",
+          "file": "assets/f7c02bf29f2a006374107cce63cc3784065f2b7d4ba7e0b07daef4929c24dd25.png",
+          "bytes": 114,
+          "sha256": "f7c02bf29f2a006374107cce63cc3784065f2b7d4ba7e0b07daef4929c24dd25",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit9",
+          "file": "assets/ec212e40d8aaddf4953ded0e7722b7d71d7d03edf0fab86e5208b2969b92ad47.png",
+          "bytes": 109,
+          "sha256": "ec212e40d8aaddf4953ded0e7722b7d71d7d03edf0fab86e5208b2969b92ad47",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        }
+      ],
+      "canonicalProjectSha256": "27350a16e0ef5bd06e569ea3103d2c6a09db420847a16ecaeda92957eab78428",
+      "pixelComparisons": 17,
+      "maximumChannelError": 0,
+      "rawRgbaComparisonsDeclared": 132,
+      "maximumDeclaredRawStraightRgbaChannelError": 0,
+      "embeddedPreviewComparedAtSameSize": false
+    },
+    {
+      "targetId": "band10",
+      "canvas": {
+        "width": 212,
+        "height": 520
+      },
+      "embeddedPreview": {
+        "width": 212,
+        "height": 520
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "binSha256": "4564827d2cb255a7158eb98db429112e2432464dfaed92dd7498fa5be7b70481",
+      "binBytes": 487787,
+      "decodedResourceBytesDeclared": 993648,
+      "decodedPixelBytesLowerBound": 991832,
+      "files": 170,
+      "pngs": 164,
+      "candidateBins": 1,
+      "numericGroups": 12,
+      "digitImages": 120,
+      "unitImages": 12,
+      "independentUnitImages": 12,
+      "csvRows": 132,
+      "sourceAssets": [
+        {
+          "id": "unit-source",
+          "file": "assets/56cabb663cea36a23d7954497dac41bf950c8a79add40a14957fb64fa85b7784.png",
+          "bytes": 151,
+          "sha256": "56cabb663cea36a23d7954497dac41bf950c8a79add40a14957fb64fa85b7784",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 7,
+          "height": 11,
+          "frames": 1
+        },
+        {
+          "id": "digit0",
+          "file": "assets/f0a66aab6938a7b952d475aaea89fde1772716a3a8753e5d7ae3a4b6ecc71a46.png",
+          "bytes": 107,
+          "sha256": "f0a66aab6938a7b952d475aaea89fde1772716a3a8753e5d7ae3a4b6ecc71a46",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit1",
+          "file": "assets/7e36aca3c984a6832871e0fadd70c9f4c0c82ef636e32a1f55506424c86559ca.png",
+          "bytes": 110,
+          "sha256": "7e36aca3c984a6832871e0fadd70c9f4c0c82ef636e32a1f55506424c86559ca",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit2",
+          "file": "assets/38f3983e7c02c35c017b33096d59eb2883d9a5962c15d399ba564c121049285f.png",
+          "bytes": 109,
+          "sha256": "38f3983e7c02c35c017b33096d59eb2883d9a5962c15d399ba564c121049285f",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit3",
+          "file": "assets/9c94ddb5e297c4297b7a2a9f0db54c310c993c020b8fa7e59bde1633424cd64c.png",
+          "bytes": 107,
+          "sha256": "9c94ddb5e297c4297b7a2a9f0db54c310c993c020b8fa7e59bde1633424cd64c",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit4",
+          "file": "assets/5a4bd2361d89d03ddaacfbe8e8391eb5c3380ada357bbb37731d1973d4bc9b56.png",
+          "bytes": 109,
+          "sha256": "5a4bd2361d89d03ddaacfbe8e8391eb5c3380ada357bbb37731d1973d4bc9b56",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit5",
+          "file": "assets/c9f3cc82fbebb3c9be1f605b283efa9c0f638451e9fd7660a79d16fc99bac65c.png",
+          "bytes": 107,
+          "sha256": "c9f3cc82fbebb3c9be1f605b283efa9c0f638451e9fd7660a79d16fc99bac65c",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit6",
+          "file": "assets/0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd.png",
+          "bytes": 112,
+          "sha256": "0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit7",
+          "file": "assets/1a8958649f7a22120c68a90c708032e672de03426bec72e15906672856199857.png",
+          "bytes": 110,
+          "sha256": "1a8958649f7a22120c68a90c708032e672de03426bec72e15906672856199857",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit8",
+          "file": "assets/f7c02bf29f2a006374107cce63cc3784065f2b7d4ba7e0b07daef4929c24dd25.png",
+          "bytes": 114,
+          "sha256": "f7c02bf29f2a006374107cce63cc3784065f2b7d4ba7e0b07daef4929c24dd25",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        },
+        {
+          "id": "digit9",
+          "file": "assets/ec212e40d8aaddf4953ded0e7722b7d71d7d03edf0fab86e5208b2969b92ad47.png",
+          "bytes": 109,
+          "sha256": "ec212e40d8aaddf4953ded0e7722b7d71d7d03edf0fab86e5208b2969b92ad47",
+          "mimeType": "image/png",
+          "decodedFormat": "PNG",
+          "width": 3,
+          "height": 5,
+          "frames": 1
+        }
+      ],
+      "canonicalProjectSha256": "3f540345316d78b869cb83a01db524390fcd1cbd4a7a9cc7a39f6e036a12a649",
+      "pixelComparisons": 20,
+      "maximumChannelError": 0,
+      "rawRgbaComparisonsDeclared": 132,
+      "maximumDeclaredRawStraightRgbaChannelError": 0,
+      "embeddedPreviewComparedAtSameSize": true
+    }
+  ],
+  "pixelComparisons": [
+    {
+      "comparison": "band8pro/group-0-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-1-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-2-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-3-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-4-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-5-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-6-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-7-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-8-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-9-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-10-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/group-11-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/sample-0-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/sample-1-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/sample-2-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band8pro/preview-full-vs-independent",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/preview-full-vs-readback",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/group-0-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-1-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-2-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-3-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-4-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-5-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-6-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-7-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-8-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-9-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-10-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/group-11-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/sample-0-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/sample-1-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/sample-2-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band9pro/preview-full-vs-independent",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/preview-full-vs-readback",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/group-0-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-1-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-2-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-3-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-4-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-5-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-6-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-7-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-8-unit.png",
+      "pixels": 176,
+      "rgbaChannels": 704,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-9-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-10-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/group-11-unit.png",
+      "pixels": 187,
+      "rgbaChannels": 748,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/sample-0-readback.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/sample-1-readback.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/sample-2-readback.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2,
+      "declaredRawStraightRgbaMaximumChannelError": 0,
+      "decodedPngErrorEqualsDeclaredRawError": true
+    },
+    {
+      "comparison": "band10/preview-full-vs-independent",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/preview-full-vs-readback",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/embedded-vs-full-same-size",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/embedded-vs-independent-same-size",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/embedded-vs-readback-same-size",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maximumChannelError": 0,
+      "tolerance": 2
+    }
+  ],
+  "maximumChannelError": 0,
+  "tolerance": 2,
+  "decodedImagePixels": 3380600,
+  "checks": {
+    "safeRelativePathsNoTraversalDeviceNamesOrCaseCollisions": true,
+    "noSymlinksHardlinksOrReparsePointsIncludingAncestors": true,
+    "boundedExactTreeAndUnchangedSourceSnapshot": true,
+    "filesSha256CompleteAndRecomputed": true,
+    "allPngCrcIendDecodeDimensions": true,
+    "sourcePngJpegMimeBytesShaAndDimensions": true,
+    "originalUnitAndTenAsymmetric3x5DigitAssets": true,
+    "slotCountedSourceTableAndUnitAndSceneBudgets": true,
+    "canonicalProjectSourceColorOpacityZeroSpacingAndUnitMetadata": true,
+    "reportCandidateTargetPreviewBudgetsAnd12NumericWidgets": true,
+    "threePreviewPairsAnd12UnitPairsPerTargetWithinTolerance2": true,
+    "numericCsv11OrderedRowsPerGroupMatchesMetadataAndPngAlpha": true,
+    "portableJsonEmbeddedAssetsAndWfprojectExactOriginalBytes": true,
+    "noLocalHistoryOrRecoveryFieldsOrPaths": true,
+    "rawRgbaHashDeclarationsAndErrorMetadataConsistent": true,
+    "allDecodedPngHashesEqualDeclaredRawStraightRgba": true,
+    "independentDigitRawRgbaHashesRecomputed": false,
+    "binStructureParsedByPython": false,
+    "archivesNeverExtracted": true
+  },
+  "rawRgbaHashEvidence": {
+    "decodedPngHashesComputed": 432,
+    "decodedPngHashesEqualDeclaredRawHashes": 432,
+    "independentDigitRawHashesWithoutExportedBytes": 360,
+    "mismatches": [],
+    "declaredRawComparisons": [
+      {
+        "comparison": "band8pro/group-0-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-0-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-1-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-2-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-3-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-4-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-5-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-6-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-7-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-8-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-9-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-10-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band8pro/group-11-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-0-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-1-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-2-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-3-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-4-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-5-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-6-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-7-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-8-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-9-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-10-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band9pro/group-11-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-0-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-1-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-2-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-3-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-4-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-5-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-6-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-7-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-8-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-9-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-10-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-0.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-1.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-2.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-3.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-4.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-5.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-6.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-7.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-8.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-digit-9.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      },
+      {
+        "comparison": "band10/group-11-unit.png",
+        "maximumChannelErrorDeclared": 0,
+        "actualHashEqualsExpectedHash": true,
+        "rawPixelsIndependentlyRecomputed": false
+      }
+    ],
+    "maximumDeclaredRawStraightRgbaChannelError": 0,
+    "digestEqualityIsNotPixelTolerance": true,
+    "rawByteEquivalenceClaimedForMismatches": false
+  },
+  "files": 511,
+  "bytes": 2007444,
+  "pngs": 492,
+  "candidateBins": 3,
+  "manifestSha256": "041a4e9653959b8c5cb021ef85ab64c687e2d44bc5596956021108536b0686a4",
+  "testsPassed": 24,
+  "verificationLimits": [
+    "testsPassed and actualBytesReinspected are writer declarations, not a rerun of the Dart suite.",
+    "Raw numeric BIN flags, single-resource indexes and raw RGBA resource buffers are checked by the Dart regression, not independently parsed here.",
+    "Independent digit rawStraightRgba bytes are absent. Their hashes/error values are syntax- and cross-metadata-checked, not independently recomputed.",
+    "Builtin font metrics are measured by the independent Dart TextPainter oracle; Python validates decoded dimensions and fit, not fontSize-to-height equivalence.",
+    "For resized 230x328 embedded previews only dimensions/PNG/file SHA are verified here; the original Dart Canvas resize oracle remains Dart evidence."
+  ],
+  "status": "artifacts-verified-with-explicit-raw-rgba-evidence-limits"
+}

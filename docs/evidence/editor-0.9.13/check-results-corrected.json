@@ -1,0 +1,18 @@
+﻿[
+    {
+        "exitCode":  0,
+        "check":  "format-fixture"
+    },
+    {
+        "exitCode":  0,
+        "check":  "ui-shard-0-corrected"
+    },
+    {
+        "exitCode":  0,
+        "check":  "analyze-corrected"
+    },
+    {
+        "exitCode":  0,
+        "check":  "format-corrected"
+    }
+]

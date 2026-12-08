@@ -1,0 +1,20 @@
+﻿{
+    "name":  "format-core-initial",
+    "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+    "arguments":  [
+                      "format",
+                      "lib/src/features/maker/domain/maker_models.dart",
+                      "lib/src/features/maker/domain/watchface_project.dart",
+                      "lib/src/features/maker/data/maker_project_repository.dart",
+                      "lib/src/features/maker/compiler/maker_project_scene_adapter.dart",
+                      "lib/src/features/maker/compiler/maker_scene_rasterizer.dart",
+                      "lib/src/features/maker/compiler/maker_project_rasterizer.dart",
+                      "lib/src/features/maker/presentation/maker_text_metrics.dart",
+                      "lib/src/features/maker/presentation/maker_image_plan.dart",
+                      "test/features/maker/maker_unit_image_repository_test.dart"
+                  ],
+    "log":  "docs\\evidence\\editor-0.9.16\\format-core-initial.utf8.log",
+    "startedAtUtc":  "2026-12-04T20:56:50.8094117Z",
+    "finishedAtUtc":  "2026-12-04T20:57:04.0406768Z",
+    "exitCode":  0
+}

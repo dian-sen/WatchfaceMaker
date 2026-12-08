@@ -1,0 +1,93 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: (setUpAll)
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: legacy projects default missing letterSpacing to zero
+00:00 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: zero, fractional and maximum spacing survive style and project JSON
+00:00 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: malformed, negative, excessive and nonfinite spacing is rejected
+00:00 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: background nonzero spacing is rejected at model and export boundaries
+00:00 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: time nonzero spacing is rejected at model and export boundaries
+00:00 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: date nonzero spacing is rejected at model and export boundaries
+00:00 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: battery nonzero spacing is rejected at model and export boundaries
+00:00 +7: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: steps nonzero spacing is rejected at model and export boundaries
+00:00 +8: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: image nonzero spacing is rejected at model and export boundaries
+00:00 +9: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: seconds nonzero spacing is rejected at model and export boundaries
+00:00 +10: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: spacing edits participate in dirty state, undo and redo
+00:00 +11: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: component copies retain spacing and change independently
+00:00 +12: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: profile adaptation scales spacing with fonts, including hidden locked text
+00:01 +13: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: save, reopen, JSON/ZIP import, duplicate and restore preserve spacing
+00:02 +14: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: diagnostics and export reject spacing-only and subpixel overflow
+00:04 +15: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: overflow repair keeps spacing and refuses a false minimum-size fit
+00:05 +16: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: numeric measurements never inherit static text spacing
+00:05 +17: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: band8pro actual BIN, editor and previews match independent spacing oracles
+00:07 +18: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: band9pro actual BIN, editor and previews match independent spacing oracles
+00:09 +19: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: band10 actual BIN, editor and previews match independent spacing oracles
+00:11 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_test.dart: (tearDownAll)
+00:11 +20: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart
+00:16 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: (setUpAll)
+00:16 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 静态文字样式只出现一组半像素字距控件，默认值为零
+00:24 +21: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: background 样式不暴露字距且切选不会污染其他类型
+00:28 +22: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: time 样式不暴露字距且切选不会污染其他类型
+00:32 +23: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: date 样式不暴露字距且切选不会污染其他类型
+00:36 +24: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: battery 样式不暴露字距且切选不会污染其他类型
+00:39 +25: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: steps 样式不暴露字距且切选不会污染其他类型
+00:41 +26: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: image 样式不暴露字距且切选不会污染其他类型
+00:44 +27: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: seconds 样式不暴露字距且切选不会污染其他类型
+00:46 +28: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 锁定静态文字不暴露字距控件或改变既有字距
+00:47 +29: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距真实拖动即时更新画布，release 仅提交一次并延迟800ms保存
+00:49 +30: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距真实拖动即时更新画布，cancel 仅提交一次并延迟800ms保存
+00:51 +31: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距重置为零可独立撤销重做，未选中文字和其他样式不变
+00:53 +32: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A拖动切选B后旧字距回调不能串改，回切A及B新事务也不复活旧回调
+00:56 +33: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 按住字距第二指预览，忙时释放后返回：提交一次并恢复自动保存
+00:59 +34: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 按住字距第二指预览，忙时释放后返回：零变化不产生空历史
+01:01 +35: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 切换面板会结束字距事务，返回样式后旧回调不能复活或新增history
+01:03 +36: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间lock 后旧回调与旧指针均失效且不追加history
+01:05 +37: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间delete 后旧回调与旧指针均失效且不追加history
+01:06 +38: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: A字距拖动期间undo 后旧回调与旧指针均失效且不追加history
+01:08 +39: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: 字距800ms自动保存写入真实仓库，重新加载并重开编辑器保留值
+01:11 +40: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_letter_spacing_ui_test.dart: (tearDownAll)
+01:12 +40: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart
+01:17 +40: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: (setUpAll)
+01:17 +40: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: inside both axes
+01:20 +41: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: at inclusive 5px limit
+01:20 +42: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: outside both axes
+01:20 +43: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: only x inside
+01:20 +44: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band9 0.5x: only y inside
+01:21 +45: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: inside both axes
+01:21 +46: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: at inclusive 5px limit
+01:21 +47: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: outside both axes
+01:21 +48: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: only x inside
+01:21 +49: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band8pro 1.0x: only y inside
+01:21 +50: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: inside both axes
+01:22 +51: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: at inclusive 5px limit
+01:22 +52: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: outside both axes
+01:22 +53: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: only x inside
+01:22 +54: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: center snap band10 2.0x: only y inside
+01:22 +55: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: small updates escape snap without losing raw travel at 0.5 x
+01:22 +56: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: small updates escape snap without losing raw travel at 2.0 x
+01:23 +57: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: clamp at left/top reverses immediately
+01:23 +58: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: clamp at right/bottom reverses immediately
+01:23 +59: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: oversized x axis does not prevent other axis snapping
+01:23 +60: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: oversized y axis does not prevent other axis snapping
+01:23 +61: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: end clears guides and raw position before next gesture
+01:23 +62: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: cancel clears guides and raw position before next gesture
+01:23 +63: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: locked component cannot move or show guides
+01:24 +64: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: background component cannot move or show guides
+01:24 +65: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: hidden component cannot move or show guides
+01:24 +66: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: static selection and real down/up do not snap or show guides
+01:24 +67: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: read-only Canvas ignores real drag without guides or mutation
+01:24 +68: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: Editor multi-update snapped drag is one undo and precise redo
+01:29 +69: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: Editor stationary down/up leaves history empty; preview drag is read-only
+01:31 +70: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: active guides cannot enter actual PNG or compiled BIN bytes/pixels
+01:33 +71: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: (tearDownAll)
+01:33 +71: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart
+01:36 +71: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: (setUpAll)
+01:36 +71: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: second pointer lock during snapped drag survives release and has ordered undo/redo
+01:43 +72: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: second pointer hide during snapped drag survives release and has ordered undo/redo
+01:45 +73: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: second pointer delete during snapped drag survives release and has ordered undo/redo
+01:45 +74: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: undo during pending drag commits then undoes drag without losing redo or earlier history
+01:47 +75: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: selecting B during A drag immediately clears guides and old pointer cannot move either layer
+01:49 +76: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: stationary clamped drag restores pending autosave on release
+01:50 +77: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: stationary clamped drag restores pending autosave on cancel
+01:52 +78: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: stationary clamped drag restores pending autosave on selection
+01:54 +79: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: redo with pending drag preserves the new edit and cannot resurrect the abandoned history branch
+01:56 +80: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_interruption_ui_test.dart: (tearDownAll)
+01:56 +80: All tests passed!

@@ -1,0 +1,16 @@
+﻿Analyzing 2 items...                                            
+
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_layer_rendering_test.dart:201:11 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_layer_rendering_test.dart:349:9 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_layer_rendering_test.dart:351:13 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_layer_rendering_test.dart:353:13 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_layer_rendering_test.dart:378:13 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_ui_test.dart:542:18 - prefer_interpolation_to_compose_strings
+
+flutter.bat : 6 issues found. (ran in 39.0s)
+At line:5 char:1
++ & 'D:/WatchfaceTools/flutter/bin/flutter.bat' analyze --no-pub lib/sr ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (6 issues found. (ran in 39.0s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

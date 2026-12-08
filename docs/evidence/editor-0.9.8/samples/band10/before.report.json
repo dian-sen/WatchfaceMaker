@@ -1,0 +1,54 @@
+{
+  "schema": "watchfacemaker.bin-candidate.v1",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "target": {
+    "id": "band10",
+    "name": "小米手环 10",
+    "canvas": {
+      "width": 212,
+      "height": 520
+    },
+    "embeddedPreview": {
+      "width": 212,
+      "height": 520
+    },
+    "formatParameters": {
+      "deviceType": 466,
+      "headerFlag": 2048,
+      "styleCount": 1,
+      "compressedImages": true,
+      "listLengthExcludesTable": false
+    }
+  },
+  "candidate": {
+    "fileName": "388625850.band10.candidate.bin",
+    "sha256": "afccc99785f64c5043bf8b5bb5305030fbeb0927c2acf6e9ff54550b73721441",
+    "bytes": 723001,
+    "decodedResourceBytes": 882248,
+    "resourceSigns": [
+      0
+    ],
+    "faceId": "388625850",
+    "faceName": "恢复点工程",
+    "validation": "小米手环 10：文件头、固定画布/预览尺寸、定义表、资源偏移与长度、图片解码、数字数据源及边界校验通过；723001 字节；实验性候选，未真机验证。"
+  },
+  "numericWidgets": [],
+  "previewSample": {
+    "hour": 10,
+    "minute": 8,
+    "second": 0,
+    "year": 2026,
+    "month": 6,
+    "day": 18,
+    "battery": 86,
+    "steps": 6280
+  },
+  "limitations": "实验性静态 BIN；仅图片及时间（含秒）、日期、电量、步数数字控件；不含 AOD、Lua、动画和应用跳转。尚未真机验证。3.5MiB 是本软件安全预算，不是设备容量上限。",
+  "safetyBudgets": {
+    "encodedBytes": 3670016,
+    "decodedResourceBytes": 8388608,
+    "areFirmwareLimits": false
+  },
+  "installation": "Do not install. Validate on the named physical device first."
+}

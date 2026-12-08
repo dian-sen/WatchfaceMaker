@@ -1,0 +1,104 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.9+24",
+  "date": "2026-12-02",
+  "scope": {
+    "makerNonUiFiles": 30,
+    "relatedFiles": 8,
+    "makerUiFiles": [
+      "test/features/maker/maker_ui_test.dart",
+      "test/features/maker/maker_adaptation_ui_test.dart"
+    ],
+    "wholeInheritedRepository": false,
+    "androidBuild": false,
+    "installation": false,
+    "publication": false
+  },
+  "flutter": {
+    "passed": 456,
+    "skipped": 4,
+    "failed": 0,
+    "nonUi": {
+      "passed": 386,
+      "skipped": 3,
+      "log": "maker-regression-final.utf8.log"
+    },
+    "uiShard0": {
+      "passed": 28,
+      "skipped": 1,
+      "log": "ui-shard-0-final.utf8.log"
+    },
+    "uiShard1": {
+      "passed": 29,
+      "skipped": 0,
+      "log": "ui-shard-1-final.utf8.log"
+    },
+    "adaptationUi": {
+      "passed": 13,
+      "skipped": 0,
+      "log": "adaptation-ui-final.utf8.log"
+    },
+    "adaptationMatrix": {
+      "passed": 112,
+      "model": 74,
+      "repository": 35,
+      "actualBin": 3,
+      "includedInNonUi": true,
+      "log": "adaptation-model-samples.utf8.log"
+    }
+  },
+  "python": {
+    "passed": 45,
+    "failed": 0,
+    "addedPackagingTests": 23,
+    "syntheticPackagingFixturesNotFirmware": true,
+    "log": "python-tests-final.utf8.log"
+  },
+  "analyze": {
+    "exitCode": 0,
+    "diagnostics": 0,
+    "fatalInfos": true,
+    "log": "analyze-clean-final.utf8.log"
+  },
+  "format": {
+    "exitCode": 0,
+    "files": 74,
+    "changed": 0,
+    "log": "format-final.utf8.log"
+  },
+  "skippedReasons": [
+    "Private Band 9 Pro fixture not configured",
+    "Private Studio historical control sample 1 not configured",
+    "Private Studio historical control sample 2 not configured",
+    "Optional Widget screenshots: MAKER_LAYOUT_EVIDENCE_DIR not set"
+  ],
+  "archive": {
+    "path": "watchface-maker-0.9.9-adaptation-candidates.zip",
+    "manifest": "adaptation-samples/manifest.json",
+    "groups": 3,
+    "inputFiles": 48,
+    "zipEntries": 49,
+    "candidateBins": 6,
+    "bytes": 2053283,
+    "sha256": "d257e4d052ac05dc1e9216ae75ed9f8f77c612406ef046264d9b134aed1fdaa9",
+    "readbackVerified": true
+  },
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "enabledCandidateTargets": [
+    "band8pro",
+    "band9pro",
+    "band10"
+  ],
+  "unavailableCandidateTargets": [
+    "band8",
+    "band9",
+    "band11"
+  ],
+  "limitations": [
+    "Desktop Flutter/Widget/native raster regression is not Android UI, performance, or firmware validation",
+    "8000000 preview photo pixels do not bound native rendering peak memory",
+    "Python packaging validates integrity and declarations, not firmware BIN structure or complete PNG pixels",
+    "Local restore history is not transferred into independent copies or exports"
+  ]
+}

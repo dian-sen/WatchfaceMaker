@@ -1,0 +1,258 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.12+27",
+  "date": "2026-12-04",
+  "feature": "Dynamic numeric digit spacing and reference-tool feature comparison",
+  "environment": {
+    "platform": "Windows",
+    "flutter": "3.47.9",
+    "dart": "3.13.7",
+    "flutterExecutable": "D:/WatchfaceTools/flutter/bin/flutter.bat",
+    "dartExecutable": "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+    "pythonExecutable": "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+    "pubCache": "D:/WatchfaceTools/pub-cache"
+  },
+  "scope": {
+    "makerNonUiFiles": 32,
+    "relatedFiles": 8,
+    "makerUiFiles": [
+      "test/features/maker/maker_adaptation_ui_test.dart",
+      "test/features/maker/maker_digit_spacing_ui_test.dart",
+      "test/features/maker/maker_letter_spacing_ui_test.dart",
+      "test/features/maker/maker_snap_interruption_ui_test.dart",
+      "test/features/maker/maker_snap_ui_test.dart",
+      "test/features/maker/maker_ui_test.dart"
+    ],
+    "nonUiInputs": [
+      "test/features/maker/asset_image_rasterizer_test.dart",
+      "test/features/maker/band9pro_candidate_research_test.dart",
+      "test/features/maker/band9pro_private_fixture_test.dart",
+      "test/features/maker/maker_alignment_bin_test.dart",
+      "test/features/maker/maker_alignment_test.dart",
+      "test/features/maker/maker_bin_compiler_test.dart",
+      "test/features/maker/maker_bin_export_service_test.dart",
+      "test/features/maker/maker_compiler_test.dart",
+      "test/features/maker/maker_crop_test.dart",
+      "test/features/maker/maker_diagnostics_test.dart",
+      "test/features/maker/maker_digit_spacing_test.dart",
+      "test/features/maker/maker_domain_test.dart",
+      "test/features/maker/maker_export_capability_test.dart",
+      "test/features/maker/maker_layer_operations_test.dart",
+      "test/features/maker/maker_layer_rendering_test.dart",
+      "test/features/maker/maker_letter_spacing_test.dart",
+      "test/features/maker/maker_project_adaptation_test.dart",
+      "test/features/maker/maker_project_duplicate_test.dart",
+      "test/features/maker/maker_project_rasterizer_test.dart",
+      "test/features/maker/maker_project_restore_test.dart",
+      "test/features/maker/maker_render_consistency_test.dart",
+      "test/features/maker/maker_scene_geometry_test.dart",
+      "test/features/maker/maker_scene_rasterizer_test.dart",
+      "test/features/maker/maker_seconds_test.dart",
+      "test/features/maker/maker_templates_test.dart",
+      "test/features/maker/native_candidate_compiler_test.dart",
+      "test/features/maker/native_candidate_preflight_test.dart",
+      "test/features/maker/native_minimal_clock_test.dart",
+      "test/features/maker/native_scene_compiler_test.dart",
+      "test/features/maker/native_scene_renderer_test.dart",
+      "test/features/maker/smart_band_image_codec_test.dart",
+      "test/features/maker/smart_band_image_codec_vectors_test.dart",
+      "test/device/core/watchface_install_payload_test.dart",
+      "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+      "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+      "test/features/resources/services/research_watchface_install_guard_test.dart",
+      "test/features/resources/services/watchface_queue_target_test.dart",
+      "test/features/resources/services/resource_payload_analyzer_test.dart"
+    ],
+    "wholeInheritedRepository": false,
+    "androidBuild": false,
+    "installation": false,
+    "publication": false
+  },
+  "flutter": {
+    "passed": 578,
+    "skipped": 4,
+    "failed": 0,
+    "groups": [
+      {
+        "name": "maker-and-install-resource-non-ui",
+        "passed": 432,
+        "skipped": 3,
+        "failed": 0,
+        "log": "nonui-regression-final-readable.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-editor-ui-shard-0",
+        "passed": 28,
+        "skipped": 1,
+        "failed": 0,
+        "log": "ui-shard-0.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "legacy-editor-ui-shard-1",
+        "passed": 29,
+        "skipped": 0,
+        "failed": 0,
+        "log": "ui-shard-1.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "adaptation-ui",
+        "passed": 13,
+        "skipped": 0,
+        "failed": 0,
+        "log": "adaptation-ui.utf8.log",
+        "exitCode": 0
+      },
+      {
+        "name": "snap-and-static-dynamic-spacing-ui",
+        "passed": 76,
+        "skipped": 0,
+        "failed": 0,
+        "log": "gesture-interaction-final.utf8.log",
+        "exitCode": 0
+      }
+    ],
+    "newFeature": {
+      "modelTests": 26,
+      "uiTests": 16,
+      "includedInGroupTotals": true
+    }
+  },
+  "python": {
+    "passed": 45,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "python-tests-correct-path.utf8.log",
+    "note": "Earlier D:/Users/... executable-not-found attempts are not verification evidence."
+  },
+  "analyze": {
+    "exitCode": 0,
+    "result": "No issues found!",
+    "log": "analyze-clean-final-readable.utf8.log"
+  },
+  "format": {
+    "exitCode": 0,
+    "files": 80,
+    "changed": 0,
+    "log": "format-final-readable.utf8.log"
+  },
+  "commandResults": "check-results-final.json",
+  "skippedReasons": [
+    "Private Band9Pro fixture directory not configured: 1 test.",
+    "Private Studio historical control files not configured: 2 tests.",
+    "Optional legacy editor layout screenshots: MAKER_LAYOUT_EVIDENCE_DIR not set, 1 test."
+  ],
+  "reviews": [
+    {
+      "reviewer": "digit-spacing-final-review",
+      "scope": "Read-only source review of the complete digitSpacing editing/storage/layout/native serialization contract",
+      "deterministicBlockers": 0,
+      "testsOrBuildRunByReviewer": false,
+      "residualRisk": "Candidate BIN targets are experimental and have no hardware validation."
+    },
+    {
+      "reviewer": "comparison-final-review",
+      "scope": "Read-only feature-matrix evidence and source-link review",
+      "contentAccepted": true,
+      "linkDependency": "editor-0.9.12.md was missing during review; created and all local links checked by root before delivery.",
+      "externalPagesRefetchedByReviewer": false
+    }
+  ],
+  "finalValidation": {
+    "documents": 8,
+    "localLinks": 187,
+    "lineAnchors": 8,
+    "missingLocalLinks": 0,
+    "testInputs": 46,
+    "archiveSha256Match": true,
+    "manifestSha256Match": true,
+    "pubspecVersionMatch": true
+  },
+  "comparison": {
+    "matrix": "../../maker-reference-feature-matrix.md",
+    "baseline": "0.9.11+26",
+    "current": "0.9.12+27",
+    "externalEvidenceDoesNotProveDeviceCompatibility": true
+  },
+  "samples": {
+    "root": "digit-spacing-samples/0.9.12+27-digit-spacing-2026-12-03T15-50-35.106526Z",
+    "manifest": "digit-spacing-samples/0.9.12+27-digit-spacing-2026-12-03T15-50-35.106526Z/manifest.json",
+    "manifestSha256": "3ef59d9a1832629cd6880ff6e35c6c32d9f5af3c7fcd94f0fa7f88d1f7764831",
+    "archive": "watchface-maker-0.9.12-digit-spacing-candidates.zip",
+    "archiveBytes": 274814,
+    "archiveSha256": "e5c876c4cb4db74c99c8f91ebceee3faad10623a5406b04d89522845eef97bd1",
+    "entries": 52,
+    "candidateBins": 6,
+    "pngs": 27,
+    "profiles": [
+      "band8pro",
+      "band9pro",
+      "band10"
+    ],
+    "numericComponentsPerProfile": 9,
+    "numericSourceWidgetsPerProfile": 15,
+    "candidateOnly": true,
+    "deviceValidated": false,
+    "simulationChangesBinBytes": false,
+    "validationSummary": "digit-spacing-archive-summary.json",
+    "pixelOracle": "Independent TextPainter glyphs, source budgets and Canvas composition; actual candidate BIN decoding and full/embedded preview comparisons in maker_digit_spacing_test.dart.",
+    "previews": {
+      "sourceZeroGap": {
+        "path": "digit-spacing-samples/0.9.12+27-digit-spacing-2026-12-03T15-50-35.106526Z/band10/source-zero-gap.preview.png",
+        "width": 212,
+        "height": 520,
+        "sha256": "03427306ced7c8b75da23c27e35ef88ab01112565fc4fd32f1cb6bda22119ac6"
+      },
+      "spaced": {
+        "path": "digit-spacing-samples/0.9.12+27-digit-spacing-2026-12-03T15-50-35.106526Z/band10/spaced.preview.png",
+        "width": 212,
+        "height": 520,
+        "sha256": "a79390985a4e00f365596378840067597cb5a9e623b3c818f657758c8bada141"
+      }
+    }
+  },
+  "deviceCapabilities": {
+    "band8": {
+      "state": "diagnostic-only",
+      "canExport": false,
+      "deviceValidated": false
+    },
+    "band8pro": {
+      "state": "candidate",
+      "canExport": true,
+      "deviceValidated": false
+    },
+    "band9": {
+      "state": "disabled",
+      "canExport": false,
+      "deviceValidated": false
+    },
+    "band9pro": {
+      "state": "candidate",
+      "canExport": true,
+      "deviceValidated": false
+    },
+    "band10": {
+      "state": "candidate",
+      "canExport": true,
+      "deviceValidated": false
+    },
+    "band11": {
+      "state": "disabled",
+      "canExport": false,
+      "deviceValidated": false
+    }
+  },
+  "limitations": [
+    "No Android APK/build, installation, publication or hardware verification in this iteration.",
+    "Candidate BIN files are research artifacts, not installable firmware certification.",
+    "Heart rate/weather missing-value semantics and device evidence remain unresolved.",
+    "AOD, animation, click actions, Lua, custom numeric glyphs, TTF import and rotation remain unimplemented.",
+    "12-hour formats remain editing/preview-only and are rejected for candidate BIN export.",
+    "Reference-tool declarations and incomplete external evidence are not proof of feature absence or hardware compatibility."
+  ]
+}

@@ -1,0 +1,24 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart
+test/features/maker/maker_digit_images_ui_test.dart:144:3: Error: Type 'XFile' not found.
+  XFile get xFile => XFile.fromData(data, name: fileName);
+  ^^^^^
+test/features/maker/maker_digit_images_ui_test.dart:144:22: Error: The getter 'XFile' isn't defined for the type '_Picked'.
+ - '_Picked' is from 'test/features/maker/maker_digit_images_ui_test.dart'.
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'XFile'.
+  XFile get xFile => XFile.fromData(data, name: fileName);
+                     ^^^^^
+00:00 +0 -1: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart [E]
+  Failed to load "C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart":
+  Compilation failed for testPath=C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: test/features/maker/maker_digit_images_ui_test.dart:144:3: Error: Type 'XFile' not found.
+    XFile get xFile => XFile.fromData(data, name: fileName);
+    ^^^^^
+  test/features/maker/maker_digit_images_ui_test.dart:144:22: Error: The getter 'XFile' isn't defined for the type '_Picked'.
+   - '_Picked' is from 'test/features/maker/maker_digit_images_ui_test.dart'.
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'XFile'.
+    XFile get xFile => XFile.fromData(data, name: fileName);
+                       ^^^^^
+  .
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart

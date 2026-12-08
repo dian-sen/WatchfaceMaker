@@ -1,0 +1,5 @@
+﻿Analyzing maker, maker...
+
+warning - test\features\maker\maker_adaptation_ui_test.dart:697:19 - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator. - unnecessary_non_null_assertion
+
+1 issue found.

@@ -1,0 +1,1076 @@
+{
+  "schema": "watchfacemaker.alignment-samples.manifest.v1",
+  "sourceVersion": "0.9.6+21",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "validationDate": "2026-11-30",
+  "description": "Three candidate targets, six canvas alignments; portable project JSON embeds its photo. Internal round-trip checks do not certify firmware compatibility.",
+  "sampleCount": 18,
+  "fileCount": 90,
+  "samples": [
+    {
+      "target": "band10",
+      "alignment": "bottom",
+      "candidate": "band10/bottom/557116166.band10.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 419.5,
+            "width": 201.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 487.5,
+            "width": 201.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 487.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band10",
+      "alignment": "horizontalCenter",
+      "candidate": "band10/horizontalCenter/352142108.band10.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 5.25,
+            "y": 80.5,
+            "width": 201.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 5.25,
+            "y": 20.5,
+            "width": 201.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 60.75,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band10",
+      "alignment": "left",
+      "candidate": "band10/left/450265250.band10.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 0,
+            "y": 80.5,
+            "width": 201.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 0,
+            "y": 20.5,
+            "width": 201.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 0,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band10",
+      "alignment": "right",
+      "candidate": "band10/right/710744346.band10.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 80.5,
+            "width": 201.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 20.5,
+            "width": 201.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 121.5,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band10",
+      "alignment": "top",
+      "candidate": "band10/top/220204433.band10.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 201.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 201.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band10",
+      "alignment": "verticalCenter",
+      "candidate": "band10/verticalCenter/371152996.band10.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 209.75,
+            "width": 201.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 243.75,
+            "width": 201.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 243.75,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "alignment": "bottom",
+      "candidate": "band8pro/bottom/746362642.band8pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 379.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 447.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 447.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "alignment": "horizontalCenter",
+      "candidate": "band8pro/horizontalCenter/152765349.band8pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 5.25,
+            "y": 80.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 5.25,
+            "y": 20.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 122.75,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "alignment": "left",
+      "candidate": "band8pro/left/624102499.band8pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 0,
+            "y": 80.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 0,
+            "y": 20.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 0,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "alignment": "right",
+      "candidate": "band8pro/right/803467654.band8pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 80.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 20.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 245.5,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "alignment": "top",
+      "candidate": "band8pro/top/559841032.band8pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "alignment": "verticalCenter",
+      "candidate": "band8pro/verticalCenter/687021255.band8pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 189.75,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 223.75,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 223.75,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "alignment": "bottom",
+      "candidate": "band9pro/bottom/944524002.band9pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 379.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 447.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 447.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "alignment": "horizontalCenter",
+      "candidate": "band9pro/horizontalCenter/854714213.band9pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 5.25,
+            "y": 80.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 5.25,
+            "y": 20.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 122.75,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "alignment": "left",
+      "candidate": "band9pro/left/380993672.band9pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 0,
+            "y": 80.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 0,
+            "y": 20.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 0,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "alignment": "right",
+      "candidate": "band9pro/right/385308505.band9pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 80.5,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 20.5,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 245.5,
+            "y": 240.5,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "alignment": "top",
+      "candidate": "band9pro/top/185048014.band9pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 0,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "alignment": "verticalCenter",
+      "candidate": "band9pro/verticalCenter/611820689.band9pro.candidate.bin",
+      "components": [
+        {
+          "id": "photo",
+          "rect": {
+            "x": 10.5,
+            "y": 189.75,
+            "width": 325.5,
+            "height": 100.5
+          }
+        },
+        {
+          "id": "label",
+          "rect": {
+            "x": 10.5,
+            "y": 223.75,
+            "width": 325.5,
+            "height": 32.5
+          }
+        },
+        {
+          "id": "battery",
+          "rect": {
+            "x": 10.5,
+            "y": 223.75,
+            "width": 90.5,
+            "height": 32.5
+          }
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "band10/bottom/557116166.band10.candidate.bin",
+      "bytes": 538015,
+      "sha256": "4de41a9e942f9cf8151d7da68096f9c73c1878036ea1fd1856528ec8751d610f"
+    },
+    {
+      "path": "band10/bottom/557116166.band10.candidate.bin.embedded.png",
+      "bytes": 4802,
+      "sha256": "03a7f2c9117b8b825291de98a03a6d4cd7b11c979eca0ad8da63da7d63773ad0"
+    },
+    {
+      "path": "band10/bottom/557116166.band10.candidate.bin.preview.png",
+      "bytes": 4802,
+      "sha256": "03a7f2c9117b8b825291de98a03a6d4cd7b11c979eca0ad8da63da7d63773ad0"
+    },
+    {
+      "path": "band10/bottom/557116166.band10.candidate.bin.report.json",
+      "bytes": 1901,
+      "sha256": "543e223a0976fe50210d10c7f0398d8ad580c1378155ed10560bb6f03ffc82a8"
+    },
+    {
+      "path": "band10/bottom/sample.project.json",
+      "bytes": 2200,
+      "sha256": "65fdc57506d08f2d2c24291f6ce3260baa0ffd26a02e27a5226239e7febfa8e8"
+    },
+    {
+      "path": "band10/horizontalCenter/352142108.band10.candidate.bin",
+      "bytes": 538192,
+      "sha256": "c733fe32b4566c11b311f80f3d608bd53b5b8ca50f6028d840acfc600c5be9b9"
+    },
+    {
+      "path": "band10/horizontalCenter/352142108.band10.candidate.bin.embedded.png",
+      "bytes": 4525,
+      "sha256": "bdf22322cb4397dfd057c10c27538717796cb467e9a4b5b27031a40738c89b90"
+    },
+    {
+      "path": "band10/horizontalCenter/352142108.band10.candidate.bin.preview.png",
+      "bytes": 4525,
+      "sha256": "bdf22322cb4397dfd057c10c27538717796cb467e9a4b5b27031a40738c89b90"
+    },
+    {
+      "path": "band10/horizontalCenter/352142108.band10.candidate.bin.report.json",
+      "bytes": 1901,
+      "sha256": "7734c91ee774864654e82ea4a1bdd24171fa15c2bc25eab09d9fd5ce4ee3372b"
+    },
+    {
+      "path": "band10/horizontalCenter/sample.project.json",
+      "bytes": 2199,
+      "sha256": "4f3f162c1472e26aff67ec467cae3ea24415d542c47a8f6afe208fcc8ea63f09"
+    },
+    {
+      "path": "band10/left/450265250.band10.candidate.bin",
+      "bytes": 538192,
+      "sha256": "122c4c82b4bdedd2143d1db6e2d756f81be165505e294aed4a5614e7835a41d1"
+    },
+    {
+      "path": "band10/left/450265250.band10.candidate.bin.embedded.png",
+      "bytes": 4541,
+      "sha256": "3b3e816a5e68d65887c452b0a1505043ef8f3576353ae0a29791966246bd0ce8"
+    },
+    {
+      "path": "band10/left/450265250.band10.candidate.bin.preview.png",
+      "bytes": 4541,
+      "sha256": "3b3e816a5e68d65887c452b0a1505043ef8f3576353ae0a29791966246bd0ce8"
+    },
+    {
+      "path": "band10/left/450265250.band10.candidate.bin.report.json",
+      "bytes": 1900,
+      "sha256": "54eeba079c052442eabf70237783cc27fd45bfe39334e3db5194a7a953f0bdf8"
+    },
+    {
+      "path": "band10/left/sample.project.json",
+      "bytes": 2195,
+      "sha256": "cadf35e57c90d056e071ac631657afa050555cb35172d683f592a5e62bdf25e4"
+    },
+    {
+      "path": "band10/right/710744346.band10.candidate.bin",
+      "bytes": 538015,
+      "sha256": "72ffbe34123c67ae67cb6db6cd04c2e5828105731f3d2bdae3f2eb7f1dcf7911"
+    },
+    {
+      "path": "band10/right/710744346.band10.candidate.bin.embedded.png",
+      "bytes": 4313,
+      "sha256": "a9f298813a663b18a80099e044610b7d9f053f4e90aca53b61ce31bc981161eb"
+    },
+    {
+      "path": "band10/right/710744346.band10.candidate.bin.preview.png",
+      "bytes": 4313,
+      "sha256": "a9f298813a663b18a80099e044610b7d9f053f4e90aca53b61ce31bc981161eb"
+    },
+    {
+      "path": "band10/right/710744346.band10.candidate.bin.report.json",
+      "bytes": 1901,
+      "sha256": "818af2813914138fc229458efb4ee0c8ed821f81a81f6ddceff7e0d368c376f5"
+    },
+    {
+      "path": "band10/right/sample.project.json",
+      "bytes": 2199,
+      "sha256": "a2e34874c393411312399214516b3bc2eed7fa2bd9dbed4e88dbde68d6b46736"
+    },
+    {
+      "path": "band10/top/220204433.band10.candidate.bin",
+      "bytes": 538947,
+      "sha256": "2c1385b0f865e169ff4e14b188a992bcbc596754b1aedee6349afea839371368"
+    },
+    {
+      "path": "band10/top/220204433.band10.candidate.bin.embedded.png",
+      "bytes": 4949,
+      "sha256": "14cb9941e3e4d715d25a8f5f58210d5c1f4845f78fbe321e2680215991cfc1ab"
+    },
+    {
+      "path": "band10/top/220204433.band10.candidate.bin.preview.png",
+      "bytes": 4949,
+      "sha256": "14cb9941e3e4d715d25a8f5f58210d5c1f4845f78fbe321e2680215991cfc1ab"
+    },
+    {
+      "path": "band10/top/220204433.band10.candidate.bin.report.json",
+      "bytes": 1899,
+      "sha256": "0cc063456e0bdf440bd59dd3681f469b0f0bf86aa299d3256dde1e61bdc71c45"
+    },
+    {
+      "path": "band10/top/sample.project.json",
+      "bytes": 2194,
+      "sha256": "6e41496a7043276b78cc77d6b06eadbc587b1e1fdce2419f9fb95235eaa80f30"
+    },
+    {
+      "path": "band10/verticalCenter/371152996.band10.candidate.bin",
+      "bytes": 538015,
+      "sha256": "0722c59ee393b8aecc822007bf6740dbb06aa76ba68720c26e5f2e81dc5993c3"
+    },
+    {
+      "path": "band10/verticalCenter/371152996.band10.candidate.bin.embedded.png",
+      "bytes": 4904,
+      "sha256": "d30cc661f20ffa9e6538c97ac9f06ed2f584869f4ab2ebe638389d6dfe8bd7df"
+    },
+    {
+      "path": "band10/verticalCenter/371152996.band10.candidate.bin.preview.png",
+      "bytes": 4904,
+      "sha256": "d30cc661f20ffa9e6538c97ac9f06ed2f584869f4ab2ebe638389d6dfe8bd7df"
+    },
+    {
+      "path": "band10/verticalCenter/371152996.band10.candidate.bin.report.json",
+      "bytes": 1901,
+      "sha256": "b37dd7fb12f4decf34c82dbe173d75fdc0d78d8281e801d729151e771d4ee7cb"
+    },
+    {
+      "path": "band10/verticalCenter/sample.project.json",
+      "bytes": 2203,
+      "sha256": "c68e68aef433ff0afb06dcb89a2b56515d4e8a0275fe715ace88dd49d932a3a0"
+    },
+    {
+      "path": "band8pro/bottom/746362642.band8pro.candidate.bin",
+      "bytes": 413589,
+      "sha256": "991febe817fda15d1700d69e63128aa99c567d8852a845b822ee31938702904b"
+    },
+    {
+      "path": "band8pro/bottom/746362642.band8pro.candidate.bin.embedded.png",
+      "bytes": 4294,
+      "sha256": "94dd9a16cd25d5803d68b1214f3200dcfa1faf1f3aebe98421286a1e9411584e"
+    },
+    {
+      "path": "band8pro/bottom/746362642.band8pro.candidate.bin.preview.png",
+      "bytes": 5542,
+      "sha256": "fb44760a9404f35abda324bae8a39ffbf8eb134ea3309af86106064934b3077a"
+    },
+    {
+      "path": "band8pro/bottom/746362642.band8pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "049d8fed7e4c3a3915d347a52341963c5ebfd317a3b2a7082329b3bbc13d849f"
+    },
+    {
+      "path": "band8pro/bottom/sample.project.json",
+      "bytes": 2207,
+      "sha256": "f0fad77c0d9172507f7fbbe4ab4b7ac560d4c4f01dfcf762a856fa6c6a48625f"
+    },
+    {
+      "path": "band8pro/horizontalCenter/152765349.band8pro.candidate.bin",
+      "bytes": 413641,
+      "sha256": "10d441e29c4200f049274528ddc37945a4be84eb7ae5a506267576a5ed1df5a7"
+    },
+    {
+      "path": "band8pro/horizontalCenter/152765349.band8pro.candidate.bin.embedded.png",
+      "bytes": 4908,
+      "sha256": "1226b606f3385c0582bfffca8c3873139e2cacaf5f2e2bce48836e787a7ff48a"
+    },
+    {
+      "path": "band8pro/horizontalCenter/152765349.band8pro.candidate.bin.preview.png",
+      "bytes": 5031,
+      "sha256": "ad4cbe0d115bb6feaa2e8824154f23b46a554f23d43f73823a6d87127f60b27a"
+    },
+    {
+      "path": "band8pro/horizontalCenter/152765349.band8pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "35281cade18de7cab5a5fe067a1327656adf93ebd7969332e0cc393aacb1d27f"
+    },
+    {
+      "path": "band8pro/horizontalCenter/sample.project.json",
+      "bytes": 2207,
+      "sha256": "5f2dd8374f0bd710e3cab913a751e14c287fc051702f8417781853882ac402fd"
+    },
+    {
+      "path": "band8pro/left/624102499.band8pro.candidate.bin",
+      "bytes": 413641,
+      "sha256": "de06fa2861ad0e3f7882c716416456eef2c2ad9607716aa40e87f1ab291ffb58"
+    },
+    {
+      "path": "band8pro/left/624102499.band8pro.candidate.bin.embedded.png",
+      "bytes": 4562,
+      "sha256": "e0cbc31e642b658d361873b7545754036ff6cd0241d1c1cf76d8a1a592c72416"
+    },
+    {
+      "path": "band8pro/left/624102499.band8pro.candidate.bin.preview.png",
+      "bytes": 5009,
+      "sha256": "c8bab511a2c72eb83fc9ca02c9a8de22e4a8d5b9643e573b9fddacdfb72d3f56"
+    },
+    {
+      "path": "band8pro/left/624102499.band8pro.candidate.bin.report.json",
+      "bytes": 1910,
+      "sha256": "ffb169e86c72706ba19e3802489930c70a6f9d3dfdaea059508e0bd9defd4372"
+    },
+    {
+      "path": "band8pro/left/sample.project.json",
+      "bytes": 2202,
+      "sha256": "808af2b9e4707f7827a62c87ebe13d9adba3c5da3107f40e889a7b6f2f0dbab8"
+    },
+    {
+      "path": "band8pro/right/803467654.band8pro.candidate.bin",
+      "bytes": 413589,
+      "sha256": "874f2e87ad345c30cac29b0894b5d9b8900e017557835fe0474cfe1316322cef"
+    },
+    {
+      "path": "band8pro/right/803467654.band8pro.candidate.bin.embedded.png",
+      "bytes": 4565,
+      "sha256": "74db4edbc1a7a40e5b0609a5bf58887b00c862639a8f0b64e39b0d6cd38fe3f7"
+    },
+    {
+      "path": "band8pro/right/803467654.band8pro.candidate.bin.preview.png",
+      "bytes": 5201,
+      "sha256": "6fa6f9dca7dbde548fdf8cab0edd83f345fca7a2df4a5a910600f520f95c8acd"
+    },
+    {
+      "path": "band8pro/right/803467654.band8pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "390a110dc6571c8e8ba15b7dc7bd6e41a5dd7f3f0bc2e6479e8591771db33e8d"
+    },
+    {
+      "path": "band8pro/right/sample.project.json",
+      "bytes": 2206,
+      "sha256": "0505efd14a8a7a31c0c6bdef53ca17c1cc7855af89d7433cc34d6269bfbd5cc8"
+    },
+    {
+      "path": "band8pro/top/559841032.band8pro.candidate.bin",
+      "bytes": 414645,
+      "sha256": "9e8ebb8b52ff881d766526151d7d6f51b1faa81a7ed722cc1c76d254386cee5a"
+    },
+    {
+      "path": "band8pro/top/559841032.band8pro.candidate.bin.embedded.png",
+      "bytes": 4323,
+      "sha256": "8e6c309ba68948da814193a23a7f5e2aa73a05473b335f08f8781f6a924bcd56"
+    },
+    {
+      "path": "band8pro/top/559841032.band8pro.candidate.bin.preview.png",
+      "bytes": 5553,
+      "sha256": "d08dd43476ae172b8243b21b34f19815f90c679daf1da5343b80943638e89e37"
+    },
+    {
+      "path": "band8pro/top/559841032.band8pro.candidate.bin.report.json",
+      "bytes": 1909,
+      "sha256": "d563988347c26f1d1571fa97333536868c8561e4b7cc479126061a4b00ddc2b4"
+    },
+    {
+      "path": "band8pro/top/sample.project.json",
+      "bytes": 2201,
+      "sha256": "d786fc447a4227820e2b46e32e06cb8d395266d5859ad2f73580025c6eaa11f0"
+    },
+    {
+      "path": "band8pro/verticalCenter/687021255.band8pro.candidate.bin",
+      "bytes": 413589,
+      "sha256": "64d472e8074ed4481def576c938694da82cd6d199b056e06cbc64de653eceb03"
+    },
+    {
+      "path": "band8pro/verticalCenter/687021255.band8pro.candidate.bin.embedded.png",
+      "bytes": 4204,
+      "sha256": "d18c0daab89d752064bb58ddf25d70e9289fc5498389855bed60d8eef2d1f6de"
+    },
+    {
+      "path": "band8pro/verticalCenter/687021255.band8pro.candidate.bin.preview.png",
+      "bytes": 5726,
+      "sha256": "1baae70505892b2906cdb70cc3bb4925cf4bf9cb83cc0703554c9b440f7da0f3"
+    },
+    {
+      "path": "band8pro/verticalCenter/687021255.band8pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "2cf4a50c1672e007cacbc7c3e1c7236aa0aab3c691e736a18a1389526ceb3006"
+    },
+    {
+      "path": "band8pro/verticalCenter/sample.project.json",
+      "bytes": 2210,
+      "sha256": "ba9e1e35db8b3408e5fef0ff4cf6f86d85d7a1e480b45c87ad179ae9fa05b48a"
+    },
+    {
+      "path": "band9pro/bottom/944524002.band9pro.candidate.bin",
+      "bytes": 413589,
+      "sha256": "8f7c0189e63b194e26fc700620fd59a0ff8390cf70a50a3633519c680caca79f"
+    },
+    {
+      "path": "band9pro/bottom/944524002.band9pro.candidate.bin.embedded.png",
+      "bytes": 4294,
+      "sha256": "94dd9a16cd25d5803d68b1214f3200dcfa1faf1f3aebe98421286a1e9411584e"
+    },
+    {
+      "path": "band9pro/bottom/944524002.band9pro.candidate.bin.preview.png",
+      "bytes": 5542,
+      "sha256": "fb44760a9404f35abda324bae8a39ffbf8eb134ea3309af86106064934b3077a"
+    },
+    {
+      "path": "band9pro/bottom/944524002.band9pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "4bcd8a419c64f44221531b46bf2e2a7100a642d738ea074d44e018da74635d0b"
+    },
+    {
+      "path": "band9pro/bottom/sample.project.json",
+      "bytes": 2207,
+      "sha256": "cf7d3b42f295e1e24262f5b24670afd35541d244ae86b67f5a55d95602728666"
+    },
+    {
+      "path": "band9pro/horizontalCenter/854714213.band9pro.candidate.bin",
+      "bytes": 413641,
+      "sha256": "c4afd35f534f0c13696ca623d2a523ae97478f069042af31199318ea949907c3"
+    },
+    {
+      "path": "band9pro/horizontalCenter/854714213.band9pro.candidate.bin.embedded.png",
+      "bytes": 4908,
+      "sha256": "1226b606f3385c0582bfffca8c3873139e2cacaf5f2e2bce48836e787a7ff48a"
+    },
+    {
+      "path": "band9pro/horizontalCenter/854714213.band9pro.candidate.bin.preview.png",
+      "bytes": 5031,
+      "sha256": "ad4cbe0d115bb6feaa2e8824154f23b46a554f23d43f73823a6d87127f60b27a"
+    },
+    {
+      "path": "band9pro/horizontalCenter/854714213.band9pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "c45987aaae8ffc189280892be15bb54ca10c5c842c692abc36c824bb7b7cc609"
+    },
+    {
+      "path": "band9pro/horizontalCenter/sample.project.json",
+      "bytes": 2207,
+      "sha256": "10ef98c0965564c14d624b6be0a131cced734d2d9907c56bd6538af5ecb4a8be"
+    },
+    {
+      "path": "band9pro/left/380993672.band9pro.candidate.bin",
+      "bytes": 413641,
+      "sha256": "91e6570f8ae46f2662cc87268b64c076b49a6b5cd32f2c452fe47217a8475510"
+    },
+    {
+      "path": "band9pro/left/380993672.band9pro.candidate.bin.embedded.png",
+      "bytes": 4562,
+      "sha256": "e0cbc31e642b658d361873b7545754036ff6cd0241d1c1cf76d8a1a592c72416"
+    },
+    {
+      "path": "band9pro/left/380993672.band9pro.candidate.bin.preview.png",
+      "bytes": 5009,
+      "sha256": "c8bab511a2c72eb83fc9ca02c9a8de22e4a8d5b9643e573b9fddacdfb72d3f56"
+    },
+    {
+      "path": "band9pro/left/380993672.band9pro.candidate.bin.report.json",
+      "bytes": 1910,
+      "sha256": "3d12da7fdad9dc16d4f4ad5b50b13f2d122c8868a0d236febe07889c353930a2"
+    },
+    {
+      "path": "band9pro/left/sample.project.json",
+      "bytes": 2202,
+      "sha256": "b943c62da50d00931f8a48068450598fdb1617fa6ea952aea93c3888ba9a7901"
+    },
+    {
+      "path": "band9pro/right/385308505.band9pro.candidate.bin",
+      "bytes": 413589,
+      "sha256": "30e6ccd15b9786154ceb43d7da1a5254ad92f635f7030772bf2c65681133bc50"
+    },
+    {
+      "path": "band9pro/right/385308505.band9pro.candidate.bin.embedded.png",
+      "bytes": 4565,
+      "sha256": "74db4edbc1a7a40e5b0609a5bf58887b00c862639a8f0b64e39b0d6cd38fe3f7"
+    },
+    {
+      "path": "band9pro/right/385308505.band9pro.candidate.bin.preview.png",
+      "bytes": 5201,
+      "sha256": "6fa6f9dca7dbde548fdf8cab0edd83f345fca7a2df4a5a910600f520f95c8acd"
+    },
+    {
+      "path": "band9pro/right/385308505.band9pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "3f6a295db9f7218a0ccd6ea5c4da37f88bcd893bed3470610c4d20aa3278cffb"
+    },
+    {
+      "path": "band9pro/right/sample.project.json",
+      "bytes": 2206,
+      "sha256": "a42486212897b2e7aaaed9a23cca380e5b0b480afb56964bc6b2cccc3cce3a02"
+    },
+    {
+      "path": "band9pro/top/185048014.band9pro.candidate.bin",
+      "bytes": 414645,
+      "sha256": "c309525880b4bbb49dc62123f98814a6c2d1b4fa6fe78af84bac4f397c99e2f0"
+    },
+    {
+      "path": "band9pro/top/185048014.band9pro.candidate.bin.embedded.png",
+      "bytes": 4323,
+      "sha256": "8e6c309ba68948da814193a23a7f5e2aa73a05473b335f08f8781f6a924bcd56"
+    },
+    {
+      "path": "band9pro/top/185048014.band9pro.candidate.bin.preview.png",
+      "bytes": 5553,
+      "sha256": "d08dd43476ae172b8243b21b34f19815f90c679daf1da5343b80943638e89e37"
+    },
+    {
+      "path": "band9pro/top/185048014.band9pro.candidate.bin.report.json",
+      "bytes": 1909,
+      "sha256": "b2179254f952f6fc581589416805ba502b589763e68433ae5815ac742c5b35e9"
+    },
+    {
+      "path": "band9pro/top/sample.project.json",
+      "bytes": 2201,
+      "sha256": "b6b63ad08b63f6716fa00e45d32a8b559440b4c4278aad943f3f52f159bf675b"
+    },
+    {
+      "path": "band9pro/verticalCenter/611820689.band9pro.candidate.bin",
+      "bytes": 413589,
+      "sha256": "4fb886fa5462bd53445b6742180dd5d8f183ce4c6f8aa8dc791501f4cf76358c"
+    },
+    {
+      "path": "band9pro/verticalCenter/611820689.band9pro.candidate.bin.embedded.png",
+      "bytes": 4204,
+      "sha256": "d18c0daab89d752064bb58ddf25d70e9289fc5498389855bed60d8eef2d1f6de"
+    },
+    {
+      "path": "band9pro/verticalCenter/611820689.band9pro.candidate.bin.preview.png",
+      "bytes": 5726,
+      "sha256": "1baae70505892b2906cdb70cc3bb4925cf4bf9cb83cc0703554c9b440f7da0f3"
+    },
+    {
+      "path": "band9pro/verticalCenter/611820689.band9pro.candidate.bin.report.json",
+      "bytes": 1911,
+      "sha256": "8c427dcad17e0f3183449aa5e2ced2e5e4474f62158342d1b922e54be4116a3a"
+    },
+    {
+      "path": "band9pro/verticalCenter/sample.project.json",
+      "bytes": 2210,
+      "sha256": "de728f1e0768513810c6d411cfee10248c0e3f722b5e286a1bfd34995eafe05b"
+    }
+  ]
+}

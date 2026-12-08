@@ -1,0 +1,196 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 五种数字组件均能通过样式按钮打开按0至9排序的图片对话框
+00:23 +1: 静态文字照片背景和锁定数字均不显示自定义数字入口
+00:26 +2: 空对话框和系统选图取消均不创建资源或历史
+00:27 +3: 九张有效图仍禁用应用且真实解码失败的第十张不能补齐
+00:32 +4: 替换成异尺寸或损坏文件保留原槽位及完整可应用草稿
+00:35 +5: 拒绝伪PNG空数据和超过512的宽高并接受1与512边界
+00:38 +6: 单张预算同时检查声明大小和实读大小且未知大小不能绕过
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "已选择 1/10": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:787:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart line 787
+The test description was:
+  单张预算同时检查声明大小和实读大小且未知大小不能绕过
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:42 +6 -1: 单张预算同时检查声明大小和实读大小且未知大小不能绕过 [E]
+  Test failed. See exception logs above.
+  The test description was: 单张预算同时检查声明大小和实读大小且未知大小不能绕过
+  
+00:42 +6 -1: 八MiB累计上限拒绝第九张并保持前八张
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "已选择 8/10": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:804:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart line 804
+The test description was:
+  八MiB累计上限拒绝第九张并保持前八张
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:45 +6 -2: 八MiB累计上限拒绝第九张并保持前八张 [E]
+  Test failed. See exception logs above.
+  The test description was: 八MiB累计上限拒绝第九张并保持前八张
+  
+00:45 +6 -2: 十张真实PNG和JPEG统一确认只提交一次历史且800ms后保存
+00:51 +6 -3: 十张真实PNG和JPEG统一确认只提交一次历史且800ms后保存 [E]
+  FileSystemException: Deletion failed, path = 'C:\Users\ADMINI~1\AppData\Local\Temp\maker-digit-images-ui-34bb2f5f' (OS Error: 目录不是空的。, errno = 145)
+  dart:io                                                     FileSystemEntity.delete
+  test\features\maker\maker_digit_images_ui_test.dart 355:41  _fixture.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                  _CustomZone.registerUnaryCallback
+  test\features\maker\maker_digit_images_ui_test.dart 355:9   _fixture.<fn>
+  
+00:51 +6 -3: 完整替换草稿取消保留既有数字表文件和重做分支
+00:55 +7 -3: 重开原表直接应用是无变化操作不增资源不清重做
+00:58 +8 -3: 恢复内置数字保留共享素材并能独立撤销重做
+01:00 +9 -3: 原色RGBA字图真实进入原生预览且字号和透明度改变像素
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+Pixel checks require the actual native scene and every decoded glyph.
+
+When the exception was thrown, this was the stack:
+#4      _until (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:322:3)
+<asynchronous suspension>
+#5      _canvasPixels (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:523:3)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:935:30)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart line 322
+The test description was:
+  原色RGBA字图真实进入原生预览且字号和透明度改变像素
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:16 +9 -4: 原色RGBA字图真实进入原生预览且字号和透明度改变像素 [E]
+  Test failed. See exception logs above.
+  The test description was: 原色RGBA字图真实进入原生预览且字号和透明度改变像素
+  
+01:16 +9 -4: A切B再切A后旧数字图片按钮不能作用于相同id
+01:16 +9 -4: 原色RGBA字图真实进入原生预览且字号和透明度改变像素
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following FileSystemException was thrown running a test (but after the test had completed):
+工程目录已变化, path = ''
+
+When the exception was thrown, this was the stack:
+#0      MakerProjectRepository._file (package:oronbox/src/features/maker/data/maker_project_repository.dart:125:7)
+<asynchronous suspension>
+#1      MakerProjectRepository._exclusive (package:oronbox/src/features/maker/data/maker_project_repository.dart:99:20)
+<asynchronous suspension>
+#2      _MakerEditorPageState._persist (package:oronbox/src/features/maker/presentation/maker_editor_page.dart:403:7)
+<asynchronous suspension>
+#3      _MakerEditorPageState._save (package:oronbox/src/features/maker/presentation/maker_editor_page.dart:392:21)
+<asynchronous suspension>
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:16 +9 -4: 原色RGBA字图真实进入原生预览且字号和透明度改变像素 [E]
+  Test failed. See exception logs above.
+  The test description was: 原色RGBA字图真实进入原生预览且字号和透明度改变像素
+  
+01:17 +10 -4: 锁定再解锁后旧数字图片按钮仍被修订号拒绝
+01:19 +11 -4: 删除再撤销恢复相同组件也不会复活旧数字图片按钮
+01:20 +12 -4: 离开样式标签再返回使旧数字图片按钮失效
+01:21 +13 -4: 既有数字表读取期间忙状态阻止旧按钮重复打开
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+Pixel checks require the actual native scene and every decoded glyph.
+
+When the exception was thrown, this was the stack:
+#4      _until (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:322:3)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:1037:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart line 322
+The test description was:
+  既有数字表读取期间忙状态阻止旧按钮重复打开
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:29 +13 -5: 既有数字表读取期间忙状态阻止旧按钮重复打开 [E]
+  Test failed. See exception logs above.
+  The test description was: 既有数字表读取期间忙状态阻止旧按钮重复打开
+  
+01:29 +13 -5: 等待系统选择或读取字图时取消始终可点且晚到结果无效
+01:31 +14 -5: 字图读取期间卸载编辑器不会写资源历史或向已销毁状态回调
+01:32 +15 -5: 确认十图后事务等待期间卸载编辑器不会留下字图或修改工程文件
+01:35 +16 -5: 仓库已接受十图但调用尚未返回时卸载会保存已接受工程和全部原图
+01:38 +17 -5: 小于一MiB的2048像素PNG在inflate或原生解码前按512上限拒绝
+01:40 +18 -5: 双指打开数字图片时先提交字号手势且迟到手势不能改草稿
+01:41 +19 -5: UI导入字图后实际800ms落盘并由新仓库重开和JSON及ZIP往返
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+Pixel checks require the actual native scene and every decoded glyph.
+
+When the exception was thrown, this was the stack:
+#4      _until (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:322:3)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart:1421:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart line 322
+The test description was:
+  UI导入字图后实际800ms落盘并由新仓库重开和JSON及ZIP往返
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:54 +19 -6: UI导入字图后实际800ms落盘并由新仓库重开和JSON及ZIP往返 [E]
+  Test failed. See exception logs above.
+  The test description was: UI导入字图后实际800ms落盘并由新仓库重开和JSON及ZIP往返
+  
+01:54 +19 -6: (tearDownAll)
+01:55 +19 -6: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: UI导入字图后实际800ms落盘并由新仓库重开和JSON及ZIP往返
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 八MiB累计上限拒绝第九张并保持前八张
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 十张真实PNG和JPEG统一确认只提交一次历史且800ms后保存
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 单张预算同时检查声明大小和实读大小且未知大小不能绕过
+  ... and 2 more

@@ -1,0 +1,33 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_project_restore_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: five saved versions retain the newest three different contents
+00:00 +1: updatedAt-only saves neither consume history nor overwrite backup
+00:00 +2: restore keeps all project fields and the previous current can be restored
+00:01 +3: plain schema 1 projects gain history on the next save
+00:01 +4: plain schema 2 projects gain history on the next save
+00:01 +5: legacy backup repairs a malformed head
+00:01 +6: legacy backup repairs a missing head
+00:01 +7: a complete backup repairs both current and its history
+00:01 +8: invalid current metadata falls back to the newest valid local point
+00:02 +9: non-list history does not hide or block saving valid current content
+00:02 +10: invalid entries does not hide or block saving valid current content
+00:02 +11: foreign project does not hide or block saving valid current content
+00:02 +12: nested history does not hide or block saving valid current content
+00:02 +13: corrupt history assets are filtered and their token cannot restore
+00:02 +14: corrupt current photo falls back to retained historical PNG bytes
+00:02 +15: missing history assets are filtered and their token cannot restore
+00:03 +16: missing current photo falls back to retained historical PNG bytes
+00:03 +17: new and missing projects have no restore points
+00:03 +18: unsafe project IDs and tokens do not write files or escape the root
+00:03 +19: expired and cross-project tokens are rejected without changing either project
+00:03 +20: four individually bounded snapshots may exceed one metadata budget
+00:03 +21: an oversized history entry does not consume the valid current metadata budget
+00:04 +22: an envelope over the total read limit falls back to a complete backup
+00:04 +23: concurrent restores across instances revalidate the token inside the lock
+00:04 +24: concurrent saves keep a coherent current/history/backup chain across instances
+00:04 +25: exports, imports, duplication and deletion keep local history private and independent
+00:05 +26: band8pro restores photo and crop pixels read back from actual candidate BIN
+00:07 +27: band9pro restores photo and crop pixels read back from actual candidate BIN
+00:08 +28: band10 restores photo and crop pixels read back from actual candidate BIN
+00:09 +29: (tearDownAll)
+00:09 +29: All tests passed!

@@ -1,0 +1,150 @@
+﻿{
+  "schema": "watchfacemaker.digit-images-archive-summary.v1",
+  "version": "0.9.15+30",
+  "sampleDirectory": "docs/evidence/editor-0.9.15/digit-images-samples/digit-images-20261204T171004407701Z-fecfe8bf",
+  "manifestSha256": "ce2598b37717bc4d887ed127aa5fc69a6695cc3d13ebe39f8c1a94041fc2460f",
+  "testsPassed": 42,
+  "files": 523,
+  "bytes": 2014465,
+  "candidateBins": 3,
+  "pngs": 504,
+  "targets": [
+    {
+      "targetId": "band8pro",
+      "binSha256": "c3d3afa05cdeb7078ad8187437feaa1f0cda26407077897d05003c2f5b13a2ea",
+      "files": 174,
+      "pngs": 168,
+      "numericGroups": 15,
+      "glyphs": 150,
+      "rawAssets": 10
+    },
+    {
+      "targetId": "band9pro",
+      "binSha256": "402ed15060278f0c417d9b8e2ad103e4e9fb4373ac65ec91f770fc91c72201fa",
+      "files": 174,
+      "pngs": 168,
+      "numericGroups": 15,
+      "glyphs": 150,
+      "rawAssets": 10
+    },
+    {
+      "targetId": "band10",
+      "binSha256": "7f51280a116b1c8879f666b585c083aacb70d90ea143608bd7a19c4c457af0a3",
+      "files": 174,
+      "pngs": 168,
+      "numericGroups": 15,
+      "glyphs": 150,
+      "rawAssets": 10
+    }
+  ],
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "pixelComparisons": [
+    {
+      "comparison": "band8pro/sample-0-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/sample-1-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/sample-2-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/preview-full.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/sample-0-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/sample-1-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/sample-2-readback.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/preview-full.png",
+      "pixels": 161280,
+      "rgbaChannels": 645120,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/sample-0-readback.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/sample-1-readback.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/sample-2-readback.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/preview-full.png",
+      "pixels": 110240,
+      "rgbaChannels": 440960,
+      "maxChannelError": 0,
+      "tolerance": 2
+    }
+  ],
+  "checks": {
+    "declaredSha256AndBytes": true,
+    "optionalShaSidecars": true,
+    "pngCrcIendDecodeDimensions": true,
+    "sampleRgbaTolerance2": true,
+    "glyphPngAndIndependentRgbaHashes": true,
+    "numericGroupsAndCsv": true,
+    "slotCountedImageBudgets": true,
+    "portableZipRawAssets": true,
+    "exactArtifactSet": true,
+    "safePathsNoSymlinks": true,
+    "noLocalHistory": true,
+    "exclusiveArchive": true,
+    "zipCrcAndAllEntryByteReadback": true
+  },
+  "binaryFormatEvidence": "Flutter maker_digit_images_test.dart checks actual emitted BIN structure, property bytes and resource readback; Python does not parse BIN",
+  "archive": {
+    "path": "docs/evidence/editor-0.9.15/watchface-maker-0.9.15-digit-images-candidates.zip",
+    "sha256": "a1f09d932842d6599799c7c57725ef1b7d20fe3932f1a57eb14a5df8d99168e8",
+    "bytes": 466248,
+    "entries": 523
+  }
+}

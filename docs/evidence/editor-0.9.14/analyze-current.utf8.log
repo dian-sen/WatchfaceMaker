@@ -1,0 +1,47 @@
+﻿
+Analyzing 2 items...                                            
+
+   info - The import of 'package:oronbox/src/features/maker/compiler/maker_bin_target.dart' is unnecessary because all of the used elements are also provided by the import of 'package:oronbox/src/features/maker/compiler/maker_bin_compiler.dart'. Try removing the import directive - test\features\maker\maker_text_rotation_test.dart:14:8 - unnecessary_import
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1046:9 - prefer_interpolation_to_compose_strings
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_text_rotation_test.dart:1419:17 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_text_rotation_test.dart:1606:9 - curly_braces_in_flow_control_structures
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1667:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1672:7 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1772:16 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1772:43 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1773:31 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1774:29 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1774:45 - prefer_interpolation_to_compose_strings
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_text_rotation_test.dart:1776:5 - curly_braces_in_flow_control_structures
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1781:23 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1791:20 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1792:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1794:7 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1795:19 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1797:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1799:7 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1802:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1803:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1804:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1805:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1806:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1808:7 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1812:7 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1820:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1821:15 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1823:7 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1829:17 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1844:9 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1844:33 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1848:9 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1848:33 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1893:14 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1894:5 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_test.dart:1897:14 - prefer_interpolation_to_compose_strings
+   info - Statements in a for should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_text_rotation_ui_test.dart:348:36 - curly_braces_in_flow_control_structures
+   info - Statements in a for should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_text_rotation_ui_test.dart:358:38 - curly_braces_in_flow_control_structures
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_ui_test.dart:580:17 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_ui_test.dart:721:20 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values. Try using string interpolation to build the composite string - test\features\maker\maker_text_rotation_ui_test.dart:721:38 - prefer_interpolation_to_compose_strings
+
+42 issues found. (ran in 74.2s)

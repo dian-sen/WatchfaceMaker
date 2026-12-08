@@ -1,0 +1,10 @@
+﻿0.9.12+27 full regression
+nonUI exit=1
+ui shard 0 exit=0
+ui shard 1 exit=0
+adaptation UI exit=0
+python exit=0
+python retry exit=0
+analyze exit=1
+format exit=0
+overall exit=1

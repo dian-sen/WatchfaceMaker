@@ -1,0 +1,30 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_spacing_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: legacy JSON defaults digitSpacing to zero without schema migration
+00:00 +1: whole-pixel endpoints survive style, component and project JSON
+00:00 +2: fractional, nonfinite, malformed and out-of-range digit spacing fails
+00:00 +3: only five numeric types allow digit spacing; static letter spacing stays separate
+00:00 +4: digit spacing participates in duplicate, dirty state, undo and redo
+00:00 +5: adaptation rounds scaled digit spacing and rejects rather than clamps over 64
+00:00 +6: real repository reopens photos, JSON/ZIP, copies, adaptation and restore points
+00:01 +7: maximum source budgets, spacing-only overflow and repair: time 
+00:02 +8: maximum source budgets, spacing-only overflow and repair: time HH:mm
+00:02 +9: maximum source budgets, spacing-only overflow and repair: time HH:mm:ss
+00:02 +10: maximum source budgets, spacing-only overflow and repair: seconds 
+00:02 +11: maximum source budgets, spacing-only overflow and repair: date 
+00:03 +12: maximum source budgets, spacing-only overflow and repair: date MM/dd
+00:03 +13: maximum source budgets, spacing-only overflow and repair: date dd/MM
+00:03 +14: maximum source budgets, spacing-only overflow and repair: date yyyy-MM-dd
+00:03 +15: maximum source budgets, spacing-only overflow and repair: battery 
+00:04 +16: maximum source budgets, spacing-only overflow and repair: steps 
+00:04 +17: overflow repair cannot pretend to fit a gap wider than the frame
+00:04 +18: 12-hour hh:mm keeps editing-only digit spacing and rejects BIN
+00:04 +19: 12-hour hh:mm:ss keeps editing-only digit spacing and rejects BIN
+00:04 +20: single-source odd widths stay inside component frames at both canvas edges
+00:04 +21: odd single-source centers require an extra frame pixel and BIN anchors stay in their component
+00:06 +22: same-size preview resizing returns the original straight-alpha pixels
+00:06 +23: band8pro actual BIN spacing, resources and dynamic previews match independent pixels
+00:07 +24: band9pro actual BIN spacing, resources and dynamic previews match independent pixels
+00:08 +25: band10 actual BIN spacing, resources and dynamic previews match independent pixels
+00:08 +26: (tearDownAll)
+00:09 +26: All tests passed!

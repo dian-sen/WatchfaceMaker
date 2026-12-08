@@ -1,0 +1,74 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: (setUpAll)
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: legacy schema 1 and 2 omit digitImages and remain readable
+00:00 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: table snapshots ordered slots and permits repeated assets
+00:00 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: table accepts inclusive source dimension boundaries
+00:00 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: table rejects missing and extra slots
+00:00 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: table rejects malformed dimensions and unsafe asset identifiers
+00:00 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: component rejects explicit null, malformed table and nonnumeric attachment
+00:00 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: project validates every declared slot and both source dimensions
+00:00 +7: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: copy preserves and clear removes only the digit table
+00:00 +8: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: duplicating a component shares the immutable ordered table and assets
+00:00 +9: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: project rejects one slot above 1 MiB independently of generic image allowance
+00:00 +10: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: project charges repeated slots against the 8 MiB table allowance
+00:00 +11: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: project accepts exact per-image and whole-table byte boundaries
+00:00 +12: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: PNG table import preserves slot order and commits no manifest/history step
+00:00 +13: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: mixed PNG and JPEG slots are decoded from bytes and keep correct MIME
+00:01 +14: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: repeated slots deduplicate assets and reapplying identical table is a no-op
+00:01 +15: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: repository snapshots mutable bytes before awaiting the queue
+00:01 +16: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: replacement retains old assets for restore points and clear-to-font history
+00:03 +17: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: wrong file count leaves persisted bytes and project untouched
+00:03 +18: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: empty, truncated, spoofed and GIF slots fail before any write
+00:03 +19: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: mixed dimensions and sources above 512 are rejected without leftovers
+00:03 +20: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: input single-file and aggregate byte guards precede decoding/writes
+00:03 +21: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: project asset budget validates the entire result before writing
+00:03 +22: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: locked, nonnumeric and missing targets have no repository side effects
+00:04 +23: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: cancelling while queued returns the original project and creates no assets
+00:04 +24: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: cancelling after asset IO rolls back only new files and preserves old manifest
+00:04 +25: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: rejecting synchronous acceptance rolls back ten written assets and keeps saved bytes
+00:04 +26: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: accepted synchronous handoff remains committed after current state changes
+00:04 +27: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: embedded JSON round trip preserves all ten source files and order
+00:05 +28: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: JSON rejects digit byte budgets before creating an imported project
+00:05 +29: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: ZIP round trip preserves all ten source files and order
+00:05 +30: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: ZIP rejects digit byte budgets before creating an imported project
+00:05 +31: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: custom metrics use source aspect, ceil font size and marker height
+00:06 +32: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: source RGB and alpha survive style color; only opacity scales digit alpha
+00:07 +33: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: direct canvas fallback matches independent fractional-frame image layout
+00:07 +34: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: candidate refuses a missing source slot and resized loaded source
+00:07 +35: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: 12 hour custom clock previews midnight/noon but remains editing only
+00:07 +36: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: clearing custom digits restores existing font resources byte for byte
+00:07 +37: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: missing source in editing fallback stays blank instead of switching fonts
+00:07 +38: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: oversized image digit layout refuses candidate rather than clipping
+00:07 +39: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: band8pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:09 +40: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: band9pro: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:12 +41: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: band10: actual BIN ordered groups, all RGBA cells and dynamic previews
+00:13 +42: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_test.dart: (tearDownAll)
+00:14 +42: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart
+00:16 +42: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: (setUpAll)
+00:17 +42: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 五种数字组件均能通过样式按钮打开按0至9排序的图片对话框
+00:38 +43: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 静态文字照片背景和锁定数字均不显示自定义数字入口
+00:41 +44: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 空对话框和系统选图取消均不创建资源或历史
+00:43 +45: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 九张有效图仍禁用应用且真实解码失败的第十张不能补齐
+00:47 +46: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 替换成异尺寸或损坏文件保留原槽位及完整可应用草稿
+00:51 +47: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 拒绝伪PNG空数据和超过512的宽高并接受1与512边界
+00:53 +48: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 单张预算同时检查声明大小和实读大小且未知大小不能绕过
+00:55 +49: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 八MiB累计上限拒绝第九张并保持前八张
+00:57 +50: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 十张真实PNG和JPEG统一确认只提交一次历史且800ms后保存
+01:02 +51: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 完整替换草稿取消保留既有数字表文件和重做分支
+01:05 +52: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 重开原表直接应用是无变化操作不增资源不清重做
+01:08 +53: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 恢复内置数字保留共享素材并能独立撤销重做
+01:09 +54: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 原色RGBA字图真实进入原生预览且字号和透明度改变像素
+01:18 +55: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: A切B再切A后旧数字图片按钮不能作用于相同id
+01:19 +56: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 锁定再解锁后旧数字图片按钮仍被修订号拒绝
+01:20 +57: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 删除再撤销恢复相同组件也不会复活旧数字图片按钮
+01:21 +58: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 离开样式标签再返回使旧数字图片按钮失效
+01:22 +59: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 既有数字表读取期间忙状态阻止旧按钮重复打开
+01:24 +60: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 等待系统选择或读取字图时取消始终可点且晚到结果无效
+01:26 +61: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 字图读取期间卸载编辑器不会写资源历史或向已销毁状态回调
+01:26 +62: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 确认十图后事务等待期间卸载编辑器不会留下字图或修改工程文件
+01:28 +63: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 仓库已接受十图但调用尚未返回时卸载会保存已接受工程和全部原图
+01:31 +64: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 小于一MiB的2048像素PNG在inflate或原生解码前按512上限拒绝
+01:32 +65: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: 双指打开数字图片时先提交字号手势且迟到手势不能改草稿
+01:33 +66: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: UI导入字图后实际800ms落盘并由新仓库重开和JSON及ZIP往返
+01:39 +67: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_digit_images_ui_test.dart: (tearDownAll)
+01:39 +67: All tests passed!

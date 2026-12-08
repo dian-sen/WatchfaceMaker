@@ -1,0 +1,7 @@
+﻿
+Analyzing 2 items...                                            
+
+   info - The import of 'package:oronbox/src/features/maker/compiler/maker_bin_target.dart' is unnecessary because all of the used elements are also provided by the import of 'package:oronbox/src/features/maker/compiler/maker_bin_compiler.dart'. Try removing the import directive - test\features\maker\maker_unit_image_test.dart:14:8 - unnecessary_import
+   info - Unnecessary constructor invocation. Try using a collection literal - test\features\maker\maker_unit_image_test.dart:1256:21 - prefer_collection_literals
+
+2 issues found. (ran in 7.5s)

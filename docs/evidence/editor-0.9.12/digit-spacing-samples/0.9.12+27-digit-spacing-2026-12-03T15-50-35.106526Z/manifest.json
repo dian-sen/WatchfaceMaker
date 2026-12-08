@@ -1,0 +1,304 @@
+{
+  "schema": "watchfacemaker.digit-spacing-evidence.v1",
+  "version": "0.9.12+27",
+  "generatedAtUtc": "2026-12-03T15:50:35.106526Z",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "testSuite": "test/features/maker/maker_digit_spacing_test.dart",
+  "testsPassed": 26,
+  "oracle": "Independent TextPainter glyphs, source budgets and Canvas composition",
+  "simulationChangesBinBytes": false,
+  "profiles": [
+    {
+      "id": "band8pro",
+      "width": 336,
+      "height": 480,
+      "embeddedPreview": {
+        "width": 230,
+        "height": 328
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "spacedSha256": "ad5c2a4ad45343d8f4e4f4f4924265220f8018ea804bf86de5712d6c35aa14da",
+      "sourceSha256": "05b35a659aaf2e1a85e4499d8214cb4280c122c0e0d047145df86e657e896aca",
+      "numericComponents": [
+        {
+          "id": "n0",
+          "type": "time",
+          "format": "HH:mm:ss",
+          "alignment": "left",
+          "digitSpacing": 3
+        },
+        {
+          "id": "n1",
+          "type": "date",
+          "format": "yyyy-MM-dd",
+          "alignment": "center",
+          "digitSpacing": 4
+        },
+        {
+          "id": "n2",
+          "type": "seconds",
+          "format": "",
+          "alignment": "right",
+          "digitSpacing": 64
+        },
+        {
+          "id": "n3",
+          "type": "battery",
+          "format": "",
+          "alignment": "right",
+          "digitSpacing": 7
+        },
+        {
+          "id": "n4",
+          "type": "steps",
+          "format": "",
+          "alignment": "center",
+          "digitSpacing": 4
+        },
+        {
+          "id": "n5",
+          "type": "time",
+          "format": "HH:mm",
+          "alignment": "center",
+          "digitSpacing": 9
+        },
+        {
+          "id": "n6",
+          "type": "date",
+          "format": "dd/MM",
+          "alignment": "right",
+          "digitSpacing": 5
+        },
+        {
+          "id": "n7",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "digitSpacing": 6
+        },
+        {
+          "id": "n8",
+          "type": "battery",
+          "format": "",
+          "alignment": "center",
+          "digitSpacing": 3
+        }
+      ],
+      "artifactsSha256": {
+        "spaced.bin": "ad5c2a4ad45343d8f4e4f4f4924265220f8018ea804bf86de5712d6c35aa14da",
+        "spaced.sha256": "a1f1ad4ebbe4093c28f6374f37f997972238b05a178d82889a7c3920181254e1",
+        "spaced.project.json": "5caac318ef1dd0498408ac6c7c94de06c29e8239f0f03ae5f805b4b362d22796",
+        "spaced.preview.png": "2d0b4fa3fa78d49dfd4cd7b4a535caa7d437f7ceee4de6df927b23d4baaecce2",
+        "spaced.embedded.png": "7ada3afc6b4be42124427a7bdf056b44611c403028906e72c68216a0ff576d14",
+        "spaced.report.json": "eb2323ef6d30e88a387fcb77a70038f7e1f6473a57cf146ec307af8f6f14d153",
+        "source-zero-gap.bin": "05b35a659aaf2e1a85e4499d8214cb4280c122c0e0d047145df86e657e896aca",
+        "source-zero-gap.sha256": "bd1e06110147c4ccdba0c1c7b6d14a2b4c32051b522ccff938f466b0f1fe19c3",
+        "source-zero-gap.project.json": "a9f15dbad77b38caa1baea770090bc8cc96b08ded90865a4c13b78961b5c98fb",
+        "source-zero-gap.preview.png": "43f7a1e4e71e1c968c83afe76bb1c6858996078fb58e2dea91c5930d2908091d",
+        "source-zero-gap.embedded.png": "f87a79a5185a9edd421d72ac2e23afe7c1a3dc3a9640aa33f53d378133c0980f",
+        "source-zero-gap.report.json": "c120e0e6c566d4cdc7b5699a3a4158bfb8d2ff1667eae42bef7c0409706c31e5",
+        "oracle.preview.png": "2d0b4fa3fa78d49dfd4cd7b4a535caa7d437f7ceee4de6df927b23d4baaecce2",
+        "oracle.embedded.png": "7ada3afc6b4be42124427a7bdf056b44611c403028906e72c68216a0ff576d14",
+        "simulation-0.png": "2d0b4fa3fa78d49dfd4cd7b4a535caa7d437f7ceee4de6df927b23d4baaecce2",
+        "simulation-1.png": "6d29daceb66d3cca94d77bfa3aa083b1585b23176fc8c18d19e1d96fcf43d81a",
+        "simulation-2.png": "c7bd44073ab114b4ebedde2a4496c71a09510dea62e2ef6b65b4d9bbfaa3e151"
+      }
+    },
+    {
+      "id": "band9pro",
+      "width": 336,
+      "height": 480,
+      "embeddedPreview": {
+        "width": 230,
+        "height": 328
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "spacedSha256": "89528b1987f4c2756ec08fabd9ba82b6ca8e229c21f3665dc86fddb7979bad1a",
+      "sourceSha256": "8a45ab8d5da707b7543949afc36a56251edd24289fc1b4b3dd0b179444b71b55",
+      "numericComponents": [
+        {
+          "id": "n0",
+          "type": "time",
+          "format": "HH:mm:ss",
+          "alignment": "left",
+          "digitSpacing": 3
+        },
+        {
+          "id": "n1",
+          "type": "date",
+          "format": "yyyy-MM-dd",
+          "alignment": "center",
+          "digitSpacing": 4
+        },
+        {
+          "id": "n2",
+          "type": "seconds",
+          "format": "",
+          "alignment": "right",
+          "digitSpacing": 64
+        },
+        {
+          "id": "n3",
+          "type": "battery",
+          "format": "",
+          "alignment": "right",
+          "digitSpacing": 7
+        },
+        {
+          "id": "n4",
+          "type": "steps",
+          "format": "",
+          "alignment": "center",
+          "digitSpacing": 4
+        },
+        {
+          "id": "n5",
+          "type": "time",
+          "format": "HH:mm",
+          "alignment": "center",
+          "digitSpacing": 9
+        },
+        {
+          "id": "n6",
+          "type": "date",
+          "format": "dd/MM",
+          "alignment": "right",
+          "digitSpacing": 5
+        },
+        {
+          "id": "n7",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "digitSpacing": 6
+        },
+        {
+          "id": "n8",
+          "type": "battery",
+          "format": "",
+          "alignment": "center",
+          "digitSpacing": 3
+        }
+      ],
+      "artifactsSha256": {
+        "spaced.bin": "89528b1987f4c2756ec08fabd9ba82b6ca8e229c21f3665dc86fddb7979bad1a",
+        "spaced.sha256": "6ea2f3bc5f36f9038d08bdd1ca3a8044395de369dd0e1d053bcb396c82028a76",
+        "spaced.project.json": "a68d39dea631b650a0660875714d3b055796963f1a724643505c206fed5ecb52",
+        "spaced.preview.png": "2d0b4fa3fa78d49dfd4cd7b4a535caa7d437f7ceee4de6df927b23d4baaecce2",
+        "spaced.embedded.png": "7ada3afc6b4be42124427a7bdf056b44611c403028906e72c68216a0ff576d14",
+        "spaced.report.json": "0d99d238e58afce4c99eb9b2116bf7414162a371dccb566e8707783090e3fd8e",
+        "source-zero-gap.bin": "8a45ab8d5da707b7543949afc36a56251edd24289fc1b4b3dd0b179444b71b55",
+        "source-zero-gap.sha256": "da1c408b3af06efc8f0273eb78d2761824efd522c04f70749bda2d466b5d8ed2",
+        "source-zero-gap.project.json": "bbc79f4f37366697ad1ab7ec37044a7562ea20e06619193d67f29ac766ee7384",
+        "source-zero-gap.preview.png": "43f7a1e4e71e1c968c83afe76bb1c6858996078fb58e2dea91c5930d2908091d",
+        "source-zero-gap.embedded.png": "f87a79a5185a9edd421d72ac2e23afe7c1a3dc3a9640aa33f53d378133c0980f",
+        "source-zero-gap.report.json": "026d376b6f9b9e2f2b275e877a03f19c1e538323abc1a64e5103705a5d9f9c69",
+        "oracle.preview.png": "2d0b4fa3fa78d49dfd4cd7b4a535caa7d437f7ceee4de6df927b23d4baaecce2",
+        "oracle.embedded.png": "7ada3afc6b4be42124427a7bdf056b44611c403028906e72c68216a0ff576d14",
+        "simulation-0.png": "2d0b4fa3fa78d49dfd4cd7b4a535caa7d437f7ceee4de6df927b23d4baaecce2",
+        "simulation-1.png": "6d29daceb66d3cca94d77bfa3aa083b1585b23176fc8c18d19e1d96fcf43d81a",
+        "simulation-2.png": "c7bd44073ab114b4ebedde2a4496c71a09510dea62e2ef6b65b4d9bbfaa3e151"
+      }
+    },
+    {
+      "id": "band10",
+      "width": 212,
+      "height": 520,
+      "embeddedPreview": {
+        "width": 212,
+        "height": 520
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "spacedSha256": "244ce015ecddccc39e3bb258e0667e6aacb72fcfb6ded18cdc9a3b38b4dafb1b",
+      "sourceSha256": "c03833254a95f8ce00f87273b439c25c778800ea047760dc757fbe0f96c7427c",
+      "numericComponents": [
+        {
+          "id": "n0",
+          "type": "time",
+          "format": "HH:mm:ss",
+          "alignment": "left",
+          "digitSpacing": 3
+        },
+        {
+          "id": "n1",
+          "type": "date",
+          "format": "yyyy-MM-dd",
+          "alignment": "center",
+          "digitSpacing": 4
+        },
+        {
+          "id": "n2",
+          "type": "seconds",
+          "format": "",
+          "alignment": "right",
+          "digitSpacing": 64
+        },
+        {
+          "id": "n3",
+          "type": "battery",
+          "format": "",
+          "alignment": "right",
+          "digitSpacing": 7
+        },
+        {
+          "id": "n4",
+          "type": "steps",
+          "format": "",
+          "alignment": "center",
+          "digitSpacing": 4
+        },
+        {
+          "id": "n5",
+          "type": "time",
+          "format": "HH:mm",
+          "alignment": "center",
+          "digitSpacing": 9
+        },
+        {
+          "id": "n6",
+          "type": "date",
+          "format": "dd/MM",
+          "alignment": "right",
+          "digitSpacing": 5
+        },
+        {
+          "id": "n7",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "digitSpacing": 6
+        },
+        {
+          "id": "n8",
+          "type": "battery",
+          "format": "",
+          "alignment": "center",
+          "digitSpacing": 3
+        }
+      ],
+      "artifactsSha256": {
+        "spaced.bin": "244ce015ecddccc39e3bb258e0667e6aacb72fcfb6ded18cdc9a3b38b4dafb1b",
+        "spaced.sha256": "42fd83c3e1c1865b4f17545cf360c6699ec693124e8c50c25a711b92eb96ae45",
+        "spaced.project.json": "a84d2949e57486d24bd3dc0833cdcf00266485ef7b4d7c4bd6f390b64fbe43bd",
+        "spaced.preview.png": "a79390985a4e00f365596378840067597cb5a9e623b3c818f657758c8bada141",
+        "spaced.embedded.png": "a79390985a4e00f365596378840067597cb5a9e623b3c818f657758c8bada141",
+        "spaced.report.json": "c266c0c490b138eec6f4905b256332c34fd3d166fcdd8a7fc084a3217f62c7b6",
+        "source-zero-gap.bin": "c03833254a95f8ce00f87273b439c25c778800ea047760dc757fbe0f96c7427c",
+        "source-zero-gap.sha256": "37c4cb49bc06a7ac310d48ee9b631bc007a1da7aeb62d4220444169e3d9c8791",
+        "source-zero-gap.project.json": "f01ef046f3ef756368c39d95985f6ac1e39a8089688f8596f335e7592e3792c0",
+        "source-zero-gap.preview.png": "03427306ced7c8b75da23c27e35ef88ab01112565fc4fd32f1cb6bda22119ac6",
+        "source-zero-gap.embedded.png": "03427306ced7c8b75da23c27e35ef88ab01112565fc4fd32f1cb6bda22119ac6",
+        "source-zero-gap.report.json": "3d170510b139bd7ea5c8cb2d683f97f6e0f3b914cf37a38c9c3376f6bb391804",
+        "oracle.preview.png": "a79390985a4e00f365596378840067597cb5a9e623b3c818f657758c8bada141",
+        "oracle.embedded.png": "a79390985a4e00f365596378840067597cb5a9e623b3c818f657758c8bada141",
+        "simulation-0.png": "a79390985a4e00f365596378840067597cb5a9e623b3c818f657758c8bada141",
+        "simulation-1.png": "0f28dda3fdcdfb71e5e6dc8f2e5a7751af7931b4af16ac5296dc2b1ad4b09fda",
+        "simulation-2.png": "33360f7e83bc1f28c2e1c827702b7f83717a573dc0e62281dd5a7deceaa8751d"
+      }
+    }
+  ]
+}

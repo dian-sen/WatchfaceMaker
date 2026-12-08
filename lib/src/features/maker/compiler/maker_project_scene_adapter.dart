@@ -19,8 +19,7 @@ abstract final class MakerProjectSceneAdapter {
     final layers = project.sortedComponents.where((c) => c.visible).toList();
     final declaredAssets = project.assets.map((a) => a.id).toSet();
     final referencedAssets = project.components
-        .where((c) => c.assetId != null)
-        .map((c) => c.assetId!)
+        .expand((c) => c.referencedAssetIds)
         .toSet();
     // Unreferenced assets are retained for undo/history and are not rendered.
     // Only missing declarations or duplicate identities are invalid here.
@@ -35,6 +34,18 @@ abstract final class MakerProjectSceneAdapter {
       throw const FormatException('需要一个位于最底层的背景');
     }
     for (final c in layers) {
+      c.validateNumberOptions();
+      c.validateTextRotation();
+      c.validateDigitImages();
+      c.unitImage?.validateAssets({
+        for (final asset in project.assets) asset.id: asset,
+      });
+      final table = c.digitImages;
+      if (table != null) {
+        table.validateAssets({
+          for (final asset in project.assets) asset.id: asset,
+        });
+      }
       final r = c.rect;
       if (![r.x, r.y, r.width, r.height].every((v) => v.isFinite) ||
           r.width < 1 ||
@@ -45,7 +56,22 @@ abstract final class MakerProjectSceneAdapter {
           r.bottom > known.height) {
         throw FormatException('${c.type.name}组件超出画布或尺寸过小');
       }
+      if (!c.style.letterSpacing.isFinite ||
+          c.style.letterSpacing < 0 ||
+          c.style.letterSpacing > 64) {
+        throw const FormatException('字距须为 0..64 像素');
+      }
+      if (c.type != MakerComponentType.text && c.style.letterSpacing != 0) {
+        throw const FormatException('仅静态文字组件支持字距');
+      }
+      if (c.style.digitSpacing < 0 || c.style.digitSpacing > 64) {
+        throw const FormatException('数字间距须为 0..64 整数像素');
+      }
+      if (!c.type.isNumeric && c.style.digitSpacing != 0) {
+        throw const FormatException('仅动态数字组件支持数字间距');
+      }
       if (c.style.cornerRadius != 0 ||
+          !c.style.opacity.isFinite ||
           c.style.opacity < 0 ||
           c.style.opacity > 1 ||
           !const ['left', 'center', 'right'].contains(c.style.alignment)) {
@@ -80,7 +106,7 @@ abstract final class MakerProjectSceneAdapter {
         throw const FormatException('文字或数字组件包含暂不支持的样式');
       }
       final formats = switch (c.type) {
-        MakerComponentType.time => const ['', 'HH:mm'],
+        MakerComponentType.time => const ['', 'HH:mm', 'HH:mm:ss'],
         MakerComponentType.date => const ['', 'MM/dd', 'dd/MM', 'yyyy-MM-dd'],
         _ => const [''],
       };
@@ -92,8 +118,24 @@ abstract final class MakerProjectSceneAdapter {
     return layers;
   }
 
+  /// Quantize the edges together so a valid rectangle stays inside the canvas.
+  /// Call after validate; rounding the origin and size separately can add a pixel.
+  static ({int x, int y, int width, int height}) pixelBounds(MakerRect rect) {
+    final x = rect.x.round(), y = rect.y.round();
+    return (
+      x: x,
+      y: y,
+      width: rect.right.round() - x,
+      height: rect.bottom.round() - y,
+    );
+  }
+
   static List<String> sources(MakerComponent c) => switch (c.type) {
-    MakerComponentType.time => const ['hour', 'minute'],
+    MakerComponentType.time =>
+      c.format.endsWith(':ss')
+          ? const ['hour', 'minute', 'second']
+          : const ['hour', 'minute'],
+    MakerComponentType.seconds => const ['second'],
     MakerComponentType.date => switch (c.format) {
       'yyyy-MM-dd' => const ['year', 'month', 'day'],
       'dd/MM' => const ['day', 'month'],
@@ -130,7 +172,7 @@ abstract final class MakerProjectSceneAdapter {
         .map((c) => c.id)
         .toSet();
     final unitIds = numeric
-        .where((c) => c.type == MakerComponentType.battery)
+        .where((c) => c.effectiveUnitText.isNotEmpty || c.unitImage != null)
         .map((c) => c.id)
         .toSet();
     void keys(Set<String> expected, Iterable<String> actual) {
@@ -146,15 +188,13 @@ abstract final class MakerProjectSceneAdapter {
     keys(unitIds, units.keys);
     for (final c in layers.skip(1)) {
       final src = sources(c), r = c.rect;
+      final pixels = pixelBounds(r);
       if (src.isEmpty) {
         final image = staticLayers[c.id]!;
-        if (image.width != r.width.round() ||
-            image.height != r.height.round()) {
+        if (image.width != pixels.width || image.height != pixels.height) {
           throw const FormatException('静态图层尺寸不符');
         }
-        elements.add(
-          NativeSceneImage(x: r.x.round(), y: r.y.round(), image: image),
-        );
+        elements.add(NativeSceneImage(x: pixels.x, y: pixels.y, image: image));
         continue;
       }
       final glyphs = numberGlyphs[c.id]!;
@@ -174,29 +214,45 @@ abstract final class MakerProjectSceneAdapter {
         throw const FormatException('分隔符或单位尺寸不符');
       }
       final width =
-          src.fold<int>(
-            0,
-            (v, s) => v + NativeSources.values[s]!.digits * glyphs.first.width,
-          ) +
+          src.fold<int>(0, (v, s) {
+            final count = NativeSources.values[s]!.digits;
+            return v +
+                count * glyphs.first.width +
+                (count - 1) * c.style.digitSpacing;
+          }) +
           dividers.fold<int>(0, (v, g) => v + g.width) +
           (unit?.width ?? 0);
-      if (width > r.width || height > r.height) {
+      final centeredSingle = src.length == 1 && c.style.alignment == 'center';
+      final requiredWidth = centeredSingle && width.isOdd ? width + 1 : width;
+      if (requiredWidth > r.width ||
+          requiredWidth > pixels.width ||
+          height > r.height ||
+          height > pixels.height) {
         throw FormatException('${c.type.name}组件框不足，请放大组件或缩小字号');
       }
       final left =
-          (r.x +
-                  switch (c.style.alignment) {
-                    'left' => 0.0,
-                    'right' => r.width - width,
-                    _ => (r.width - width) / 2,
-                  })
-              .round();
-      final y = (r.y + (r.height - height) / 2).round();
+          pixels.x +
+          switch (c.style.alignment) {
+            'left' => 0,
+            'right' => pixels.width - width,
+            _ => ((pixels.width - width) / 2).round(),
+          };
+      final y = pixels.y + ((pixels.height - height) / 2).round();
       if (src.length == 1) {
+        // Keep both half-pixel edges of an odd-width centered value within
+        // this component, as well as the canvas. The fit gate reserves 1px.
+        final halfWidth = (width + 1) ~/ 2;
         final x = switch (c.style.alignment) {
-          'right' => r.right.round(),
-          'center' => (r.x + r.width / 2).round(),
-          _ => r.x.round(),
+          'right' => pixels.x + pixels.width,
+          'center' =>
+            (pixels.x + pixels.width / 2)
+                .round()
+                .clamp(
+                  pixels.x + halfWidth,
+                  pixels.x + pixels.width - halfWidth,
+                )
+                .toInt(),
+          _ => pixels.x,
         };
         elements.add(
           NativeSceneNumber(
@@ -205,7 +261,8 @@ abstract final class MakerProjectSceneAdapter {
             source: src.single,
             digits: glyphs,
             align: c.style.alignment,
-            leadingZero: false,
+            leadingZero: c.padsWithZero,
+            spacing: c.style.digitSpacing,
             unit: unit,
           ),
         );
@@ -213,9 +270,16 @@ abstract final class MakerProjectSceneAdapter {
         var x = left;
         for (var i = 0; i < src.length; i++) {
           elements.add(
-            NativeSceneNumber(x: x, y: y, source: src[i], digits: glyphs),
+            NativeSceneNumber(
+              x: x,
+              y: y,
+              source: src[i],
+              digits: glyphs,
+              spacing: c.style.digitSpacing,
+            ),
           );
-          x += NativeSources.values[src[i]]!.digits * glyphs.first.width;
+          final count = NativeSources.values[src[i]]!.digits;
+          x += count * glyphs.first.width + (count - 1) * c.style.digitSpacing;
           if (i < dividers.length) {
             elements.add(NativeSceneImage(x: x, y: y, image: dividers[i]));
             x += dividers[i].width;

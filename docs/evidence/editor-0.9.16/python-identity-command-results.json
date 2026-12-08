@@ -1,0 +1,17 @@
+﻿{
+    "name":  "python-tools-identity-final",
+    "executable":  "C:/Users/Administrator/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+    "arguments":  [
+                      "-B",
+                      "-m",
+                      "unittest",
+                      "discover",
+                      "-s",
+                      "test/tool",
+                      "-p",
+                      "*_test.py",
+                      "-v"
+                  ],
+    "log":  "docs/evidence/editor-0.9.16/python-tools-identity-final.utf8.log",
+    "exitCode":  0
+}

@@ -1,0 +1,17 @@
+﻿Analyzing maker...                                              
+
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:695:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:711:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:729:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:763:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:884:21 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:950:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:956:9 - curly_braces_in_flow_control_structures
+
+flutter.bat : 7 issues found. (ran in 95.6s)
+At line:1 char:633
++ ... missing' }; & $flutter analyze --no-pub lib/src/features/maker 2>&1 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (7 issues found. (ran in 95.6s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

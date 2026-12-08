@@ -1,0 +1,159 @@
+{
+  "schema": "watchfacemaker.letter-spacing-evidence.v1",
+  "version": "0.9.11",
+  "generatedAtUtc": "2026-12-02T18:22:28.407781Z",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "testSuite": "test/features/maker/maker_letter_spacing_test.dart",
+  "testsPassed": 20,
+  "oracle": "Independent Flutter TextPainter, equal-cell numeric glyphs, and Canvas composition",
+  "profiles": [
+    {
+      "id": "band8pro",
+      "width": 336,
+      "height": 480,
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "candidateSha256": "19d5bcd39536568f93a0d68736f27bc49b4661236184f4572c83c96d4af1cbd9",
+      "staticTextSpacing": [
+        {
+          "id": "label-0",
+          "text": "MAKER",
+          "alignment": "left",
+          "letterSpacing": 2.5
+        },
+        {
+          "id": "label-1",
+          "text": "A B",
+          "alignment": "center",
+          "letterSpacing": 6.0
+        },
+        {
+          "id": "label-2",
+          "text": "AB",
+          "alignment": "right",
+          "letterSpacing": 64.0
+        }
+      ],
+      "artifactsSha256": {
+        "candidate.bin": "19d5bcd39536568f93a0d68736f27bc49b4661236184f4572c83c96d4af1cbd9",
+        "candidate.sha256": "d3566fc2fb69ebf7be180c5fd99d940d99655c6c619b84012747413d5c246f1c",
+        "candidate.preview.png": "b46d55c8f496b8d8f992a32ca7f624a337e3dddf0f0bf637d2600af4eb1891fa",
+        "candidate.embedded.png": "3c805579e17754cdbfcfc302e2fd9c003222be785895a25f0f30f0def2849706",
+        "candidate.report.json": "9a7cce113c4e8d255417a9cc58c3ffcdfd6809db9a6a1ec67ed15bc69c24380a",
+        "sample.project.json": "4782e073a3347c533b842a1c0c1c7469023b90730b3b941efd8a9446fb84b962",
+        "zero-spacing.project.json": "e6ea8cfc4c57a06e6ae9153fd355198b91c4e376003c133e1cddfd94b6ab6988",
+        "zero-spacing.bin": "28cb95358a19d8dd8ee79371d9d93703917f9df650cad542935a828e7d864188",
+        "zero-spacing.preview.png": "85d8129e554479568013fbb7bba4704bc1d9aded4d1bf628a7d96dd08bfa66c2",
+        "zero-spacing.embedded.png": "6689a4787e607a071a0dbb9c0bed146c929185945542438d65ba2fae0b009074",
+        "zero-spacing.report.json": "da9396dc3209d65519ccb850bbbe7212dd2d9d31b0c7a63498d86ce9bed09c3b",
+        "oracle.preview.png": "b46d55c8f496b8d8f992a32ca7f624a337e3dddf0f0bf637d2600af4eb1891fa",
+        "oracle.embedded.png": "3c805579e17754cdbfcfc302e2fd9c003222be785895a25f0f30f0def2849706",
+        "resources/label-0.actual.png": "b7f3a1759497b54cfb67164591625f472fda2ee02a0217bc021e1ecc62502df4",
+        "resources/label-0.oracle.png": "b7f3a1759497b54cfb67164591625f472fda2ee02a0217bc021e1ecc62502df4",
+        "resources/label-1.actual.png": "251c88bf770f6141bd671d8c272367bbff6e48b6fa6f2a9f8749a04cee576e95",
+        "resources/label-1.oracle.png": "251c88bf770f6141bd671d8c272367bbff6e48b6fa6f2a9f8749a04cee576e95",
+        "resources/label-2.actual.png": "8622e4a93f2205435483bf77432b96482d8aeb94ca6d7be69badd50c9620d741",
+        "resources/label-2.oracle.png": "8622e4a93f2205435483bf77432b96482d8aeb94ca6d7be69badd50c9620d741"
+      }
+    },
+    {
+      "id": "band9pro",
+      "width": 336,
+      "height": 480,
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "candidateSha256": "c97b94ada5343536b053c5a3efca909d496863d6a6e41e52a44885e395be8873",
+      "staticTextSpacing": [
+        {
+          "id": "label-0",
+          "text": "MAKER",
+          "alignment": "left",
+          "letterSpacing": 2.5
+        },
+        {
+          "id": "label-1",
+          "text": "A B",
+          "alignment": "center",
+          "letterSpacing": 6.0
+        },
+        {
+          "id": "label-2",
+          "text": "AB",
+          "alignment": "right",
+          "letterSpacing": 64.0
+        }
+      ],
+      "artifactsSha256": {
+        "candidate.bin": "c97b94ada5343536b053c5a3efca909d496863d6a6e41e52a44885e395be8873",
+        "candidate.sha256": "b3aea4913a6476ed69e6d0247930313896eeabca0d7fb59ed03001911b73e386",
+        "candidate.preview.png": "b46d55c8f496b8d8f992a32ca7f624a337e3dddf0f0bf637d2600af4eb1891fa",
+        "candidate.embedded.png": "3c805579e17754cdbfcfc302e2fd9c003222be785895a25f0f30f0def2849706",
+        "candidate.report.json": "00b55ac3f72969e2e604d214f6e92864c55d72c15efe498fc151040193d1a528",
+        "sample.project.json": "843a430c776e96dbdb47f5956d8f96a15530e912e229f69f3c960b753be4015b",
+        "zero-spacing.project.json": "b3b0d85525f5f67409069989d28eae01836bc01ba312f7738cedddf0fc193ee1",
+        "zero-spacing.bin": "759b2a86b940859b882338ba7329b26b05f76bcbc624030944dc043e5f6be1f8",
+        "zero-spacing.preview.png": "85d8129e554479568013fbb7bba4704bc1d9aded4d1bf628a7d96dd08bfa66c2",
+        "zero-spacing.embedded.png": "6689a4787e607a071a0dbb9c0bed146c929185945542438d65ba2fae0b009074",
+        "zero-spacing.report.json": "69247d37da59eb9cb02279b5ea8f8ddfea31a4342789facaaad914394c72d8ee",
+        "oracle.preview.png": "b46d55c8f496b8d8f992a32ca7f624a337e3dddf0f0bf637d2600af4eb1891fa",
+        "oracle.embedded.png": "3c805579e17754cdbfcfc302e2fd9c003222be785895a25f0f30f0def2849706",
+        "resources/label-0.actual.png": "b7f3a1759497b54cfb67164591625f472fda2ee02a0217bc021e1ecc62502df4",
+        "resources/label-0.oracle.png": "b7f3a1759497b54cfb67164591625f472fda2ee02a0217bc021e1ecc62502df4",
+        "resources/label-1.actual.png": "251c88bf770f6141bd671d8c272367bbff6e48b6fa6f2a9f8749a04cee576e95",
+        "resources/label-1.oracle.png": "251c88bf770f6141bd671d8c272367bbff6e48b6fa6f2a9f8749a04cee576e95",
+        "resources/label-2.actual.png": "8622e4a93f2205435483bf77432b96482d8aeb94ca6d7be69badd50c9620d741",
+        "resources/label-2.oracle.png": "8622e4a93f2205435483bf77432b96482d8aeb94ca6d7be69badd50c9620d741"
+      }
+    },
+    {
+      "id": "band10",
+      "width": 212,
+      "height": 520,
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "candidateSha256": "2a6bdd33f747d586b8c868e38a82a298f6edd5239da2d9c4ad0f58b303d8e2d1",
+      "staticTextSpacing": [
+        {
+          "id": "label-0",
+          "text": "MAKER",
+          "alignment": "left",
+          "letterSpacing": 2.5
+        },
+        {
+          "id": "label-1",
+          "text": "A B",
+          "alignment": "center",
+          "letterSpacing": 6.0
+        },
+        {
+          "id": "label-2",
+          "text": "AB",
+          "alignment": "right",
+          "letterSpacing": 64.0
+        }
+      ],
+      "artifactsSha256": {
+        "candidate.bin": "2a6bdd33f747d586b8c868e38a82a298f6edd5239da2d9c4ad0f58b303d8e2d1",
+        "candidate.sha256": "e7631ee4849003624acb210f1ff3833d8cbd3f05d28696ec56f84fc72795fcfa",
+        "candidate.preview.png": "eb85cbf24bf976509e3912a53aa76c02cefc980ac75f6c944973dbd70e82b034",
+        "candidate.embedded.png": "eb85cbf24bf976509e3912a53aa76c02cefc980ac75f6c944973dbd70e82b034",
+        "candidate.report.json": "8e433e95c86711041e3184cfbffd4c47f84812d4bac7d3582ff0ee3ced26162c",
+        "sample.project.json": "3740eb6de3f393307cded8d40970d8c471e5f7c0db2b0b7d637a862b67b9f762",
+        "zero-spacing.project.json": "4cec2f8722685a2cd2074d3fed42206806b788b747ae8dce67be6828c189e92f",
+        "zero-spacing.bin": "3f34b753de5acf90df3183f7a11b5893ff59a584e081560255d28a77e3ef0e2b",
+        "zero-spacing.preview.png": "3c5daa6ba72a5227b4032040d8874321313dd7cd7bcb73ab1338d70cdfb3fdeb",
+        "zero-spacing.embedded.png": "3c5daa6ba72a5227b4032040d8874321313dd7cd7bcb73ab1338d70cdfb3fdeb",
+        "zero-spacing.report.json": "eaba2e12e07a435cd197f45b46b7c8134768a04dc2d63958bd10d2a5a34272fa",
+        "oracle.preview.png": "eb85cbf24bf976509e3912a53aa76c02cefc980ac75f6c944973dbd70e82b034",
+        "oracle.embedded.png": "eb85cbf24bf976509e3912a53aa76c02cefc980ac75f6c944973dbd70e82b034",
+        "resources/label-0.actual.png": "c0aaf92f7c1bf612d764d2404dc5f161b690e112cab11a057eb7fcc1be81d059",
+        "resources/label-0.oracle.png": "c0aaf92f7c1bf612d764d2404dc5f161b690e112cab11a057eb7fcc1be81d059",
+        "resources/label-1.actual.png": "f3d75213df21a2a38a54866696f8c0e995fe5d45968d0c5c4a920fe9354db7fa",
+        "resources/label-1.oracle.png": "f3d75213df21a2a38a54866696f8c0e995fe5d45968d0c5c4a920fe9354db7fa",
+        "resources/label-2.actual.png": "7c57de685688be4c5b6313301a8f32d86ca9e9cc08f83d6e904f682fb5f2e3fa",
+        "resources/label-2.oracle.png": "7c57de685688be4c5b6313301a8f32d86ca9e9cc08f83d6e904f682fb5f2e3fa"
+      }
+    }
+  ]
+}

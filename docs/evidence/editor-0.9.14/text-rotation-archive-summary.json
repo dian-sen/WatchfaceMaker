@@ -1,0 +1,168 @@
+{
+  "schema": "watchfacemaker.text-rotation-archive-summary.v1",
+  "version": "0.9.14+29",
+  "sampleDirectory": "docs/evidence/editor-0.9.14/text-rotation-samples/text-rotation-2026-12-04T03-57-30.533920Z-61b5847baddbbce94f29e1dd5b868b6a",
+  "manifestSha256": "543baa838a50b0370e55c1d764104f3f2be4e9dec11f75a12ded22577e7e6c70",
+  "modelTests": 28,
+  "files": 77,
+  "candidateBins": 3,
+  "pngs": 57,
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "pixelComparisons": [
+    {
+      "comparison": "band8pro/candidate.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/editor.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/candidate.embedded.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/direct-canvas.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/resources/corner-0",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/resources/corner-90",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/resources/corner-180",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/resources/corner-270",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band8pro/resources/photo",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/candidate.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/editor.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/candidate.embedded.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/direct-canvas.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/resources/corner-0",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/resources/corner-90",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/resources/corner-180",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/resources/corner-270",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band9pro/resources/photo",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/candidate.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/editor.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/candidate.embedded.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/direct-canvas.preview.png",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/resources/corner-0",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/resources/corner-90",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/resources/corner-180",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/resources/corner-270",
+      "maxChannelError": 0,
+      "tolerance": 2
+    },
+    {
+      "comparison": "band10/resources/photo",
+      "maxChannelError": 0,
+      "tolerance": 2
+    }
+  ],
+  "checks": {
+    "artifactSha256AndBytes": true,
+    "manifestAndCandidateSidecars": true,
+    "pngCrcDecodeDimensions": true,
+    "oraclePixels": true,
+    "portableAndEditableZipAssets": true,
+    "projectReportMetadata": true,
+    "exactArtifactSet": true,
+    "noLocalHistory": true,
+    "zipCrc": true,
+    "zipByteReadback": true
+  },
+  "binaryFormatEvidence": "Flutter actual BIN inspection and independent pixels; Python does not parse BIN",
+  "archive": {
+    "path": "docs/evidence/editor-0.9.14/watchface-maker-0.9.14-text-rotation-candidates.zip",
+    "bytes": 304283,
+    "sha256": "9b0bb34aac1964ef3dada3e2109e85a068eacc6c674bdfcb989d934a3b60fc80",
+    "entries": 77
+  }
+}

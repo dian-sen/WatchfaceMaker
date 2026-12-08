@@ -1,0 +1,60 @@
+﻿[
+    {
+        "name":  "format-after-lint-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "test/features/maker/maker_text_rotation_test.dart",
+                          "test/features/maker/maker_text_rotation_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.14\\format-after-lint-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T03:54:24.9872639Z",
+        "finishedAtUtc":  "2026-12-04T03:54:25.3542771Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "analyze-corrected-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "analyze",
+                          "--no-pub",
+                          "lib/src/features/maker",
+                          "test/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.14\\analyze-corrected-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T03:54:25.4368533Z",
+        "finishedAtUtc":  "2026-12-04T03:54:34.6327368Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "rotation-targeted-corrected-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/flutter.bat",
+        "arguments":  [
+                          "test",
+                          "--no-pub",
+                          "--concurrency=1",
+                          "--reporter=expanded",
+                          "test/features/maker/maker_text_rotation_test.dart",
+                          "test/features/maker/maker_text_rotation_ui_test.dart"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.14\\rotation-targeted-corrected-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T03:54:34.6496975Z",
+        "finishedAtUtc":  "2026-12-04T03:55:34.1279007Z",
+        "exitCode":  0
+    },
+    {
+        "name":  "format-current",
+        "executable":  "D:/WatchfaceTools/flutter/bin/cache/dart-sdk/bin/dart.exe",
+        "arguments":  [
+                          "format",
+                          "--output=none",
+                          "--set-exit-if-changed",
+                          "lib/src/features/maker",
+                          "test/features/maker"
+                      ],
+        "log":  "docs\\evidence\\editor-0.9.14\\format-current.utf8.log",
+        "startedAtUtc":  "2026-12-04T03:55:34.1321435Z",
+        "finishedAtUtc":  "2026-12-04T03:55:36.3527114Z",
+        "exitCode":  0
+    }
+]

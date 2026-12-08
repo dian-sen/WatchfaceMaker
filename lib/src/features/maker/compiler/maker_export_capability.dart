@@ -19,16 +19,16 @@ final class MakerExperimentalExportStatus {
     }
     final declared = project.assets.map((a) => a.id).toSet();
     final referenced = project.components
-        .where((c) => c.assetId != null)
-        .map((c) => c.assetId!)
+        .expand((c) => c.referencedAssetIds)
         .toSet();
     if (declared.length != project.assets.length ||
         !declared.containsAll(referenced)) {
       reasons.add('工程包含重复或未声明的图片资源。');
     }
     for (final component in project.sortedComponents) {
-      if (component.assetId != null &&
-          !loadedImageIds.contains(component.assetId)) {
+      if (component.referencedAssetIds.any(
+        (id) => !loadedImageIds.contains(id),
+      )) {
         reasons.add('照片尚未载入，请等待解码完成。');
       }
     }

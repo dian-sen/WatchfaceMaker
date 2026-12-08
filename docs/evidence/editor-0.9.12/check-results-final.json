@@ -1,0 +1,18 @@
+﻿[
+    {
+        "stage":  "format-before",
+        "exitCode":  0
+    },
+    {
+        "stage":  "nonui",
+        "exitCode":  0
+    },
+    {
+        "stage":  "analyze",
+        "exitCode":  0
+    },
+    {
+        "stage":  "format-check",
+        "exitCode":  0
+    }
+]

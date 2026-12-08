@@ -1,0 +1,40 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_adaptation_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: adaptation shows decoded photo pixels at the latest target and disposes pending loads
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+我的作品 | 选个模板，把喜欢的照片和信息放到手腕上。 | 第一次制作？从这里开始 | 1 选择手环和模板
+2 添加照片、拖动组件
+3 保存作品，导出工程或预览图 | 开始制作 | 跨机型适配测试作品 | 小米手环 9 Pro · 336 × 480
+上次保存 12/2 01:06 | 本机离线保存。工程与 PNG 是设计文件，不能作为设备 BIN 安装。 | Watchface Maker | 新建表盘 | 适配到其他机型 |
+原作品：跨机型适配测试作品 | 选择目标画布 | 小米手环 8 | 小米手环 8 Pro | 小米手环 9 | 小米手环 10 | 小米手环 11 | 336 × 480 像素 | 可导出候选
+BIN；尚未真机验证。 | 无法适配：图片路径无效 | 前景组件等比缩放并居中，背景铺满目标画布。照片可能重新裁切，请检查取景与文字。 | 创建适配副本 | 取消
+
+When the exception was thrown, this was the stack:
+#4      _engine (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_adaptation_ui_test.dart:152:3)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_adaptation_ui_test.dart:569:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_adaptation_ui_test.dart line 152
+The test description was:
+  adaptation shows decoded photo pixels at the latest target and disposes pending loads
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +0 -1: adaptation shows decoded photo pixels at the latest target and disposes pending loads [E]
+  Test failed. See exception logs above.
+  The test description was: adaptation shows decoded photo pixels at the latest target and disposes pending loads
+  
+00:11 +0 -1: (tearDownAll)
+00:11 +0 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_adaptation_ui_test.dart: adaptation shows decoded photo pixels at the latest target and disposes pending loads

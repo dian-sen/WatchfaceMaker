@@ -1,0 +1,299 @@
+{
+  "schema": "watchfacemaker.adaptation-evidence.v1",
+  "version": "0.9.9+24",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "installation": "Do not install. Physical-device compatibility is unverified.",
+  "checks": [
+    "candidate SHA-256 and bytes",
+    "PNG dimensions and CRC",
+    "eight numeric sources",
+    "embedded/raw/ZIP asset equality",
+    "independent adaptation geometry and style",
+    "archive readback SHA-256 and CRC"
+  ],
+  "groups": [
+    {
+      "target": "band10",
+      "sourceProfile": "band9pro",
+      "sourceId": "candidate-source-band10",
+      "adaptedId": "6413fe1baf7ecae13044d15047f158a2",
+      "transform": {
+        "scale": 0.6309523809523809,
+        "offsetX": 0.0,
+        "offsetY": 108.57142857142858,
+        "background": "fill; normalized crop preserved"
+      },
+      "files": [
+        {
+          "path": "band10/adapted-project/assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+          "bytes": 158,
+          "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411"
+        },
+        {
+          "path": "band10/adapted-project/project.json",
+          "bytes": 6208,
+          "sha256": "56597a8fa983a553d7469ebdaad4b55f1da48612395056486eb8e7b83e683e69"
+        },
+        {
+          "path": "band10/adapted.candidate.bin",
+          "bytes": 819689,
+          "sha256": "22d28df874a00054637ee8a2e71826f2bdd8c49270a7dc7cfdbb366d1c79a679"
+        },
+        {
+          "path": "band10/adapted.embedded.png",
+          "bytes": 12810,
+          "sha256": "fb9f851fe51889600753213d49a2356fa050a9464fce70260255184026a7071a"
+        },
+        {
+          "path": "band10/adapted.preview.png",
+          "bytes": 12810,
+          "sha256": "fb9f851fe51889600753213d49a2356fa050a9464fce70260255184026a7071a"
+        },
+        {
+          "path": "band10/adapted.project.json",
+          "bytes": 4189,
+          "sha256": "bb46a7f354777393157e5064c0c6281b69e76953968b57aa86faa7863b9942ac"
+        },
+        {
+          "path": "band10/adapted.report.json",
+          "bytes": 3654,
+          "sha256": "9fd2f749738ddd9ab1baa3487af7f3aa051b7b4b48ac95f91edefc165b9e9dcf"
+        },
+        {
+          "path": "band10/adapted.wfproject",
+          "bytes": 4444,
+          "sha256": "d63fd683e0da4de5d7a10667ef53ede72e37d6a3a23604562013a5568cc93a30"
+        },
+        {
+          "path": "band10/source-project/assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+          "bytes": 158,
+          "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411"
+        },
+        {
+          "path": "band10/source-project/project.json",
+          "bytes": 5765,
+          "sha256": "5cdadb545759825f98f62d19e4cf9aa063fd0cc29ae218bec7c8b81c0d0c28d8"
+        },
+        {
+          "path": "band10/source.candidate.bin",
+          "bytes": 918679,
+          "sha256": "0d9671e7c8f36e518dd2d116040fc6e89bc2de9a2e0ea6335b3fd9cd5166ecbf"
+        },
+        {
+          "path": "band10/source.embedded.png",
+          "bytes": 17368,
+          "sha256": "6f989b2d3856b2b180ad4fdf1e63a34bf1cc25d19bf95002edd7e57be6f7c017"
+        },
+        {
+          "path": "band10/source.preview.png",
+          "bytes": 18853,
+          "sha256": "1e52a111db603e5b5e98bcd5b976c5207448f1a1438db9b7211430b089ba6ee0"
+        },
+        {
+          "path": "band10/source.project.json",
+          "bytes": 3746,
+          "sha256": "0fd6db13ce996ce7c8a7bf4682a6b23aa167fed79556be4e1170c9305e821a96"
+        },
+        {
+          "path": "band10/source.report.json",
+          "bytes": 3662,
+          "sha256": "8e5b1e0e324cd47f22498cb51cb84e91cd9487af2895161aba4f2c3169af9cfd"
+        },
+        {
+          "path": "band10/source.wfproject",
+          "bytes": 4001,
+          "sha256": "d2b6faa81490433185ae412abd693842c774cc9e654de59de42ba1ba51fbd39a"
+        }
+      ]
+    },
+    {
+      "target": "band8pro",
+      "sourceProfile": "band9pro",
+      "sourceId": "candidate-source-band8pro",
+      "adaptedId": "11dd171d1e3be98818f225732a2be2a1",
+      "transform": {
+        "scale": 1.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "background": "fill; normalized crop preserved"
+      },
+      "files": [
+        {
+          "path": "band8pro/adapted-project/assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+          "bytes": 158,
+          "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411"
+        },
+        {
+          "path": "band8pro/adapted-project/project.json",
+          "bytes": 5787,
+          "sha256": "161cebcc184aa290ca614aeb7f69bd6d1bf32eaabb920247c3e1c596fa85985a"
+        },
+        {
+          "path": "band8pro/adapted.candidate.bin",
+          "bytes": 918679,
+          "sha256": "d1201730b39af6e7c6e3b5d0a8630bb9769f98b3f8202fa2e70b10ebf59643e1"
+        },
+        {
+          "path": "band8pro/adapted.embedded.png",
+          "bytes": 17368,
+          "sha256": "6f989b2d3856b2b180ad4fdf1e63a34bf1cc25d19bf95002edd7e57be6f7c017"
+        },
+        {
+          "path": "band8pro/adapted.preview.png",
+          "bytes": 18853,
+          "sha256": "1e52a111db603e5b5e98bcd5b976c5207448f1a1438db9b7211430b089ba6ee0"
+        },
+        {
+          "path": "band8pro/adapted.project.json",
+          "bytes": 3768,
+          "sha256": "6b40f928190cef8080e4d2936ed7dffc32fb7219333634db39110407970ee201"
+        },
+        {
+          "path": "band8pro/adapted.report.json",
+          "bytes": 3672,
+          "sha256": "eed9300a30781f694bc142759a134b172f43452bca5e3fea9c338a953b15c971"
+        },
+        {
+          "path": "band8pro/adapted.wfproject",
+          "bytes": 4023,
+          "sha256": "8ba24dbf458c21e094390ad8182add6af359f181e39763795d5519a42b12b809"
+        },
+        {
+          "path": "band8pro/source-project/assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+          "bytes": 158,
+          "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411"
+        },
+        {
+          "path": "band8pro/source-project/project.json",
+          "bytes": 5767,
+          "sha256": "e9cbe91bdc7011c9314d3d24d77daac8768b80e0d8d5c3f36b440015ea1888bf"
+        },
+        {
+          "path": "band8pro/source.candidate.bin",
+          "bytes": 918679,
+          "sha256": "0dc9587407ab17d1638c7ab15fa1b1f3d4f2c4240abbacd497a43e7aa7bb0785"
+        },
+        {
+          "path": "band8pro/source.embedded.png",
+          "bytes": 17368,
+          "sha256": "6f989b2d3856b2b180ad4fdf1e63a34bf1cc25d19bf95002edd7e57be6f7c017"
+        },
+        {
+          "path": "band8pro/source.preview.png",
+          "bytes": 18853,
+          "sha256": "1e52a111db603e5b5e98bcd5b976c5207448f1a1438db9b7211430b089ba6ee0"
+        },
+        {
+          "path": "band8pro/source.project.json",
+          "bytes": 3748,
+          "sha256": "d35748efe3242d0dec1e772bf7f47ce775de2d07e2c7358998cb4403e1c43b7a"
+        },
+        {
+          "path": "band8pro/source.report.json",
+          "bytes": 3662,
+          "sha256": "b2e09b53ee34ca15ab3067b4d3bd640e1c56bc54bf7ad508865ce16856c5a741"
+        },
+        {
+          "path": "band8pro/source.wfproject",
+          "bytes": 4003,
+          "sha256": "6ebcf3bb281965e931a0bece901fbd5704d9177cf1976a66888437578d662404"
+        }
+      ]
+    },
+    {
+      "target": "band9pro",
+      "sourceProfile": "band8pro",
+      "sourceId": "candidate-source-band9pro",
+      "adaptedId": "9036bb3f048221d542e9be2da16fe87e",
+      "transform": {
+        "scale": 1.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "background": "fill; normalized crop preserved"
+      },
+      "files": [
+        {
+          "path": "band9pro/adapted-project/assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+          "bytes": 158,
+          "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411"
+        },
+        {
+          "path": "band9pro/adapted-project/project.json",
+          "bytes": 5787,
+          "sha256": "2b8698cdb41177a12d282a5de46a27b73c500213dafc1dcb8c1c0ad2e3eeba32"
+        },
+        {
+          "path": "band9pro/adapted.candidate.bin",
+          "bytes": 918679,
+          "sha256": "fb8110af5c4a62b850757b31259cf70a9f4e196a2ce6f633c42ec32c8ad1ef9c"
+        },
+        {
+          "path": "band9pro/adapted.embedded.png",
+          "bytes": 17368,
+          "sha256": "6f989b2d3856b2b180ad4fdf1e63a34bf1cc25d19bf95002edd7e57be6f7c017"
+        },
+        {
+          "path": "band9pro/adapted.preview.png",
+          "bytes": 18853,
+          "sha256": "1e52a111db603e5b5e98bcd5b976c5207448f1a1438db9b7211430b089ba6ee0"
+        },
+        {
+          "path": "band9pro/adapted.project.json",
+          "bytes": 3768,
+          "sha256": "312106c41b4c423acefb33c279c0fe326a14fda4d105d688f41b71e91ee4534c"
+        },
+        {
+          "path": "band9pro/adapted.report.json",
+          "bytes": 3672,
+          "sha256": "99e56efdc1622cbdffcd1845dcfdbdccd552a820342ffdecb71681ff20a52a72"
+        },
+        {
+          "path": "band9pro/adapted.wfproject",
+          "bytes": 4023,
+          "sha256": "1f6b0ebfc43be115b4bb86ddc639adc313028a7cdf0e5c06796ace86bdcfbc4a"
+        },
+        {
+          "path": "band9pro/source-project/assets/cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411.png",
+          "bytes": 158,
+          "sha256": "cb3790a1670dd59c2564e06ca658f8b7bf8dccd636de0081ea48cb67790bf411"
+        },
+        {
+          "path": "band9pro/source-project/project.json",
+          "bytes": 5767,
+          "sha256": "5f547862964efbdbaa426a5f47b3549c228f6cc9239335f981c07165f04dbf19"
+        },
+        {
+          "path": "band9pro/source.candidate.bin",
+          "bytes": 918679,
+          "sha256": "1cf2d51a45a906285900dd5a8bb44a36cff501e3e5cb97902f70d955e8f48a29"
+        },
+        {
+          "path": "band9pro/source.embedded.png",
+          "bytes": 17368,
+          "sha256": "6f989b2d3856b2b180ad4fdf1e63a34bf1cc25d19bf95002edd7e57be6f7c017"
+        },
+        {
+          "path": "band9pro/source.preview.png",
+          "bytes": 18853,
+          "sha256": "1e52a111db603e5b5e98bcd5b976c5207448f1a1438db9b7211430b089ba6ee0"
+        },
+        {
+          "path": "band9pro/source.project.json",
+          "bytes": 3748,
+          "sha256": "5e1939525e297c029d68d246fa92ef7453379a0b4bb92e9adcf7ff90ab2e558e"
+        },
+        {
+          "path": "band9pro/source.report.json",
+          "bytes": 3662,
+          "sha256": "37dda25f3fb44ea75dc78491f53a77feeb50fbe74c73950fbdfea09e9c00d426"
+        },
+        {
+          "path": "band9pro/source.wfproject",
+          "bytes": 4003,
+          "sha256": "9c8f347632684c216649888f4ad4f5a2745d336340d087971656fbcea23e7a80"
+        }
+      ]
+    }
+  ]
+}

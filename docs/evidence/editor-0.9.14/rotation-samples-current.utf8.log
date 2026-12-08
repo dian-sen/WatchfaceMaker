@@ -1,0 +1,33 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: legacy style and schema 1/2 projects default rotation to zero
+00:00 +1: quarter turns survive style, component and project JSON without moving the frame
+00:00 +2: rotation JSON accepts only four integer values and never normalizes malformed input
+00:00 +3: background rejects nonzero rotation at parser and candidate boundaries
+00:00 +4: time rejects nonzero rotation at parser and candidate boundaries
+00:00 +5: date rejects nonzero rotation at parser and candidate boundaries
+00:00 +6: battery rejects nonzero rotation at parser and candidate boundaries
+00:00 +7: steps rejects nonzero rotation at parser and candidate boundaries
+00:00 +8: image rejects nonzero rotation at parser and candidate boundaries
+00:00 +9: seconds rejects nonzero rotation at parser and candidate boundaries
+00:00 +10: direct malformed text reports invalid_project without crashing editor diagnostics
+00:00 +11: rotation changes participate in dirty state, undo, redo and branch replacement
+00:00 +12: component duplication retains rotation, spacing and crop as independent state
+00:00 +13: profile adaptation retains quarter turns on hidden locked text while scaling local geometry
+00:00 +14: save/reopen, portable JSON, wfproject ZIP, duplication and restore retain every angle
+00:02 +15: real text measurements swap occupied width and height only on odd quarter turns
+00:02 +16: 0 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +17: 90 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +18: 180 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +19: 270 degree center paint matches independent local coordinates for all alignments and clipping
+00:02 +20: rotation fit uses swapped logical dimensions at exact and subpixel boundaries
+00:02 +21: empty rotated text remains a transparent resource and reports empty_text
+00:03 +22: overflow repair preserves rotation, opacity and spacing and keeps the fixed frame
+00:03 +23: rotation does not enable Band 8 export or disabled Band 9/11 codecs
+00:03 +24: rotated static-only preview stays stable when simulated values change
+00:04 +25: band8pro actual BIN and PNG four-corner rotation match independent pixels with crop and opacity
+00:05 +26: band9pro actual BIN and PNG four-corner rotation match independent pixels with crop and opacity
+00:06 +27: band10 actual BIN and PNG four-corner rotation match independent pixels with crop and opacity
+00:07 +28: (tearDownAll)
+00:08 +28: All tests passed!

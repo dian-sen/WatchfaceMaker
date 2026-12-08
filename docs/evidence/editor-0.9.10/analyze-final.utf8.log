@@ -1,0 +1,7 @@
+﻿Analyzing maker, maker...
+
+   info - lib\src\features\maker\presentation\maker_canvas.dart:217:7 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - test\features\maker\maker_snap_ui_test.dart:11:8 - The import of 'package:oronbox/src/features/maker/compiler/maker_bin_target.dart' is unnecessary because all of the used elements are also provided by the import of 'package:oronbox/src/features/maker/compiler/maker_bin_compiler.dart'. Try removing the import directive. - unnecessary_import
+   info - test\features\maker\maker_snap_ui_test.dart:617:18 - Unnecessary braces in a string interpolation. Try removing the braces. - unnecessary_brace_in_string_interps
+
+3 issues found.

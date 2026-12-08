@@ -19,7 +19,10 @@ abstract final class AssetImageRasterizer {
   /// Validate one static PNG/JPEG without decoding all pixels. This is used
   /// before showing an interactive crop dialog, so canceling never writes an
   /// unreferenced asset to the project directory.
-  static ({String mime, int width, int height}) inspect(Uint8List bytes) {
+  static ({String mime, int width, int height}) inspect(
+    Uint8List bytes, {
+    int? maxEdge,
+  }) {
     if (bytes.isEmpty || bytes.length > maxInputBytes) {
       throw const FormatException('图片为空或超过 8MB');
     }
@@ -29,7 +32,9 @@ abstract final class AssetImageRasterizer {
           bytes.length >= 8 &&
           data.getUint32(0) == 0x89504e47 &&
           data.getUint32(4) == 0x0d0a1a0a;
-      final dimensions = png ? _png(bytes) : _jpeg(bytes);
+      final dimensions = png
+          ? _png(bytes, maxEdge: maxEdge)
+          : _jpeg(bytes, maxEdge: maxEdge);
       return (
         mime: png ? 'image/png' : 'image/jpeg',
         width: dimensions.$1,
@@ -84,7 +89,10 @@ abstract final class AssetImageRasterizer {
     }
   }
 
-  static void _dimensions(int width, int height) {
+  static void _dimensions(int width, int height, {int? maxEdge}) {
+    if (maxEdge != null && (width > maxEdge || height > maxEdge)) {
+      throw FormatException('数字图片的宽和高须为 1–$maxEdge 像素。');
+    }
     if (width < 1 ||
         height < 1 ||
         width > maxSourceEdge ||
@@ -94,11 +102,11 @@ abstract final class AssetImageRasterizer {
     }
   }
 
-  static (int, int) _png(Uint8List bytes) {
+  static (int, int) _png(Uint8List bytes, {int? maxEdge}) {
     if (bytes.length < 33) throw const FormatException('PNG 头部截断');
     final data = ByteData.sublistView(bytes);
     final width = data.getUint32(16), height = data.getUint32(20);
-    _dimensions(width, height);
+    _dimensions(width, height, maxEdge: maxEdge);
     final idat = BytesBuilder(copy: false);
     var position = 8;
     var first = true;
@@ -156,7 +164,7 @@ abstract final class AssetImageRasterizer {
     return (width, height);
   }
 
-  static (int, int) _jpeg(Uint8List bytes) {
+  static (int, int) _jpeg(Uint8List bytes, {int? maxEdge}) {
     if (bytes.length < 4 || bytes[0] != 0xff || bytes[1] != 0xd8) {
       throw const FormatException('仅支持静态 PNG/JPEG');
     }
@@ -216,7 +224,7 @@ abstract final class AssetImageRasterizer {
         }
         final height = data.getUint16(position + 3);
         final width = data.getUint16(position + 5);
-        _dimensions(width, height);
+        _dimensions(width, height, maxEdge: maxEdge);
         dimensions = (width, height);
       }
       if (marker == 0xda) {

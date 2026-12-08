@@ -1,0 +1,10 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: restore history at 360px cancels, confirms and opens restored content
+00:06 +1: restore history pending lookup excludes stale actions and empty result unlocks
+00:06 +2: restore history lookup failure unlocks and retries
+00:07 +3: restore history expired point unlocks and retries
+00:08 +4: restore history unmount during lookup ignores completion safely
+00:08 +5: restore history unmount during write ignores completion safely
+00:09 +6: (tearDownAll)
+00:09 +6: All tests passed!

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\WatchfaceMaker-main\docs\evidence\editor-0.9.14\verify_text_rotation_samples.py", line 259, in <module>
+    main()
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\WatchfaceMaker-main\docs\evidence\editor-0.9.14\verify_text_rotation_samples.py", line 241, in main
+    files, summary = validate(args.sample)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\WatchfaceMaker-main\docs\evidence\editor-0.9.14\verify_text_rotation_samples.py", line 125, in validate
+    require(path.is_file() and not path.is_symlink(), "missing/symlink artifact " + name)
+  File "C:\Users\Administrator\Documents\deepseek-harness\default-workspace\WatchfaceMaker-main\docs\evidence\editor-0.9.14\verify_text_rotation_samples.py", line 36, in require
+    raise ValueError(message)
+ValueError: missing/symlink artifact band8pro/comparison.oracle-left.actual-right.png

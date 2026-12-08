@@ -1,0 +1,7 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/docs/evidence/editor-0.9.16/jpeg_orientation_probe_test.dart
+00:00 +0: record nonsquare EXIF JPEG decode dimensions
+EXIF orientation=1 stored=7x11 dart=7x11 tag=null flutter=7x11 forced=7x11
+EXIF orientation=6 stored=7x11 dart=11x7 tag=null flutter=11x7 forced=7x7
+EXIF orientation=8 stored=7x11 dart=11x7 tag=null flutter=11x7 forced=7x7
+00:00 +1: All tests passed!

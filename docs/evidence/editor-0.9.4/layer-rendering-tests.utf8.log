@@ -1,0 +1,8 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_layer_rendering_test.dart
+00:00 +0: band8pro copy and foreground order survive actual BIN rendering
+00:02 +1: band8pro precise edge bounds and clamped copy agree across render paths
+00:03 +2: band9pro copy and foreground order survive actual BIN rendering
+00:04 +3: band9pro precise edge bounds and clamped copy agree across render paths
+00:04 +4: band10 copy and foreground order survive actual BIN rendering
+00:05 +5: band10 precise edge bounds and clamped copy agree across render paths
+00:05 +6: All tests passed!

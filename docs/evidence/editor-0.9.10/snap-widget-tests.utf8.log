@@ -1,0 +1,116 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: center snap band9 0.5x: inside both axes
+00:01 +1: center snap band9 0.5x: at inclusive 5px limit
+00:01 +2: center snap band9 0.5x: outside both axes
+00:01 +3: center snap band9 0.5x: only x inside
+00:01 +4: center snap band9 0.5x: only y inside
+00:01 +5: center snap band8pro 1.0x: inside both axes
+00:01 +6: center snap band8pro 1.0x: at inclusive 5px limit
+00:01 +7: center snap band8pro 1.0x: outside both axes
+00:01 +8: center snap band8pro 1.0x: only x inside
+00:01 +9: center snap band8pro 1.0x: only y inside
+00:01 +10: center snap band10 2.0x: inside both axes
+00:01 +11: center snap band10 2.0x: at inclusive 5px limit
+00:01 +12: center snap band10 2.0x: outside both axes
+00:01 +13: center snap band10 2.0x: only x inside
+00:01 +14: center snap band10 2.0x: only y inside
+00:01 +15: small updates escape snap without losing raw travel at 0.5x
+00:01 +16: small updates escape snap without losing raw travel at 2.0x
+00:02 +17: clamp at left/top reverses immediately
+00:02 +18: clamp at right/bottom reverses immediately
+00:02 +19: oversized x axis does not prevent other axis snapping
+00:02 +20: oversized y axis does not prevent other axis snapping
+00:02 +21: end clears guides and raw position before next gesture
+00:02 +22: cancel clears guides and raw position before next gesture
+00:02 +23: locked component cannot move or show guides
+00:02 +24: background component cannot move or show guides
+00:02 +25: hidden component cannot move or show guides
+00:02 +26: static selection and real down/up do not snap or show guides
+00:02 +27: read-only Canvas ignores real drag without guides or mutation
+00:02 +28: Editor multi-update snapped drag is one undo and precise redo
+00:04 +29: Editor stationary down/up leaves history empty; preview drag is read-only
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TypeWidgetFinder:<Found 0 widgets with type "CupertinoNavigationBarBackButton": []>
+   Which: means none were found but one was expected
+One back button expected on screen
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect (package:matcher/src/expect/expect.dart:182:3)
+#2      expect (package:matcher/src/expect/expect.dart:65:3)
+#3      expectSync (package:flutter_test/src/widget_tester.dart:486:18)
+#4      WidgetTester.pageBack.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1177:7)
+#7      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#8      WidgetTester.pageBack (package:flutter_test/src/widget_tester.dart:1171:27)
+#9      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart:779:20)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The test description was:
+  Editor stationary down/up leaves history empty; preview drag is read-only
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +29 -1: Editor stationary down/up leaves history empty; preview drag is read-only [E]
+  Test failed. See exception logs above.
+  The test description was: Editor stationary down/up leaves history empty; preview drag is read-only
+  
+00:05 +29 -1: active guides cannot enter actual PNG or compiled BIN bytes/pixels
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following FormatException was thrown while running async test code:
+Preview must be 230x328 for band8pro
+
+When the exception was thrown, this was the stack:
+#0      MakerBinCompiler.compile (package:oronbox/src/features/maker/compiler/maker_bin_compiler.dart:78:7)
+#1      _exports (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart:268:40)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart:801:25)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+Null check operator used on a null value
+
+When the exception was thrown, this was the stack:
+#0      main.<anonymous closure> (file:///C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart:801:70)
+<asynchronous suspension>
+#1      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  active guides cannot enter actual PNG or compiled BIN bytes/pixels
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +29 -2: active guides cannot enter actual PNG or compiled BIN bytes/pixels [E]
+  Test failed. See exception logs above.
+  The test description was: active guides cannot enter actual PNG or compiled BIN bytes/pixels
+  
+00:05 +29 -2: (tearDownAll)
+00:05 +29 -2: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: Editor stationary down/up leaves history empty; preview drag is read-only
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_snap_ui_test.dart: active guides cannot enter actual PNG or compiled BIN bytes/pixels

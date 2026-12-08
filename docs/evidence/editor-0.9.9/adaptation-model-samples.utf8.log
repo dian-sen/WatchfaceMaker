@@ -1,0 +1,116 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_project_adaptation_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: adaptToProfile model band8 -> band8 preserves complete fit data
+00:00 +1: adaptToProfile model band8 -> band8pro preserves complete fit data
+00:00 +2: adaptToProfile model band8 -> band9 preserves complete fit data
+00:00 +3: adaptToProfile model band8 -> band9pro preserves complete fit data
+00:00 +4: adaptToProfile model band8 -> band10 preserves complete fit data
+00:00 +5: adaptToProfile model band8 -> band11 preserves complete fit data
+00:00 +6: adaptToProfile model band8pro -> band8 preserves complete fit data
+00:00 +7: adaptToProfile model band8pro -> band8pro preserves complete fit data
+00:00 +8: adaptToProfile model band8pro -> band9 preserves complete fit data
+00:00 +9: adaptToProfile model band8pro -> band9pro preserves complete fit data
+00:00 +10: adaptToProfile model band8pro -> band10 preserves complete fit data
+00:00 +11: adaptToProfile model band8pro -> band11 preserves complete fit data
+00:00 +12: adaptToProfile model band9 -> band8 preserves complete fit data
+00:00 +13: adaptToProfile model band9 -> band8pro preserves complete fit data
+00:00 +14: adaptToProfile model band9 -> band9 preserves complete fit data
+00:00 +15: adaptToProfile model band9 -> band9pro preserves complete fit data
+00:00 +16: adaptToProfile model band9 -> band10 preserves complete fit data
+00:00 +17: adaptToProfile model band9 -> band11 preserves complete fit data
+00:00 +18: adaptToProfile model band9pro -> band8 preserves complete fit data
+00:00 +19: adaptToProfile model band9pro -> band8pro preserves complete fit data
+00:00 +20: adaptToProfile model band9pro -> band9 preserves complete fit data
+00:00 +21: adaptToProfile model band9pro -> band9pro preserves complete fit data
+00:00 +22: adaptToProfile model band9pro -> band10 preserves complete fit data
+00:00 +23: adaptToProfile model band9pro -> band11 preserves complete fit data
+00:00 +24: adaptToProfile model band10 -> band8 preserves complete fit data
+00:00 +25: adaptToProfile model band10 -> band8pro preserves complete fit data
+00:00 +26: adaptToProfile model band10 -> band9 preserves complete fit data
+00:00 +27: adaptToProfile model band10 -> band9pro preserves complete fit data
+00:00 +28: adaptToProfile model band10 -> band10 preserves complete fit data
+00:00 +29: adaptToProfile model band10 -> band11 preserves complete fit data
+00:00 +30: adaptToProfile model band11 -> band8 preserves complete fit data
+00:00 +31: adaptToProfile model band11 -> band8pro preserves complete fit data
+00:00 +32: adaptToProfile model band11 -> band9 preserves complete fit data
+00:00 +33: adaptToProfile model band11 -> band9pro preserves complete fit data
+00:00 +34: adaptToProfile model band11 -> band10 preserves complete fit data
+00:00 +35: adaptToProfile model band11 -> band11 preserves complete fit data
+00:00 +36: adaptToProfile model fractional four-edge rectangles stay strictly inside band8
+00:00 +37: adaptToProfile model fractional four-edge rectangles stay strictly inside band8pro
+00:00 +38: adaptToProfile model fractional four-edge rectangles stay strictly inside band9
+00:00 +39: adaptToProfile model fractional four-edge rectangles stay strictly inside band9pro
+00:00 +40: adaptToProfile model fractional four-edge rectangles stay strictly inside band10
+00:00 +41: adaptToProfile model fractional four-edge rectangles stay strictly inside band11
+00:00 +42: adaptToProfile model custom 100x116 to 336x480 has nonnegative roundoff offsets
+00:00 +43: adaptToProfile model unused background font 1 is preserved
+00:00 +44: adaptToProfile model unused background font 512 is preserved
+00:00 +45: adaptToProfile model unused image font 1 is preserved
+00:00 +46: adaptToProfile model unused image font 512 is preserved
+00:00 +47: adaptToProfile model custom 10x10 photo canvas preserves unused fonts instead of false overflow
+00:00 +48: adaptToProfile model unknown target canvas is rejected without mutating source
+00:00 +49: adaptToProfile model known ID dimension mismatch is rejected at both boundaries
+00:00 +50: adaptToProfile model rejects scaled text font below minimum instead of clamping
+00:00 +51: adaptToProfile model rejects scaled text font above maximum instead of clamping
+00:01 +52: adaptToProfile model rejects scaled width below minimum instead of clamping
+00:01 +53: adaptToProfile model rejects scaled height below minimum instead of clamping
+00:01 +54: adaptToProfile model rejects scaled radius above maximum instead of clamping
+00:01 +55: adaptToProfile model rejects original left OOB text, hidden=false
+00:01 +56: adaptToProfile model rejects original right OOB text, hidden=false
+00:01 +57: adaptToProfile model rejects original top OOB text, hidden=false
+00:01 +58: adaptToProfile model rejects original bottom OOB text, hidden=false
+00:01 +59: adaptToProfile model rejects original left OOB text, hidden=true
+00:01 +60: adaptToProfile model rejects original right OOB text, hidden=true
+00:01 +61: adaptToProfile model rejects original top OOB text, hidden=true
+00:01 +62: adaptToProfile model rejects original bottom OOB text, hidden=true
+00:01 +63: adaptToProfile model rejects original left OOB background, hidden=false
+00:01 +64: adaptToProfile model rejects original right OOB background, hidden=false
+00:01 +65: adaptToProfile model rejects original top OOB background, hidden=false
+00:01 +66: adaptToProfile model rejects original bottom OOB background, hidden=false
+00:01 +67: adaptToProfile model rejects original left OOB background, hidden=true
+00:01 +68: adaptToProfile model rejects original right OOB background, hidden=true
+00:01 +69: adaptToProfile model rejects original top OOB background, hidden=true
+00:01 +70: adaptToProfile model rejects original bottom OOB background, hidden=true
+00:01 +71: adaptToProfile model band8 remains preview-only after adaptation
+00:01 +72: adaptToProfile model band9 remains preview-only after adaptation
+00:01 +73: adaptToProfile model band11 remains preview-only after adaptation
+00:01 +74: duplicateForProfile repository reloads latest saved content and leaves the complete source untouched
+00:02 +75: duplicateForProfile repository queued cross-instance copy reloads after a preceding saved change
+00:02 +76: duplicateForProfile repository expectedSource ignores updatedAt only without rewriting source
+00:02 +77: duplicateForProfile repository expectedSource rejects a real content change saved after preview
+00:03 +78: duplicateForProfile repository expectedSource rejects differing id
+00:03 +79: duplicateForProfile repository expectedSource rejects differing name
+00:03 +80: duplicateForProfile repository expectedSource rejects differing profile
+00:03 +81: duplicateForProfile repository expectedSource rejects differing components
+00:03 +82: duplicateForProfile repository expectedSource rejects differing assets
+00:03 +83: duplicateForProfile repository expectedSource rejects differing createdAt
+00:03 +84: duplicateForProfile repository same-profile copy is rejected without any project or asset directory
+00:03 +85: duplicateForProfile repository missing saved source is rejected without creating anything
+00:03 +86: duplicateForProfile repository unsafe source identifiers never escape private storage
+00:03 +87: duplicateForProfile repository PNG bytes are physically independent and deletion is isolated both ways
+00:04 +88: duplicateForProfile repository two repositories concurrently create unique complete independent copies
+00:05 +89: duplicateForProfile repository local backups and restore history are not inherited by an adapted copy
+00:05 +90: duplicateForProfile repository json adapted engineering export imports and reopens without source files
+00:06 +91: duplicateForProfile repository zip adapted engineering export imports and reopens without source files
+00:06 +92: duplicateForProfile repository missing-first PNG fails cleanly without partial copies and releases queue
+00:06 +93: duplicateForProfile repository corrupt-first PNG fails cleanly without partial copies and releases queue
+00:06 +94: duplicateForProfile repository missing-unreferenced PNG fails cleanly without partial copies and releases queue
+00:06 +95: duplicateForProfile repository corrupt-unreferenced PNG fails cleanly without partial copies and releases queue
+00:07 +96: duplicateForProfile repository unsafe asset paths cannot follow or delete their target
+00:07 +97: duplicateForProfile repository failure after asset copies removes new directory and all staging files
+00:07 +98: duplicateForProfile repository unknown and mismatched target profiles leave no copy behind
+00:07 +99: duplicateForProfile repository saved hidden OOB source is rejected despite letterboxed target room
+00:07 +100: duplicateForProfile repository custom 10x10 real PNG source copies without unused font overflow
+00:07 +101: duplicateForProfile repository ordinary duplicate retains profile and geometry with original suffix
+00:07 +102: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: short Unicode
+00:07 +103: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: ASCII sixty
+00:08 +104: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: Han boundary
+00:08 +105: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: emoji boundary
+00:08 +106: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: exact fifty
+00:08 +107: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: non-fitting rune stops prefix
+00:08 +108: duplicateForProfile repository 60-byte adaptation suffix is rune-safe: mixed runes
+00:08 +109: adapted actual BIN candidates band8pro photo text numbers round-trip through actual BIN pixels
+00:11 +110: adapted actual BIN candidates band9pro photo text numbers round-trip through actual BIN pixels
+00:13 +111: adapted actual BIN candidates band10 photo text numbers round-trip through actual BIN pixels
+00:14 +112: (tearDownAll)
+00:14 +112: All tests passed!

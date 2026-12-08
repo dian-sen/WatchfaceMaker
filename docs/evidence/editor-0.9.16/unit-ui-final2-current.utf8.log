@@ -1,0 +1,29 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_unit_image_ui_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 只有未锁定电量和步数组件提供单位图片入口
+00:08 +1: 360像素单图草稿选换与取消不写资源历史或工程
+00:13 +2: 非法文件不创建草稿且可重选PNG JPEG及1和512像素边界
+00:14 +3: 单图声明大小实读大小和未知大小均受一MiB限制且失败能重选
+00:16 +4: battery 单图应用只增加一次history并原样保存重开
+00:19 +5: steps 单图应用只增加一次history并原样保存重开
+00:23 +6: 原图直接应用和同图重选是no-op保留重做分支与磁盘文件
+00:24 +7: battery 图片转text清图并可独立撤销，重复选择不增历史
+00:26 +8: battery 图片转hidden清图并可独立撤销，重复选择不增历史
+00:28 +9: battery 图片转default清图并可独立撤销，重复选择不增历史
+00:29 +10: battery 图片转clear清图并可独立撤销，重复选择不增历史
+00:30 +11: steps 图片转text清图并可独立撤销，重复选择不增历史
+00:31 +12: steps 图片转hidden清图并可独立撤销，重复选择不增历史
+00:32 +13: steps 图片转default清图并可独立撤销，重复选择不增历史
+00:34 +14: steps 图片转clear清图并可独立撤销，重复选择不增历史
+00:34 +15: 切换来源锁定解锁删除恢复和离开标签均使旧图片按钮失效
+00:37 +16: picker尺寸解析和字节读取pending时可取消且晚到结果无效
+00:39 +17: pending picker和解析期间卸载不写资源或向已销毁状态回调
+00:40 +18: 原图读取pending禁止重复打开且卸载后不弹出迟到dialog
+00:41 +19: 取消草稿后旧应用按钮不能越过来源切换复活旧保存结果
+00:43 +20: 事务接收前卸载使guard和旧accept失效且不留下孤儿或工程写入
+00:43 +21: 同步accept已提交而返回pending时卸载仍保存接受工程和原图
+00:44 +22: 真实原子写失败不提交历史，排除路径冲突后同图可重试
+00:45 +23: 单位图和0至9数字图共存，planner与缓存保留原尺寸且opacity改变真实像素
+00:49 +24: (tearDownAll)
+00:49 +24: All tests passed!

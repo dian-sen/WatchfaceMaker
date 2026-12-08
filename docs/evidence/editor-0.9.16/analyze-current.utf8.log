@@ -1,0 +1,18 @@
+﻿
+Analyzing 2 items...                                            
+
+   info - Unnecessary constructor invocation. Try using a collection literal - test\features\maker\maker_unit_image_test.dart:1253:21 - prefer_collection_literals
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:542:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1142:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1144:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1157:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1159:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1161:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1190:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1192:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1196:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1198:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\features\maker\maker_unit_image_ui_test.dart:1200:9 - curly_braces_in_flow_control_structures
+warning - The value of the local variable 'fixture' isn't used. Try removing the variable or using it - test\features\maker\maker_unit_image_ui_test.dart:1488:11 - unused_local_variable
+
+13 issues found. (ran in 31.9s)

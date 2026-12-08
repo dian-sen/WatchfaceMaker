@@ -1,0 +1,13 @@
+﻿Analyzing maker...                                              
+
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\data\maker_project_repository.dart:437:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:966:25 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\src\features\maker\presentation\maker_editor_page.dart:1017:9 - use_build_context_synchronously
+
+flutter.bat : 3 issues found. (ran in 130.1s)
+At line:1 char:520
++ ...  {exit $f}; & 'D:/WatchfaceTools/flutter/bin/flutter.bat' analyze --n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (3 issues found. (ran in 130.1s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

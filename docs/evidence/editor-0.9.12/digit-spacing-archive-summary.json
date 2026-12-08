@@ -1,0 +1,105 @@
+{
+  "schema": "watchfacemaker.digit-spacing-archive-summary.v1",
+  "version": "0.9.12+27",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "root": "digit-spacing-samples/0.9.12+27-digit-spacing-2026-12-03T15-50-35.106526Z",
+  "manifestSha256": "3ef59d9a1832629cd6880ff6e35c6c32d9f5af3c7fcd94f0fa7f88d1f7764831",
+  "archive": "watchface-maker-0.9.12-digit-spacing-candidates.zip",
+  "archiveBytes": 274814,
+  "archiveSha256": "e5c876c4cb4db74c99c8f91ebceee3faad10623a5406b04d89522845eef97bd1",
+  "entries": 52,
+  "candidateBins": 6,
+  "pngs": 27,
+  "readback": {
+    "zipCrc": true,
+    "entryBytes": true,
+    "artifactSha256": true,
+    "pngCrcAndDecode": true,
+    "projectBaselineAndReportMetadata": true
+  },
+  "profiles": [
+    {
+      "id": "band8pro",
+      "fullSize": [
+        336,
+        480
+      ],
+      "embeddedSize": [
+        230,
+        328
+      ],
+      "artifacts": 17,
+      "numericComponents": 9,
+      "numericSources": 15,
+      "digitSpacings": [
+        3,
+        4,
+        64,
+        7,
+        4,
+        9,
+        5,
+        6,
+        3
+      ],
+      "sourceSha256": "05b35a659aaf2e1a85e4499d8214cb4280c122c0e0d047145df86e657e896aca",
+      "spacedSha256": "ad5c2a4ad45343d8f4e4f4f4924265220f8018ea804bf86de5712d6c35aa14da"
+    },
+    {
+      "id": "band9pro",
+      "fullSize": [
+        336,
+        480
+      ],
+      "embeddedSize": [
+        230,
+        328
+      ],
+      "artifacts": 17,
+      "numericComponents": 9,
+      "numericSources": 15,
+      "digitSpacings": [
+        3,
+        4,
+        64,
+        7,
+        4,
+        9,
+        5,
+        6,
+        3
+      ],
+      "sourceSha256": "8a45ab8d5da707b7543949afc36a56251edd24289fc1b4b3dd0b179444b71b55",
+      "spacedSha256": "89528b1987f4c2756ec08fabd9ba82b6ca8e229c21f3665dc86fddb7979bad1a"
+    },
+    {
+      "id": "band10",
+      "fullSize": [
+        212,
+        520
+      ],
+      "embeddedSize": [
+        212,
+        520
+      ],
+      "artifacts": 17,
+      "numericComponents": 9,
+      "numericSources": 15,
+      "digitSpacings": [
+        3,
+        4,
+        64,
+        7,
+        4,
+        9,
+        5,
+        6,
+        3
+      ],
+      "sourceSha256": "c03833254a95f8ce00f87273b439c25c778800ea047760dc757fbe0f96c7427c",
+      "spacedSha256": "244ce015ecddccc39e3bb258e0667e6aacb72fcfb6ded18cdc9a3b38b4dafb1b"
+    }
+  ],
+  "limitation": "Packaging validates files and metadata, not BIN structure; actual BIN decoding and independent glyph/scene oracle are covered by Flutter maker_digit_spacing_test.dart. No hardware validation or installation."
+}

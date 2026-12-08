@@ -1,0 +1,38 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_unit_image_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: legacy schema 1 and 2 omit unitImage and retain default text semantics
+00:00 +1: const unit image round trips its original dimensions and validates limits
+00:00 +2: unit image rejects unsafe IDs and out of range source dimensions
+00:00 +3: component JSON rejects explicit null and malformed unitImage objects
+00:00 +4: battery and steps image modes suppress text without changing numeric budgets
+00:00 +5: image and explicit unit text conflict including hidden text and default null JSON
+00:00 +6: all other component types reject image units even when hidden
+00:00 +7: copy preserves image references and selecting each unit mode clears conflicts
+00:00 +8: asset references include ordinary image digits and the unit source
+00:00 +9: unit metadata requires declared assets matching both original dimensions and bytes
+00:00 +10: duplicating a component shares immutable unit metadata and source assets
+00:00 +11: unit-source decoding respects the 8M boundary before allocation
+00:00 +12: shared unit sources decode once and hidden units do not allocate
+00:00 +13: one photo, digit-table and unit source retains maximum original demand
+00:00 +14: unit dimensions, original RGB and alpha are independent of text color
+00:01 +15: fractional editor frames match direct original-source fallback for all alignments
+00:01 +16: candidate rasterization rejects missing and downsampled original unit images
+00:01 +17: unit-cell width participates in centered worst-case candidate fit
+00:02 +18: image units do not promote diagnostic or disabled candidate targets
+00:02 +19: basic IR rejects image units instead of silently baking or dropping them
+00:02 +20: shared source budget is distinct from repeated unit sprite and native scene budgets
+00:02 +20 -1: shared source budget is distinct from repeated unit sprite and native scene budgets [E]
+  FormatException: 文字或数字组件包含暂不支持的样式
+  package:oronbox/src/features/maker/compiler/maker_project_scene_adapter.dart 106:9  MakerProjectSceneAdapter.validate
+  package:oronbox/src/features/maker/compiler/maker_scene_rasterizer.dart 27:45       MakerSceneRasterizer.rasterize
+  test\features\maker\maker_unit_image_test.dart 1551:50                              _boundaryRegressions.<fn>
+  
+00:02 +20 -1: band8pro: actual candidate BIN units and independent previews
+00:03 +21 -1: band9pro: actual candidate BIN units and independent previews
+00:04 +22 -1: band10: actual candidate BIN units and independent previews
+00:05 +23 -1: (tearDownAll)
+00:05 +23 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_unit_image_test.dart: shared source budget is distinct from repeated unit sprite and native scene budgets

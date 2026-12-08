@@ -1,0 +1,16 @@
+﻿Analyzing maker, maker...
+
+   info - test\features\maker\maker_project_duplicate_test.dart:34:12 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:34:30 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:132:32 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:132:50 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:200:10 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:205:9 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:205:27 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:274:30 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:283:30 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:398:27 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:422:15 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+   info - test\features\maker\maker_project_duplicate_test.dart:427:27 - Use interpolation to compose strings and values. Try using string interpolation to build the composite string. - prefer_interpolation_to_compose_strings
+
+12 issues found.

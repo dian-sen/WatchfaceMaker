@@ -1,0 +1,55 @@
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart
+00:00 +0: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart: six alignments preserve fractional size, other axis and all component data
+00:00 +1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart: all foreground types align without changing text format, styling or order
+00:00 +2: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart: already aligned, canvas-size and minimum-size rectangles stay exact
+00:00 +3: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart: locked, background, missing and invalid rectangles cannot create edits
+00:00 +4: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart: each alignment is one undo step and no-op preserves dirty and redo state
+00:00 +5: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_alignment_test.dart: aligned cropped photo survives real save and ZIP/JSON imports with its asset
+00:17 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: (setUpAll)
+00:17 +6: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 可选导出真实360px Maker布局与图层操作界面截图
+00:17 +6 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 精确布局取消和无效输入不改工程，分数提交仅占一次撤销且保存
+00:29 +7 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 复制照片保留资源取景与样式，副本可独立精调并撤销重做保存
+00:32 +8 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图层置顶置底复用排序，边界与锁定禁用且窄屏可操作
+00:33 +9 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片起点只选图一次，取消后保留模板并可继续编辑
+00:35 +10 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 时间日期格式和居中操作可撤销并保存
+00:36 +11 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 工程选择器不过滤未知MIME并将wfproject完整交给导入器
+00:37 +12 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: experimental face opens a labeled read-only decoded preview
+00:38 +13 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机制作页和导出面板无溢出且可滚动
+00:38 +14 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 取消照片取景不会修改工程或写入资产
+00:40 +15 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 实验研究包导出保留动态时分且不可安装
+00:45 +16 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 字号无法装下时不保存不完整实验包
+00:48 +17 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band8pro 编辑器候选BIN、实际解码PNG和报告保持一致
+00:52 +18 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band9pro 编辑器候选BIN、实际解码PNG和报告保持一致
+00:56 +19 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band10 编辑器候选BIN、实际解码PNG和报告保持一致
+00:59 +20 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px六向画布对齐保留小数尺寸并支持单步撤销保存和保护
+01:04 +21 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 对齐拒绝超大框且不会新增撤销步骤或静默缩放
+01:04 +22 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 对齐先提交未结束的尺寸拖动且保存不会恢复旧位置
+01:06 +23 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 秒数组件与含秒格式支持真实添加、复制、撤销和保存
+01:07 +24 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 模拟预览秒滑块保留其他值并刷新实际画布到最新秒值
+01:12 +25 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 八个模拟数据滑块只更新解码预览，不改变BIN、缩略图或报告
+01:21 +26 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 四种候选保存取消或失败都不报成功，失败后可重试
+01:24 +27 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 已开放机型的空图片组件仍禁用候选BIN入口
+01:24 +28 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片未加载或资源缺失时不开放候选BIN保存
+01:25 +29 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 候选生成时发现字形放不下不会打开预览或保存不完整BIN
+01:26 +30 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 360px手机候选预览与八个模拟控件可滚动且无溢出
+01:28 +31 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 检查问题可定位越界组件并修正且支持撤销
+01:28 +32 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 图片组件可选图、调整取景并保存缩放位置
+01:30 +33 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 新建选择设备模板，保留小白四入口并自动保存新工程
+01:30 +34 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 打开已有作品，添加组件、撤销重做并手动保存
+01:31 +35 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 连续编辑防抖，保存中新增编辑不会被旧快照覆盖
+01:31 +36 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片组件宽高滑块缩小再放大后立即刷新画布分辨率
+01:33 +37 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 三张大照片先缩小A再放大C可在缓存预算内恢复清晰度
+01:37 +38 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 第三张照片超出8M缓存预算时预检拒绝且不追加解码
+01:39 +39 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 放大照片取景会重读原图，实际BIN保留原生像素细节
+01:42 +40 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 锁定背景阻止旧照片和改色回调，解锁后恢复编辑
+01:42 +41 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片不透明度可撤销重做和保存，隐藏文字样式控件
+01:43 +42 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 文字组件显示编辑入口并能修改内容
+01:43 +43 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band9 保留禁用设备BIN，不因尺寸相同而放行
+01:43 +44 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: band11 保留禁用设备BIN，不因尺寸相同而放行
+01:44 +45 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: custom-same-size-as-band8 保留禁用设备BIN，不因尺寸相同而放行
+01:44 +46 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 退到后台立即保存，失败保留未保存状态并允许重试
+01:44 +47 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 照片背景改色后撤销重做会重新加载引用图片
+01:45 +48 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 导出能力真实展示，设备 BIN 禁用，PNG 等图片加载再输出
+01:56 +49 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: 含图工程JSON导出由仓库读取照片字节
+01:56 +50 ~1: C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_ui_test.dart: (tearDownAll)
+01:56 +50 ~1: All tests passed!

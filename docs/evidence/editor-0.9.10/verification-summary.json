@@ -1,0 +1,147 @@
+{
+  "schema": "watchfacemaker.verification-summary.v1",
+  "version": "0.9.10+25",
+  "date": "2026-12-03",
+  "scope": {
+    "makerNonUiFiles": 30,
+    "relatedFiles": 8,
+    "makerUiFiles": [
+      "test/features/maker/maker_ui_test.dart",
+      "test/features/maker/maker_adaptation_ui_test.dart",
+      "test/features/maker/maker_snap_ui_test.dart",
+      "test/features/maker/maker_snap_interruption_ui_test.dart"
+    ],
+    "wholeInheritedRepository": false,
+    "androidBuild": false,
+    "installation": false,
+    "publication": false,
+    "nonUiInputs": [
+      "test/features/maker/asset_image_rasterizer_test.dart",
+      "test/features/maker/band9pro_candidate_research_test.dart",
+      "test/features/maker/band9pro_private_fixture_test.dart",
+      "test/features/maker/maker_compiler_test.dart",
+      "test/features/maker/maker_crop_test.dart",
+      "test/features/maker/maker_export_capability_test.dart",
+      "test/features/maker/maker_project_rasterizer_test.dart",
+      "test/features/maker/maker_scene_rasterizer_test.dart",
+      "test/features/maker/native_candidate_compiler_test.dart",
+      "test/features/maker/native_candidate_preflight_test.dart",
+      "test/features/maker/native_minimal_clock_test.dart",
+      "test/features/maker/native_scene_compiler_test.dart",
+      "test/features/maker/smart_band_image_codec_test.dart",
+      "test/features/maker/smart_band_image_codec_vectors_test.dart",
+      "test/features/maker/native_scene_renderer_test.dart",
+      "test/features/maker/maker_domain_test.dart",
+      "test/features/maker/maker_bin_export_service_test.dart",
+      "test/features/maker/maker_scene_geometry_test.dart",
+      "test/features/maker/maker_layer_operations_test.dart",
+      "test/features/maker/maker_layer_rendering_test.dart",
+      "test/features/maker/maker_seconds_test.dart",
+      "test/features/maker/maker_diagnostics_test.dart",
+      "test/features/maker/maker_bin_compiler_test.dart",
+      "test/features/maker/maker_render_consistency_test.dart",
+      "test/features/maker/maker_alignment_test.dart",
+      "test/features/maker/maker_alignment_bin_test.dart",
+      "test/features/maker/maker_templates_test.dart",
+      "test/features/maker/maker_project_duplicate_test.dart",
+      "test/features/maker/maker_project_restore_test.dart",
+      "test/features/maker/maker_project_adaptation_test.dart",
+      "test/device/core/watchface_install_payload_test.dart",
+      "test/device/xiaomi/xiaomi_watchface_install_system_test.dart",
+      "test/device/xiaomi/xiaomi_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_spp_mass_install_safety_test.dart",
+      "test/device/xiaomi/xiaomi_mass_packet_test.dart",
+      "test/features/resources/services/research_watchface_install_guard_test.dart",
+      "test/features/resources/services/watchface_queue_target_test.dart",
+      "test/features/resources/services/resource_payload_analyzer_test.dart"
+    ]
+  },
+  "flutter": {
+    "passed": 496,
+    "skipped": 4,
+    "failed": 0,
+    "nonUi": {
+      "passed": 386,
+      "skipped": 3,
+      "log": "nonui-regression.utf8.log"
+    },
+    "uiShard0": {
+      "passed": 28,
+      "skipped": 1,
+      "log": "ui-shard-0.utf8.log"
+    },
+    "uiShard1": {
+      "passed": 29,
+      "skipped": 0,
+      "log": "ui-shard-1.utf8.log"
+    },
+    "adaptationUi": {
+      "passed": 13,
+      "skipped": 0,
+      "log": "adaptation-ui.utf8.log"
+    },
+    "snapUi": {
+      "passed": 40,
+      "skipped": 0,
+      "log": "snap-gestures-final.utf8.log"
+    }
+  },
+  "python": {
+    "passed": 45,
+    "failed": 0,
+    "log": "python-tests.utf8.log",
+    "executionNote": "The combined regression job stopped at Python stderr handling. Python was rerun separately with exit code 0; the log retains PowerShell stderr formatting."
+  },
+  "analyze": {
+    "exitCode": 0,
+    "diagnostics": 0,
+    "fatalInfos": true,
+    "log": "analyze-clean-final.utf8.log"
+  },
+  "format": {
+    "exitCode": 0,
+    "files": 76,
+    "changed": 0,
+    "log": "format-final.utf8.log"
+  },
+  "skippedReasons": [
+    "Private Band 9 Pro fixture not configured",
+    "Private Studio historical control sample 1 not configured",
+    "Private Studio historical control sample 2 not configured",
+    "Optional Widget screenshots: MAKER_LAYOUT_EVIDENCE_DIR not set"
+  ],
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "enabledCandidateTargets": [
+    "band8pro",
+    "band9pro",
+    "band10"
+  ],
+  "unavailableCandidateTargets": [
+    "band8",
+    "band9",
+    "band11"
+  ],
+  "limitations": [
+    "Desktop Flutter/Widget/native raster regression is not Android UI, performance, or firmware validation",
+    "The 5 logical-pixel snap threshold is display-scale aware but is not a device frame-rate claim",
+    "Python packaging validates integrity and declarations, not firmware BIN structure or complete PNG pixels",
+    "No APK was built, installed, or published in this verification"
+  ],
+  "screenshots": [
+    {
+      "path": "active-guides.png",
+      "sha256": "6d65d2d51301952632532f67b281c4ae982ea7810cd5f96d4b6c47e5f6061739",
+      "width": 336,
+      "height": 480,
+      "bytes": 4580
+    },
+    {
+      "path": "released.png",
+      "sha256": "8af1c8d537a016d78a702985bbf834fc867a6fe9e4c86293bee3041118b14a5d",
+      "width": 336,
+      "height": 480,
+      "bytes": 4329
+    }
+  ]
+}

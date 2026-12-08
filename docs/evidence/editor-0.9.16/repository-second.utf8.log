@@ -1,0 +1,32 @@
+﻿
+00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_unit_image_repository_test.dart
+00:00 +0: unit image repository persistence PNG is decoded, saved and reopened
+00:00 +1: unit image repository persistence JPEG is decoded, saved and reopened
+00:00 +2: unit image repository persistence caller-owned bytes are copied before awaiting repository IO
+00:00 +3: unit image repository persistence identical unit image reuses its asset without new files or history
+00:00 +4: unit image repository persistence one SHA shared by photo, digits and unit retains the original asset
+00:01 +5: unit image repository persistence portable JSON imports into independent unit files
+00:01 +6: unit image repository persistence ZIP imports into independent unit files
+00:01 +7: unit image repository persistence duplicate owns its unit file and preserves source metadata
+00:01 +8: unit image repository persistence adapted copy owns its unit file and preserves source metadata
+00:01 +9: unit image repository persistence replacement and clear-to-text can restore every saved unit source
+00:02 +10: unit image validation before writing const descriptor, component copy and clear preserve unrelated fields
+00:02 +11: unit image validation before writing legacy omitted field remains compatible and explicit null is illegal
+00:02 +12: unit image validation before writing each unit source edge accepts 1 and 512 independently
+00:02 +13: unit image validation before writing 1 MiB inclusive accepts a valid PNG; one byte above adds no files
+00:03 +14: unit image validation before writing empty, invalid, truncated, GIF, APNG and bad source dimensions leave no files
+00:04 +15: unit image validation before writing locked, missing and all other source types reject, including hidden ones
+00:04 +16: unit image validation before writing full project and hidden attachment metadata are checked before writing
+00:05 +17: unit image validation before writing generic asset budget validates the complete result before any write
+00:05 +18: unit image validation before writing same SHA cannot conceal metadata mismatch or overwrite corrupt old bytes
+00:05 +19: unit image transaction cancellation already stale input returns before opening the repository or accepting
+00:05 +20: unit image transaction cancellation stale while queued behind a real lock leaves files and history unchanged
+00:05 +21: unit image transaction cancellation stale after an existing asset read preserves shared photo and digits
+00:05 +22: unit image transaction cancellation stale after a completed unit write rolls back only the new file
+00:05 +23: unit image transaction cancellation accept false removes only a new unit file
+00:05 +24: unit image transaction cancellation accept false retains a reused unit file
+00:05 +25: unit image transaction cancellation an acceptance exception rolls back the new unit but not prior assets
+00:05 +26: unit image transaction cancellation staging write failure cleans up new bytes and releases the lock
+00:05 +27: unit image transaction cancellation rename write failure cleans up new bytes and releases the lock
+00:06 +28: unit image transaction cancellation accepted next survives isCurrent becoming false during awaited lock close
+00:06 +29: All tests passed!

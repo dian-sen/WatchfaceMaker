@@ -1,0 +1,70 @@
+{
+  "schema": "watchfacemaker.bin-candidate.v1",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "target": {
+    "id": "band9pro",
+    "name": "小米手环 9 Pro",
+    "canvas": {
+      "width": 336,
+      "height": 480
+    },
+    "embeddedPreview": {
+      "width": 230,
+      "height": 328
+    },
+    "formatParameters": {
+      "deviceType": 367,
+      "headerFlag": 2048,
+      "styleCount": 1,
+      "compressedImages": true,
+      "listLengthExcludesTable": true
+    }
+  },
+  "candidate": {
+    "fileName": "611820689.band9pro.candidate.bin",
+    "sha256": "4fb886fa5462bd53445b6742180dd5d8f183ce4c6f8aa8dc791501f4cf76358c",
+    "bytes": 413589,
+    "decodedResourceBytes": 1127980,
+    "resourceSigns": [
+      16,
+      0,
+      16,
+      16,
+      16
+    ],
+    "faceId": "611820689",
+    "faceName": "Alignment sample",
+    "validation": "小米手环 9 Pro：文件头、固定画布/预览尺寸、定义表、资源偏移与长度、图片解码、数字数据源及边界校验通过；413589 字节；实验性候选，未真机验证。"
+  },
+  "numericWidgets": [
+    {
+      "source": "battery",
+      "x": 101,
+      "y": 231,
+      "align": "right",
+      "leadingZero": false,
+      "spacing": 0,
+      "digitWidth": 11,
+      "digits": 3,
+      "unitWidth": 14
+    }
+  ],
+  "previewSample": {
+    "hour": 10,
+    "minute": 8,
+    "second": 59,
+    "year": 2026,
+    "month": 6,
+    "day": 18,
+    "battery": 100,
+    "steps": 6280
+  },
+  "limitations": "实验性静态 BIN；仅图片及时间（含秒）、日期、电量、步数数字控件；不含 AOD、Lua、动画和应用跳转。尚未真机验证。3.5MiB 是本软件安全预算，不是设备容量上限。",
+  "safetyBudgets": {
+    "encodedBytes": 3670016,
+    "decodedResourceBytes": 8388608,
+    "areFirmwareLimits": false
+  },
+  "installation": "Do not install. Validate on the named physical device first."
+}

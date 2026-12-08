@@ -1,0 +1,6 @@
+﻿
+Analyzing 2 items...                                            
+
+   info - Unnecessary constructor invocation. Try using a collection literal - test\features\maker\maker_unit_image_test.dart:1255:21 - prefer_collection_literals
+
+1 issue found. (ran in 6.8s)

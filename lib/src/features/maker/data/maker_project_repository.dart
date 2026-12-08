@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import '../domain/maker_domain.dart';
 
 part 'maker_project_codec.dart';
+part 'maker_project_history.dart';
 
 class MakerImportLimits {
   const MakerImportLimits({
@@ -100,9 +101,13 @@ class MakerProjectRepository {
       await lock.lock(FileLock.exclusive);
       return await action(root);
     } finally {
-      if (lock != null) await lock.close();
-      release.complete();
-      if (identical(_queues[key], tail)) _queues.remove(key);
+      try {
+        if (lock != null) await lock.close();
+      } finally {
+        // A failed OS close must not leave subsequent project IO waiting forever.
+        release.complete();
+        if (identical(_queues[key], tail)) _queues.remove(key);
+      }
     }
   }
 
@@ -181,28 +186,8 @@ class MakerProjectRepository {
   Future<WatchfaceProject?> load(String id) =>
       _exclusive((root) => _load(root, _validId(id)));
 
-  Future<WatchfaceProject?> _load(Directory root, String id) async {
-    var found = false;
-    for (final name in ['project.json', 'project.backup.json']) {
-      Uint8List? bytes;
-      try {
-        bytes = await _read(root, '$id/$name', limits.maxJsonBytes);
-        if (bytes == null) continue;
-        found = true;
-        final project = _parse(bytes);
-        if (project.id != id) throw const FormatException('工程标识符与目录不一致');
-        await _verifyAssets(root, project);
-        if (name != 'project.json') {
-          await _atomicWrite(root, '$id/project.json', bytes);
-        }
-        return project;
-      } on FormatException {
-        found = true;
-      }
-    }
-    if (found) throw const FormatException('工程和恢复副本均已损坏');
-    return null;
-  }
+  Future<WatchfaceProject?> _load(Directory root, String id) async =>
+      (await _loadSavedState(root, id))?.current;
 
   Future<List<WatchfaceProject>> listProjects() => _exclusive((root) async {
     final result = <WatchfaceProject>[];
@@ -223,6 +208,35 @@ class MakerProjectRepository {
     return List.unmodifiable(result);
   });
 
+  /// The three most recent different saved contents, newest first, excluding current.
+  Future<List<MakerRestorePoint>> listRestorePoints(String id) =>
+      _exclusive((root) async {
+        final state = await _loadSavedState(root, _validId(id));
+        return List.unmodifiable([
+          for (final project in state?.history ?? <WatchfaceProject>[])
+            MakerRestorePoint(id: _restoreId(project), project: project),
+        ]);
+      });
+
+  /// Restore under the same project ID, retaining the pre-restore current version.
+  Future<WatchfaceProject> restorePoint(String id, String pointId) =>
+      _exclusive((root) async {
+        _validId(id);
+        if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(pointId)) {
+          throw const FormatException('恢复点标识符无效');
+        }
+        final state = await _loadSavedState(root, id);
+        final selected = state?.history
+            .where((project) => _restoreId(project) == pointId)
+            .firstOrNull;
+        if (selected == null) {
+          throw const FormatException('恢复点已变化或不可用，请重新打开恢复列表');
+        }
+        final restored = selected.copyWith(updatedAt: DateTime.now().toUtc());
+        await _save(root, restored);
+        return restored;
+      });
+
   Future<void> save(WatchfaceProject project) =>
       _exclusive((root) => _save(root, project));
 
@@ -231,16 +245,26 @@ class MakerProjectRepository {
     final bytes = Uint8List.fromList(utf8.encode(jsonEncode(project.toJson())));
     _parse(bytes);
     await _verifyAssets(root, project);
-    // Preserve only a fully valid previous version. Recovery leaves that backup intact.
-    final previous = await _load(root, project.id);
-    if (previous != null) {
+    final previous = await _loadSavedState(root, project.id);
+    final history = _distinctRestoreProjects(project, [
+      if (previous != null) previous.current,
+      ...?previous?.history,
+    ]);
+    // Commit the current project and its three prior versions together. The
+    // backup remains a complete previously verified state if replacement fails.
+    if (previous != null &&
+        _restoreContent(previous.current) != _restoreContent(project)) {
       await _atomicWrite(
         root,
         '${project.id}/project.backup.json',
-        Uint8List.fromList(utf8.encode(jsonEncode(previous.toJson()))),
+        _encodeSavedState(previous),
       );
     }
-    await _atomicWrite(root, '${project.id}/project.json', bytes);
+    await _atomicWrite(
+      root,
+      '${project.id}/project.json',
+      _encodeSavedState(_MakerSavedState(project, history)),
+    );
   }
 
   Future<void> _verifyAssets(Directory root, WatchfaceProject project) async {
@@ -312,6 +336,222 @@ class MakerProjectRepository {
       _parse(Uint8List.fromList(utf8.encode(jsonEncode(next.toJson()))));
       await _atomicWrite(root, '${project.id}/${asset.path}', safeBytes);
       return next;
+    });
+  }
+
+  /// Attach an ordered, fully verified 0–9 image table without saving a history step.
+  /// An optional synchronous accept callback commits the document before the lock
+  /// closes, so disposal while closing cannot discard an already written table.
+  Future<WatchfaceProject> setDigitImages(
+    WatchfaceProject project,
+    String componentId,
+    List<Uint8List> images, {
+    bool Function()? isCurrent,
+    bool Function(WatchfaceProject next)? accept,
+  }) async {
+    if (isCurrent?.call() == false) return project;
+    if (images.length != 10 ||
+        images.any((b) => b.isEmpty || b.length > 1024 * 1024) ||
+        images.fold<int>(0, (sum, b) => sum + b.length) > 8 * 1024 * 1024) {
+      throw const FormatException('请选择 0–9 十张图片，每张最多 1 MiB，合计最多 8 MiB');
+    }
+    final safeImages = images.map((b) => Uint8List.fromList(b)).toList();
+    return _exclusive((root) async {
+      bool current() => isCurrent?.call() ?? true;
+      if (!current()) return project;
+      _validId(project.id);
+      final codec = _MakerCodec(limits);
+      codec.parseJson(
+        Uint8List.fromList(utf8.encode(jsonEncode(project.toJson()))),
+      );
+      final component = project.components
+          .where((c) => c.id == componentId)
+          .firstOrNull;
+      if (component == null || !component.type.isNumeric || component.locked) {
+        throw const FormatException('请选择未锁定的动态数字组件');
+      }
+      final infos = safeImages
+          .map((bytes) => codec.imageInfo(bytes, maxEdge: 512))
+          .toList();
+      final info = infos.first;
+      if (info.width > 512 ||
+          info.height > 512 ||
+          infos.any((i) => i.width != info.width || i.height != info.height)) {
+        throw const FormatException('十张数字图片须同尺寸，边长为 1–512 像素');
+      }
+      final assets = project.assets.toList();
+      final ids = <String>[];
+      final pending = <String, Uint8List>{};
+      for (var index = 0; index < safeImages.length; index++) {
+        final bytes = safeImages[index];
+        final hash = crypto.sha256.convert(bytes).toString();
+        var asset = assets.where((a) => a.sha256 == hash).firstOrNull;
+        if (asset == null) {
+          final mime = infos[index].mime;
+          asset = MakerAsset(
+            id: newMakerId(),
+            path: 'assets/$hash.${mime == 'image/png' ? 'png' : 'jpg'}',
+            mimeType: mime,
+            bytes: bytes.length,
+            sha256: hash,
+            width: info.width,
+            height: info.height,
+          );
+          assets.add(asset);
+        }
+        ids.add(asset.id);
+        pending[asset.path] = bytes;
+      }
+      final table = MakerDigitImages(
+        assetIds: ids,
+        width: info.width,
+        height: info.height,
+      );
+      final attached = component.copyWith(digitImages: table);
+      final next = project.copyWith(assets: assets).updateComponent(attached);
+      codec.parseJson(
+        Uint8List.fromList(utf8.encode(jsonEncode(next.toJson()))),
+      );
+      // All metadata, limits and existing files are checked before the first write.
+      final writes = <String, Uint8List>{};
+      for (final entry in pending.entries) {
+        final old = await _read(
+          root,
+          '${project.id}/${entry.key}',
+          limits.maxImageBytes,
+        );
+        if (!current()) return project;
+        if (old == null) {
+          writes[entry.key] = entry.value;
+        } else if (crypto.sha256.convert(old).toString() !=
+            crypto.sha256.convert(entry.value).toString()) {
+          throw const FormatException('数字图片文件与已有内容不一致');
+        }
+      }
+      final written = <String>[];
+      var completed = false;
+      try {
+        for (final entry in writes.entries) {
+          if (!current()) return project;
+          final relative = '${project.id}/${entry.key}';
+          written.add(relative);
+          await _atomicWrite(root, relative, entry.value);
+          if (!current()) return project;
+        }
+        if (!current()) return project;
+        final result =
+            jsonEncode(component.digitImages?.toJson()) ==
+                    jsonEncode(table.toJson()) &&
+                assets.length == project.assets.length
+            ? project
+            : next;
+        // No await may separate acceptance from completion: the caller adopts
+        // the document now, while the files still belong to this transaction.
+        if (accept?.call(result) == false) return project;
+        completed = true;
+        return result;
+      } finally {
+        if (!completed) {
+          // Roll back only files created by this transaction, retaining old assets.
+          for (final relative in written) {
+            final file = await _file(root, relative);
+            if (await file.exists()) await file.delete();
+          }
+        }
+      }
+    });
+  }
+
+  /// Attach one image unit. The synchronous accept callback owns the history step.
+  /// Only files created by this transaction are rolled back before acceptance.
+  Future<WatchfaceProject> setUnitImage(
+    WatchfaceProject project,
+    String componentId,
+    Uint8List image, {
+    bool Function()? isCurrent,
+    bool Function(WatchfaceProject next)? accept,
+  }) async {
+    if (isCurrent?.call() == false) return project;
+    if (image.isEmpty || image.length > MakerUnitImage.maxImageBytes) {
+      throw const FormatException('单位图片须为不超过 1 MiB 的静态 PNG/JPEG');
+    }
+    final safeBytes = Uint8List.fromList(image);
+    return _exclusive((root) async {
+      bool current() => isCurrent?.call() ?? true;
+      if (!current()) return project;
+      _validId(project.id);
+      final codec = _MakerCodec(limits);
+      codec.parseJson(
+        Uint8List.fromList(utf8.encode(jsonEncode(project.toJson()))),
+      );
+      final component = project.components
+          .where((c) => c.id == componentId)
+          .firstOrNull;
+      if (component == null ||
+          !component.hasNumberOptions ||
+          component.locked) {
+        throw const FormatException('请选择未锁定的电量或步数组件');
+      }
+      final info = codec.imageInfo(safeBytes, maxEdge: 512);
+      final hash = crypto.sha256.convert(safeBytes).toString();
+      final assets = project.assets.toList();
+      var asset = assets.where((a) => a.sha256 == hash).firstOrNull;
+      if (asset == null) {
+        asset = MakerAsset(
+          id: newMakerId(),
+          path: 'assets/$hash.${info.mime == 'image/png' ? 'png' : 'jpg'}',
+          mimeType: info.mime,
+          bytes: safeBytes.length,
+          sha256: hash,
+          width: info.width,
+          height: info.height,
+        );
+        assets.add(asset);
+      } else {
+        codec.verifyAsset(asset, safeBytes);
+      }
+      final unit = MakerUnitImage(
+        assetId: asset.id,
+        width: info.width,
+        height: info.height,
+      );
+      final next = project
+          .copyWith(assets: assets)
+          .updateComponent(component.copyWith(unitImage: unit));
+      codec.parseJson(
+        Uint8List.fromList(utf8.encode(jsonEncode(next.toJson()))),
+      );
+      final relative = '${project.id}/${asset.path}';
+      final old = await _read(root, relative, limits.maxImageBytes);
+      if (!current()) return project;
+      if (old != null && crypto.sha256.convert(old).toString() != hash) {
+        throw const FormatException('单位图片文件与已有内容不一致');
+      }
+      var wrote = false, completed = false;
+      try {
+        if (old == null) {
+          if (!current()) return project;
+          wrote = true;
+          await _atomicWrite(root, relative, safeBytes);
+          if (!current()) return project;
+        }
+        if (!current()) return project;
+        final result =
+            jsonEncode(component.unitImage?.toJson()) ==
+                    jsonEncode(unit.toJson()) &&
+                assets.length == project.assets.length
+            ? project
+            : next;
+        // Acceptance and completion cannot be separated by an await.
+        if (accept?.call(result) == false) return project;
+        completed = true;
+        return result;
+      } finally {
+        if (!completed && wrote) {
+          final file = await _file(root, relative);
+          if (await file.exists()) await file.delete();
+        }
+      }
     });
   }
 
@@ -439,6 +679,79 @@ class MakerProjectRepository {
         rethrow;
       }
     });
+  }
+
+  /// Copy the latest saved project and its verified assets into independent storage.
+  Future<WatchfaceProject> duplicate(String id) => _exclusive((root) async {
+    final original = await _load(root, _validId(id));
+    if (original == null) throw const FormatException('作品已不存在，请刷新后重试');
+    return _copySavedProject(root, original, suffix: ' 副本');
+  });
+
+  /// Copy a freshly reloaded project after the user has previewed its adaptation.
+  Future<WatchfaceProject> duplicateForProfile(
+    String id, {
+    required MakerDeviceProfile profile,
+    WatchfaceProject? expectedSource,
+  }) => _exclusive((root) async {
+    final original = await _load(root, _validId(id));
+    if (original == null) throw const FormatException('作品已不存在，请刷新后重试');
+    if (expectedSource != null &&
+        _restoreContent(expectedSource) != _restoreContent(original)) {
+      throw const FormatException('原作品已变化，请重新打开适配预览');
+    }
+    if (profile.id == original.profile.id) {
+      throw const FormatException('请选择与原作品不同的机型');
+    }
+    final adapted = original.adaptToProfile(profile);
+    return _copySavedProject(root, adapted, suffix: ' 适配版');
+  });
+
+  Future<WatchfaceProject> _copySavedProject(
+    Directory root,
+    WatchfaceProject original, {
+    required String suffix,
+  }) async {
+    String nextId;
+    do {
+      nextId = newMakerId();
+    } while (await FileSystemEntity.type(
+          '${root.path}/$nextId',
+          followLinks: false,
+        ) !=
+        FileSystemEntityType.notFound);
+    // Native candidate metadata allows at most 60 UTF-8 bytes for the name.
+    var remainingBytes = 60 - utf8.encode(suffix).length;
+    final prefix = StringBuffer();
+    for (final rune in original.name.runes) {
+      final character = String.fromCharCode(rune);
+      final byteCount = utf8.encode(character).length;
+      if (byteCount > remainingBytes) {
+        break;
+      }
+      prefix.write(character);
+      remainingBytes -= byteCount;
+    }
+    final project = original.copyWith(id: nextId, name: '$prefix$suffix');
+    try {
+      for (final asset in original.assets) {
+        final bytes = await _read(
+          root,
+          '${original.id}/${asset.path}',
+          limits.maxImageBytes,
+        );
+        if (bytes == null) throw const FormatException('工程缺少图片文件');
+        _MakerCodec(limits).verifyAsset(asset, bytes);
+        await _atomicWrite(root, '$nextId/${asset.path}', bytes);
+      }
+      await _save(root, project);
+      return project;
+    } catch (_) {
+      await _file(root, '$nextId/project.json');
+      final directory = Directory('${root.path}/$nextId');
+      if (await directory.exists()) await directory.delete(recursive: true);
+      rethrow;
+    }
   }
 
   Future<void> delete(String id) => _exclusive((root) async {

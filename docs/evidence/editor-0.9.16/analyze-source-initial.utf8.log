@@ -1,0 +1,7 @@
+﻿
+Analyzing maker...                                              
+
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\src\features\maker\presentation\maker_editor_page.dart:956:27 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\src\features\maker\presentation\maker_editor_page.dart:1110:54 - use_build_context_synchronously
+
+2 issues found. (ran in 81.0s)

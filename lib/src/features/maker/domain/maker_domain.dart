@@ -3,6 +3,8 @@ library;
 import 'dart:convert';
 import 'dart:math';
 
+import '../compiler/maker_bin_target.dart';
+
 part 'maker_models.dart';
 part 'maker_image_crop.dart';
 part 'watchface_project.dart';

@@ -1,0 +1,110 @@
+{
+  "format": "watchface-maker",
+  "schemaVersion": 2,
+  "id": "seconds-sample",
+  "name": "Seconds sample",
+  "profile": {
+    "id": "band10",
+    "name": "小米手环 10",
+    "width": 212,
+    "height": 520
+  },
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T14:46:44.919967Z",
+  "components": [
+    {
+      "id": "580d9bcf6c28c13c2a48e916ff4fe3a8",
+      "type": "background",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 212.0,
+        "height": 520.0
+      },
+      "style": {
+        "color": 4279244832,
+        "backgroundColor": 0,
+        "fontSize": 24.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 0,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "clock",
+      "type": "time",
+      "rect": {
+        "x": 12.0,
+        "y": 56.0,
+        "width": 188.0,
+        "height": 48.0
+      },
+      "style": {
+        "color": 4290310787,
+        "backgroundColor": 0,
+        "fontSize": 24.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 0,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "HH:mm:ss",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "seconds",
+      "type": "seconds",
+      "rect": {
+        "x": 12.0,
+        "y": 156.0,
+        "width": 188.0,
+        "height": 48.0
+      },
+      "style": {
+        "color": 4290310787,
+        "backgroundColor": 0,
+        "fontSize": 24.0,
+        "fontFamily": "sans",
+        "bold": false,
+        "opacity": 1.0,
+        "alignment": "center",
+        "cornerRadius": 0.0
+      },
+      "layer": 0,
+      "visible": true,
+      "locked": false,
+      "text": "",
+      "assetId": null,
+      "format": "",
+      "crop": {
+        "zoom": 1.0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "assets": []
+}

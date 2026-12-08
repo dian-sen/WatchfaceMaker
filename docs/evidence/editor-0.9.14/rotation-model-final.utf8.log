@@ -1,0 +1,92 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart
+00:00 +0: (setUpAll)
+00:01 +0: legacy style omitting rotation defaults to zero
+00:01 +1: all four angles survive style and component JSON
+00:01 +2: invalid angles are rejected before rendering
+00:02 +3: non-text components reject non-zero rotation in JSON
+00:02 +4: direct malformed rotation remains an editor diagnostic
+00:08 +5: component validation accepts only text quarter turns
+00:08 +6: rotation does not alter the component frame or project identity
+00:08 +7: project JSON reopen preserves each angle and fixed frame
+00:09 +8: copy and update keep rotation in one immutable transaction
+00:09 +9: textSize keeps zero-degree painter geometry
+00:09 +10: textSize swaps local viewport for ninety degrees
+00:09 +11: textSize swaps local viewport for 270 degrees
+00:09 +12: shared painter paints all angles inside a fixed clip
+00:09 +13: alignment remains a local pre-rotation choice
+00:09 +14: scene adapter accepts text rotations for candidate profiles
+00:09 +15: scene adapter rejects rotation on numeric layers
+00:09 +16: static rasterizer emits a rotated text layer
+00:09 +17: zero and ninety-degree static sprites differ
+00:09 +18: rasterizer rejects text that cannot fit after rotation
+00:09 +19: editor diagnostics reports rotated overflow without changing angle
+00:09 +20: static rasterizer keeps background and text layers ordered
+00:09 +21: candidate BIN roundtrip preserves rotated static resource band8pro
+00:10 +22: candidate BIN roundtrip preserves rotated static resource band9pro
+00:10 +23: candidate BIN roundtrip preserves rotated static resource band10
+00:10 +24: candidate preview changes with values while BIN bytes stay stable
+00:11 +24 -1: candidate preview changes with values while BIN bytes stay stable [E]
+  Expected: not equals [
+              137,
+              80,
+              78,
+              71,
+              13,
+              10,
+              26,
+              10,
+              0,
+              0,
+              0,
+              13,
+              73,
+              72,
+              68,
+              82,
+              0,
+              0,
+              0,
+              212,
+              0,
+              0,
+              2,
+              8,
+              ...
+            ] ordered
+    Actual: [
+              137,
+              80,
+              78,
+              71,
+              13,
+              10,
+              26,
+              10,
+              0,
+              0,
+              0,
+              13,
+              73,
+              72,
+              68,
+              82,
+              0,
+              0,
+              0,
+              212,
+              0,
+              0,
+              2,
+              8,
+              ...
+            ]
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test\features\maker\maker_text_rotation_test.dart 422:7  main.<fn>
+  
+00:11 +24 -1: (tearDownAll)
+00:11 +24 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_text_rotation_test.dart: candidate preview changes with values while BIN bytes stay stable

@@ -1,0 +1,32 @@
+﻿{
+  "schema": "watchfacemaker.unit-images-artifact-summary.v1",
+  "ok": false,
+  "phase": "sample-tree",
+  "version": null,
+  "sampleDirectory": "C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/docs/evidence/editor-0.9.16/unit-images-samples/unit-images-20261205T032718446614Z-9f9493a",
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "archive": null,
+  "targets": [],
+  "pixelComparisons": [],
+  "maximumChannelError": 0,
+  "tolerance": 2,
+  "decodedImagePixels": 0,
+  "checks": {},
+  "rawRgbaHashEvidence": {
+    "decodedPngHashesComputed": 0,
+    "decodedPngHashesEqualDeclaredRawHashes": 0,
+    "independentDigitRawHashesWithoutExportedBytes": 0,
+    "mismatches": [],
+    "declaredRawComparisons": [],
+    "maximumDeclaredRawStraightRgbaChannelError": 0,
+    "digestEqualityIsNotPixelTolerance": true,
+    "rawByteEquivalenceClaimedForMismatches": false
+  },
+  "status": "failed",
+  "error": {
+    "type": "VerificationError",
+    "message": "file changed/link substituted during open C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/docs/evidence/editor-0.9.16/unit-images-samples/unit-images-20261205T032718446614Z-9f9493a/band10/assets/0a6ba13c28dd3542146cede4a3566ea84771c5f55becda22e6cf6c2edbc898fd.png"
+  }
+}
+

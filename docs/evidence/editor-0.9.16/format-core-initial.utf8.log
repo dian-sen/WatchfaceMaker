@@ -1,0 +1,8 @@
+﻿
+Formatted lib/src/features/maker/domain/maker_models.dart
+Formatted lib/src/features/maker/data/maker_project_repository.dart
+Formatted lib/src/features/maker/compiler/maker_project_scene_adapter.dart
+Formatted lib/src/features/maker/compiler/maker_scene_rasterizer.dart
+Formatted lib/src/features/maker/presentation/maker_text_metrics.dart
+Formatted test/features/maker/maker_unit_image_repository_test.dart
+Formatted 9 files (6 changed) in 0.46 seconds.

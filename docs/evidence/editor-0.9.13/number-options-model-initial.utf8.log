@@ -1,0 +1,35 @@
+﻿00:00 +0: loading C:/Users/Administrator/Documents/deepseek-harness/default-workspace/WatchfaceMaker-main/test/features/maker/maker_number_options_test.dart
+00:00 +0: (setUpAll)
+00:02 +0: legacy components keep omitted fields and identical project JSON
+00:03 +1: number option getters distinguish defaults, hidden units and custom text
+00:03 +2: zero is one digit when unpadded and fixed 3 or 6 digits when padded
+00:03 +3: unit length counts Unicode scalars, including twelve supplementary characters
+00:04 +4: leadingZero JSON rejects coercion from numbers, strings and containers
+00:04 +5: unit JSON rejects malformed types, thirteen scalars, controls and unpaired surrogates
+00:04 +6: every other component rejects nondefault options, including an empty unit
+00:04 +7: directly constructed invalid units cannot bypass candidate validation
+00:08 +8: copyWith preserves choices and explicit clear restores the old unit default
+00:08 +9: only nondefault option fields serialize and project JSON preserves opacity
+00:08 +10: opacity JSON retains 0, .01, .5 and 1 but rejects nonfinite and malformed values
+00:08 +11: direct NaN and out-of-range opacity fail for static text and all five numeric types
+00:08 +12: seconds and multi-source clocks and dates retain fixed zero padding
+00:12 +13: options and alpha participate in dirty state, undo, redo and component duplicate
+00:12 +14: real repository reopens JSON, ZIP, independent copies and adapted projects
+00:12 +15: profile adaptation preserves semantic choices without changing the source
+00:12 +16: battery reserves its maximum source budget with unit and repairs overflow
+00:13 +17: steps reserves its maximum source budget with unit and repairs overflow
+00:13 +18: overflow repair refuses a unit that cannot fit at the minimum readable font
+00:13 +19: adapter requires exactly the unit resources selected by null, empty or custom units
+00:13 +20: odd maximum widths keep left, center and right anchors inside both canvas edges
+00:14 +21: real odd-width unit glyphs need one spare center pixel and survive BIN alignment
+00:16 +22: changing padding preserves digit and unit pixels, maximum width and source count
+00:17 +23: actual BIN rejects altered fixed source counts, invalid flags and unit references
+00:17 +24: zero-width Unicode units retain one resource pixel in BIN and fallback alignment
+00:22 +25: band8pro real BIN flags, unit references and zero/mid/max pixels match an independent oracle
+00:24 +26: band8pro alpha 0/.01/.5/1 multiplies intrinsic 0x80 alpha in static text, five numeric types, markers and units
+00:27 +27: band9pro real BIN flags, unit references and zero/mid/max pixels match an independent oracle
+00:28 +28: band9pro alpha 0/.01/.5/1 multiplies intrinsic 0x80 alpha in static text, five numeric types, markers and units
+00:31 +29: band10 real BIN flags, unit references and zero/mid/max pixels match an independent oracle
+00:32 +30: band10 alpha 0/.01/.5/1 multiplies intrinsic 0x80 alpha in static text, five numeric types, markers and units
+00:35 +31: (tearDownAll)
+00:35 +31: All tests passed!

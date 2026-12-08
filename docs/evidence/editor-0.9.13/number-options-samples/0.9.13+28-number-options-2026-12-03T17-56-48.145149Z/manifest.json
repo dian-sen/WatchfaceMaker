@@ -1,0 +1,552 @@
+{
+  "schema": "watchfacemaker.number-options-evidence.v1",
+  "version": "0.9.13+28",
+  "generatedAtUtc": "2026-12-03T17:56:48.145149Z",
+  "allTestsPassed": true,
+  "testsPassed": 31,
+  "candidateOnly": true,
+  "deviceValidated": false,
+  "testSuite": "test/features/maker/maker_number_options_test.dart",
+  "oracle": "Independent TextPainter glyphs, fixed source budgets, Unicode units and Canvas composition",
+  "alpha": {
+    "intrinsicColorAlpha": 128,
+    "opacities": [
+      0,
+      0.01,
+      0.5,
+      1
+    ],
+    "coverage": [
+      "text",
+      "time",
+      "seconds",
+      "date",
+      "battery",
+      "steps",
+      "separators",
+      "units"
+    ]
+  },
+  "simulationChangesBinBytes": false,
+  "profiles": [
+    {
+      "id": "band8pro",
+      "width": 336,
+      "height": 480,
+      "embeddedPreview": {
+        "width": 230,
+        "height": 328
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "candidateSha256": "79469cd6d00812976db6c0cfe968e07a98ea33df64c9006e209588a5c1f6ac06",
+      "components": [
+        {
+          "id": "eb3ff15dc73dcd0502c8309320eb722c",
+          "type": "background",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4280299584,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row0",
+          "type": "time",
+          "format": "HH:mm:ss",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row1",
+          "type": "date",
+          "format": "yyyy-MM-dd",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row2",
+          "type": "seconds",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 0.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row3",
+          "type": "battery",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": true,
+          "unitText": "mAh",
+          "opacity": 0.5,
+          "color": 4286570735,
+          "digitSpacing": 3
+        },
+        {
+          "id": "row4",
+          "type": "steps",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": true,
+          "unitText": "km",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row5",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": "",
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row6",
+          "type": "steps",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": false,
+          "unitText": "",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row7",
+          "type": "battery",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 3
+        },
+        {
+          "id": "row8",
+          "type": "steps",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row9",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": true,
+          "unitText": "µA",
+          "opacity": 0.01,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row10",
+          "type": "steps",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": true,
+          "unitText": "步🦶",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row11",
+          "type": "text",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 0
+        }
+      ],
+      "artifactsSha256": {
+        "candidate.bin": "79469cd6d00812976db6c0cfe968e07a98ea33df64c9006e209588a5c1f6ac06",
+        "candidate.sha256": "b67b2345046a42b6432d25c6c36159b6daf988b23f77debe0bd2706a63ea0cb4",
+        "project.json": "9685d68e369e40a3147578c35011f6ada802b9e3af0887adbce9c3585f5323ca",
+        "full.preview.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "decoded.embedded.png": "57136d31c852f4d4bf4cce58e1258a635bd722f88cc1da180c5ac3a0b87d9eb8",
+        "report.json": "de28b9be3ba4f18e1ee72a661194f31d1aeb6a8918d913f2ae5a2ee0f8d7a0cd",
+        "oracle.full.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "oracle.embedded.png": "57136d31c852f4d4bf4cce58e1258a635bd722f88cc1da180c5ac3a0b87d9eb8",
+        "zero.preview.png": "5391e5fd209096ad62b4f8393ce6aa45fbc22f463edb3e879c37e86912c3dfb2",
+        "zero.oracle.png": "5391e5fd209096ad62b4f8393ce6aa45fbc22f463edb3e879c37e86912c3dfb2",
+        "mid.preview.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "mid.oracle.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "max.preview.png": "c707689adbe5ff9f5716b043cf67177661ea4980aefc3f017bf47e070d75ff7a",
+        "max.oracle.png": "c707689adbe5ff9f5716b043cf67177661ea4980aefc3f017bf47e070d75ff7a"
+      }
+    },
+    {
+      "id": "band9pro",
+      "width": 336,
+      "height": 480,
+      "embeddedPreview": {
+        "width": 230,
+        "height": 328
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "candidateSha256": "7e8599553da6edde33702f1cfab4d67af0a20aeb98a7bda91f91de2c001bd286",
+      "components": [
+        {
+          "id": "52ce7bfe92fa676a368ff0252e8f97ed",
+          "type": "background",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4280299584,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row0",
+          "type": "time",
+          "format": "HH:mm:ss",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row1",
+          "type": "date",
+          "format": "yyyy-MM-dd",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row2",
+          "type": "seconds",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 0.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row3",
+          "type": "battery",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": true,
+          "unitText": "mAh",
+          "opacity": 0.5,
+          "color": 4286570735,
+          "digitSpacing": 3
+        },
+        {
+          "id": "row4",
+          "type": "steps",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": true,
+          "unitText": "km",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row5",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": "",
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row6",
+          "type": "steps",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": false,
+          "unitText": "",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row7",
+          "type": "battery",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 3
+        },
+        {
+          "id": "row8",
+          "type": "steps",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row9",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": true,
+          "unitText": "µA",
+          "opacity": 0.01,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row10",
+          "type": "steps",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": true,
+          "unitText": "步🦶",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row11",
+          "type": "text",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 0
+        }
+      ],
+      "artifactsSha256": {
+        "candidate.bin": "7e8599553da6edde33702f1cfab4d67af0a20aeb98a7bda91f91de2c001bd286",
+        "candidate.sha256": "946007304b752c7851f4936fa968251ea2b2bba0d884c64a3754ba6f5edea9d5",
+        "project.json": "81db39384a7093d230c1fc7c4374393f9d243a4e8f0bc45abb1ad4bb8ff83964",
+        "full.preview.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "decoded.embedded.png": "57136d31c852f4d4bf4cce58e1258a635bd722f88cc1da180c5ac3a0b87d9eb8",
+        "report.json": "00c0463dff2c71fab0bd986102cb6719429e99447e0e4e13924710549d6c93a5",
+        "oracle.full.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "oracle.embedded.png": "57136d31c852f4d4bf4cce58e1258a635bd722f88cc1da180c5ac3a0b87d9eb8",
+        "zero.preview.png": "5391e5fd209096ad62b4f8393ce6aa45fbc22f463edb3e879c37e86912c3dfb2",
+        "zero.oracle.png": "5391e5fd209096ad62b4f8393ce6aa45fbc22f463edb3e879c37e86912c3dfb2",
+        "mid.preview.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "mid.oracle.png": "92a28ed8126143cd8171daba73b95b07d64fadb595f9bcfbc589bcd227010091",
+        "max.preview.png": "c707689adbe5ff9f5716b043cf67177661ea4980aefc3f017bf47e070d75ff7a",
+        "max.oracle.png": "c707689adbe5ff9f5716b043cf67177661ea4980aefc3f017bf47e070d75ff7a"
+      }
+    },
+    {
+      "id": "band10",
+      "width": 212,
+      "height": 520,
+      "embeddedPreview": {
+        "width": 212,
+        "height": 520
+      },
+      "candidateOnly": true,
+      "deviceValidated": false,
+      "candidateSha256": "6505f14072b443101e7d76a47681845d67a062e39e934efd48224c76bae5049a",
+      "components": [
+        {
+          "id": "c05782b7038909d771cacdf518397f47",
+          "type": "background",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4280299584,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row0",
+          "type": "time",
+          "format": "HH:mm:ss",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row1",
+          "type": "date",
+          "format": "yyyy-MM-dd",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row2",
+          "type": "seconds",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 0.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row3",
+          "type": "battery",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": true,
+          "unitText": "mAh",
+          "opacity": 0.5,
+          "color": 4286570735,
+          "digitSpacing": 3
+        },
+        {
+          "id": "row4",
+          "type": "steps",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": true,
+          "unitText": "km",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row5",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": "",
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row6",
+          "type": "steps",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": false,
+          "unitText": "",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row7",
+          "type": "battery",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 3
+        },
+        {
+          "id": "row8",
+          "type": "steps",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 0
+        },
+        {
+          "id": "row9",
+          "type": "battery",
+          "format": "",
+          "alignment": "left",
+          "leadingZero": true,
+          "unitText": "µA",
+          "opacity": 0.01,
+          "color": 4286570735,
+          "digitSpacing": 1
+        },
+        {
+          "id": "row10",
+          "type": "steps",
+          "format": "",
+          "alignment": "right",
+          "leadingZero": true,
+          "unitText": "步🦶",
+          "opacity": 1.0,
+          "color": 2162291411,
+          "digitSpacing": 2
+        },
+        {
+          "id": "row11",
+          "type": "text",
+          "format": "",
+          "alignment": "center",
+          "leadingZero": false,
+          "unitText": null,
+          "opacity": 1.0,
+          "color": 4286570735,
+          "digitSpacing": 0
+        }
+      ],
+      "artifactsSha256": {
+        "candidate.bin": "6505f14072b443101e7d76a47681845d67a062e39e934efd48224c76bae5049a",
+        "candidate.sha256": "92027fd9db641d6341d68dd49968c36804bf3cf6e551e9520e593a671001f9a1",
+        "project.json": "091037baf3c1a1bebac57095279bcf9f800d3438f9526cb2f0bd1591316e570f",
+        "full.preview.png": "6684627a359b662010c989bdb4df15df250d599ca7d53cbcf10b01fc945891a0",
+        "decoded.embedded.png": "6684627a359b662010c989bdb4df15df250d599ca7d53cbcf10b01fc945891a0",
+        "report.json": "5422093f08e9b75944994ea883c4620c0b340e4bb915e78219373fad3789bde8",
+        "oracle.full.png": "6684627a359b662010c989bdb4df15df250d599ca7d53cbcf10b01fc945891a0",
+        "oracle.embedded.png": "6684627a359b662010c989bdb4df15df250d599ca7d53cbcf10b01fc945891a0",
+        "zero.preview.png": "2389a7191ee02b1e9a3c4ef7a051978480ec94c006d1c7e55f7753c5a9bd27bc",
+        "zero.oracle.png": "2389a7191ee02b1e9a3c4ef7a051978480ec94c006d1c7e55f7753c5a9bd27bc",
+        "mid.preview.png": "6684627a359b662010c989bdb4df15df250d599ca7d53cbcf10b01fc945891a0",
+        "mid.oracle.png": "6684627a359b662010c989bdb4df15df250d599ca7d53cbcf10b01fc945891a0",
+        "max.preview.png": "469318e1bed000efc13c0e59b3bc05dc33c3d47ef4c5f04099d5290838e5ba1a",
+        "max.oracle.png": "469318e1bed000efc13c0e59b3bc05dc33c3d47ef4c5f04099d5290838e5ba1a"
+      }
+    }
+  ]
+}
